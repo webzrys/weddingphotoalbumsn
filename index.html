@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#360002">
+<title>Kongsi Kenangan · Syazwan &amp; Nazura</title>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#360002;--gold:#eadfca;--ok:#bfe3c3;--err:#ffb7a8;--top:none;--bottom:none;--mono:none}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background-color:var(--bg)}
+body{min-height:100vh;color:#fff;font-family:'Montserrat',system-ui,sans-serif;font-weight:500;line-height:1.45;-webkit-tap-highlight-color:transparent;overflow-x:hidden;
+ background-image:radial-gradient(circle at 78% 30%,rgba(255,170,170,.06) 0 70px,transparent 71px),radial-gradient(circle at 15% 55%,rgba(255,170,170,.05) 0 110px,transparent 111px),radial-gradient(circle at 70% 85%,rgba(255,170,170,.05) 0 90px,transparent 91px);background-attachment:fixed}
+#sparkle{position:fixed;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cg fill='%23fff' fill-opacity='.35'%3E%3Ccircle cx='30' cy='22' r='1.2'/%3E%3Ccircle cx='120' cy='90' r='.9'/%3E%3Ccircle cx='96' cy='30' r='.7'/%3E%3Ccircle cx='24' cy='120' r='1'/%3E%3Ccircle cx='150' cy='150' r='.8'/%3E%3Ccircle cx='70' cy='70' r='.6'/%3E%3C/g%3E%3C/svg%3E");background-size:240px 240px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+.col{position:relative;width:100%;max-width:640px;margin:0 auto;container-type:inline-size}
+.deco{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30cqw 9cqw 40cqw;min-height:100vh;min-height:100svh}
+.deco::before,.deco::after{content:"";position:absolute;left:0;right:0;height:51.86cqw;background-repeat:no-repeat;background-size:100% auto;pointer-events:none;z-index:0}
+.deco::before{top:0;background-image:var(--top);background-position:top;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.deco::after{bottom:0;background-image:var(--bottom);background-position:bottom;-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
+.deco>*{position:relative;z-index:1;margin:0;max-width:100%}
+/* simple gold lines when the artwork pictures are not linked */
+.noart .deco{padding-top:16cqw;padding-bottom:20cqw}
+.noart .deco::before,.noart .deco::after{height:1px;left:12%;right:12%;background:linear-gradient(90deg,transparent,#e8cf98,transparent);-webkit-mask-image:none;mask-image:none}
+.noart .deco::before{top:8cqw}.noart .deco::after{bottom:10cqw}
+.rv{opacity:0;filter:blur(8px);transform:translateY(10px);animation:rv 1s ease forwards;animation-delay:calc(var(--i,0)*120ms)}
+@keyframes rv{to{opacity:1;filter:none;transform:none}}
+.mono{display:none;width:clamp(90px,24cqw,140px);aspect-ratio:var(--ar,.55);background:linear-gradient(165deg,#fffaf1 0%,#f0e6d3 50%,#dacbaf 100%);-webkit-mask:var(--mono) center/contain no-repeat;mask:var(--mono) center/contain no-repeat;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.mono.on{display:block}
+.ttl{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;text-transform:uppercase;letter-spacing:.24em;margin-right:-.24em;font-size:clamp(19px,5.6cqw,30px)}
+.nm{font-family:'Great Vibes',cursive;font-size:clamp(34px,10cqw,54px);line-height:1.15}
+.dt{font-size:clamp(11px,3cqw,14px);font-weight:600;letter-spacing:.14em}
+.it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(15px,4cqw,19px);line-height:1.6;opacity:.92}
+.vline{width:1.5px;height:clamp(22px,6.5cqw,38px);background:#fff;flex:none;opacity:.9}
+.lbl{font-size:clamp(11px,2.9cqw,13px);letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:.6em!important}
+.box{width:100%;max-width:420px}
+.inp{display:block;width:100%;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(234,223,202,.8);border-radius:3px;font:500 16px 'Montserrat',sans-serif;padding:.75em .8em;text-align:center}
+.inp::placeholder{color:rgba(255,255,255,.6)}
+.inp:focus{outline:2px solid var(--gold);outline-offset:1px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2.6cqw,14px);margin-top:1.1em}
+.btn{display:flex;align-items:center;justify-content:center;gap:.45em;cursor:pointer;border-radius:999px;font:700 clamp(11.5px,3.1cqw,14px) 'Montserrat',sans-serif;letter-spacing:.1em;padding:1em .6em;user-select:none;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.gold{background:linear-gradient(180deg,#fbf6ec,#e2d5bd);color:var(--bg);border:1px solid var(--gold)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn svg{width:1.25em;height:1.25em;flex:none}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.err{color:var(--err);font-size:.9em;min-height:1.2em;margin:.6em 0 0!important}
+.sum{display:none;margin-top:1.2em!important;padding:.8em 1em;border:1px solid rgba(234,223,202,.55);border-radius:3px;background:rgba(0,0,0,.18)}
+.sum b{font-size:1.6em}.sum span{display:block;font-size:.8em;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+ul{list-style:none;padding:0;margin:.9em 0 0;text-align:left}
+li{display:flex;gap:.75em;align-items:center;padding:.6em .7em;margin-bottom:.5em;background:rgba(255,255,255,.05);border:1px solid rgba(234,223,202,.35);border-radius:3px;font-size:.85em}
+.th{width:44px;height:44px;flex:none;border-radius:2px;background:rgba(234,223,202,.15) center/cover no-repeat;display:grid;place-items:center;color:var(--gold)}
+.inf{flex:1;min-width:0}
+.fn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:block;height:3px;background:rgba(234,223,202,.2);border-radius:2px;margin-top:.45em;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8cf98,#fbf6ec);transition:width .2s}
+.st{flex:none;font-size:.85em;font-weight:600;color:var(--gold)}
+li.ok .st{color:var(--ok)}li.bad{cursor:pointer;border-color:rgba(255,183,168,.6)}li.bad .st{color:var(--err)}
+.note{font-size:clamp(12px,3.2cqw,14px);opacity:.8;margin-top:1em!important}
+.back{color:var(--gold);font-size:.85em;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid rgba(234,223,202,.5)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;filter:none;transform:none}}
+</style>
+</head>
+<body class="noart">
+<div id="sparkle" aria-hidden="true"></div>
+<main class="col">
+ <section class="deco">
+  <span class="mono rv" id="mono" role="img" aria-label="Monogram S &amp; N"></span>
+  <p class="ttl rv" style="--i:1;margin-top:6cqw">Kongsi Kenangan</p>
+  <p class="nm rv" style="--i:2;margin-top:2cqw">Syazwan &amp; Nazura</p>
+  <p class="dt rv" style="--i:3;margin-top:1.5cqw">AHAD | 29 OGOS 2027</p>
+  <span class="vline rv" style="--i:4;margin:4cqw 0" aria-hidden="true"></span>
+  <p class="it rv" style="--i:5">Terima kasih kerana meraikan hari bahagia kami.<br>Sudilah kiranya berkongsi gambar &amp; video<br>yang anda rakam sepanjang majlis.</p>
+
+  <div class="box rv" style="--i:6;margin-top:7cqw">
+   <p class="lbl">Nama anda</p>
+   <input class="inp" id="guest" placeholder="Contoh: Mak Long Kiah" autocomplete="name" maxlength="60">
+   <div class="btns">
+    <label class="btn gold" for="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>PILIH GAMBAR</label>
+    <label class="btn ghost" for="snap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>AMBIL GAMBAR</label>
+   </div>
+   <input id="pick" type="file" accept="image/*,video/*" multiple>
+   <input id="snap" type="file" accept="image/*,video/*" capture="environment">
+   <p class="err" id="er" role="alert"></p>
+   <div class="sum" id="sum" aria-live="polite"><b id="sumN">0</b><span>fail dihantar · terima kasih!</span></div>
+   <ul id="list"></ul>
+   <p class="note" id="keep" hidden>Sila kekalkan halaman ini terbuka sehingga semua fail bertanda ✓</p>
+  </div>
+
+  <span class="vline rv" id="bk1" style="--i:7;margin:8cqw 0 4cqw" aria-hidden="true" hidden></span>
+  <a class="back rv" id="bk2" style="--i:8" href="#" hidden>KEMBALI KE KAD JEMPUTAN</a>
+ </section>
+</main>
+
+<script>
+/* ===== CONFIG ===== */
+/* 👉 Paste your Apps Script Web App link (ends with /exec) between the quotes */
+var PHOTO_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQ1yw_YCl4uiSsUF8XFAsRFoRMSD7axIDYzUBGvFHIyLKLCVx8beVemt30OKCe0ien/exec";
+/* Optional: link back to the invitation card, e.g. "https://kad-anda.vercel.app/". Leave "" to hide. */
+var CARD_URL = "";
+/* Artwork: put hiasan-atas.jpg, hiasan-bawah.jpg and initial.png in the SAME folder as this file
+   (copy them from your invitation card). If they are missing, simple gold lines are shown instead. */
+var ASSET = "";
+var MAX_MB = 1024, PARALLEL = 2;
+
+var $ = function (s) { return document.querySelector(s); };
+var guestEl = $("#guest"), listEl = $("#list"), erEl = $("#er");
+var queue = [], active = 0, sent = 0;
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+(function () {
+  var top = new Image();
+  top.onload = function () {
+    var r = document.documentElement.style;
+    r.setProperty("--top", 'url("' + ASSET + 'hiasan-atas.jpg")');
+    r.setProperty("--bottom", 'url("' + ASSET + 'hiasan-bawah.jpg")');
+    document.body.classList.remove("noart");
+  };
+  top.src = ASSET + "hiasan-atas.jpg";
+  var mono = new Image();
+  mono.onload = function () {
+    var m = $("#mono");
+    m.style.setProperty("--ar", (mono.naturalWidth / mono.naturalHeight).toFixed(3));
+    document.documentElement.style.setProperty("--mono", 'url("' + ASSET + 'initial.png")');
+    m.classList.add("on");
+  };
+  mono.src = ASSET + "initial.png";
+  if (CARD_URL) { $("#bk2").href = CARD_URL; $("#bk1").hidden = false; $("#bk2").hidden = false; }
+  if (!PHOTO_SCRIPT_URL) erEl.textContent = "Halaman belum disambungkan ke Google Drive (PHOTO_SCRIPT_URL kosong).";
+})();
+
+/* Guest name: from ?to=Nama_Tetamu in the link, else what they typed last time */
+(function () { var n = "";
+  try { var v = new URLSearchParams(location.search).get("to"); if (v) n = v.replace(/_/g, " ").trim(); } catch (e) {}
+  guestEl.value = n || lsGet("guestName") || ""; })();
+guestEl.addEventListener("change", function () { lsSet("guestName", guestEl.value.trim()); });
+
+function needName() {
+  var n = guestEl.value.trim();
+  if (!n) { erEl.textContent = "Sila isi nama anda dahulu."; guestEl.focus(); return null; }
+  erEl.textContent = ""; lsSet("guestName", n); return n;
+}
+
+function guessType(f) {
+  if (f.type) return f.type;
+  if (/\.(mov|qt)$/i.test(f.name)) return "video/quicktime";
+  if (/\.(mp4|m4v|3gp|webm)$/i.test(f.name)) return "video/mp4";
+  if (/\.(heic|heif)$/i.test(f.name)) return "image/heic";
+  return "image/jpeg";
+}
+
+function onFiles(e) {
+  var files = Array.prototype.slice.call(e.target.files || []); e.target.value = "";
+  if (!files.length) return;
+  var name = needName(); if (!name) return;
+  if (!PHOTO_SCRIPT_URL) { erEl.textContent = "Halaman belum disambungkan ke Google Drive."; return; }
+  files.forEach(function (f) {
+    var type = guessType(f), li = document.createElement("li");
+    li.innerHTML = '<span class="th"></span><span class="inf"><span class="fn"></span><span class="bar"><i></i></span></span><span class="st">…</span>';
+    li.querySelector(".fn").textContent = f.name;
+    var th = li.querySelector(".th");
+    if (/^image\/(jpe?g|png|gif|webp)$/.test(type)) { try { th.style.backgroundImage = "url(" + URL.createObjectURL(f) + ")"; } catch (x) {} }
+    else th.textContent = /^video/.test(type) ? "▶" : "✦";
+    listEl.insertBefore(li, listEl.firstChild);
+    queue.push({ file: f, type: type, li: li, guest: name });
+  });
+  $("#keep").hidden = false; pump();
+}
+
+function pump() {
+  while (active < PARALLEL && queue.length) {
+    active++;
+    upload(queue.shift()).then(done, done);
+  }
+}
+function done() { active--; pump(); }
+function setSt(job, t, cls) { job.li.querySelector(".st").textContent = t; job.li.className = cls || ""; }
+
+function getUrl(job) {
+  return fetch(PHOTO_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "uploadUrl", guest: job.guest, fileName: job.file.name,
+      mimeType: job.type, size: job.file.size, origin: location.origin })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) throw new Error(j.error || "server");
+    return j.url;
+  });
+}
+
+function upload(job) {
+  var f = job.file;
+  if (f.size > MAX_MB * 1048576) { setSt(job, "Terlalu besar", "bad"); return Promise.resolve(); }
+  setSt(job, "0%");
+  return getUrl(job)
+    .then(function (url) { return put(job, url); })
+    .then(function () {
+      job.li.querySelector(".bar i").style.width = "100%";
+      setSt(job, "✓", "ok"); sent++;
+      $("#sum").style.display = "block"; $("#sumN").textContent = sent;
+    })
+    .catch(function (err) {
+      console.log(err);
+      setSt(job, "Gagal · cuba lagi", "bad");
+      job.li.onclick = function () { job.li.onclick = null; queue.push(job); pump(); };
+    });
+}
+
+function put(job, url) {
+  return new Promise(function (resolve, reject) {
+    var x = new XMLHttpRequest();
+    x.open("PUT", url, true);
+    x.setRequestHeader("Content-Type", job.type);
+    x.upload.onprogress = function (e) {
+      if (!e.lengthComputable) return;
+      var p = Math.round(e.loaded / e.total * 100);
+      job.li.querySelector(".bar i").style.width = p + "%"; setSt(job, p + "%");
+    };
+    x.onload = function () { (x.status === 200 || x.status === 201) ? resolve() : reject(x.status); };
+    x.onerror = function () { reject("network"); };
+    x.send(job.file);
+  });
+}
+
+$("#pick").addEventListener("change", onFiles);
+$("#snap").addEventListener("change", onFiles);
+addEventListener("beforeunload", function (e) { if (active || queue.length) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>
