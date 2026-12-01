@@ -29,6 +29,9 @@ body{min-height:100vh;color:#fff;font-family:'Montserrat',system-ui,sans-serif;f
 .mono{display:none;width:clamp(90px,24cqw,140px);aspect-ratio:var(--ar,.55);background:linear-gradient(165deg,#fffaf1 0%,#f0e6d3 50%,#dacbaf 100%);-webkit-mask:var(--mono) center/contain no-repeat;mask:var(--mono) center/contain no-repeat;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .mono.on{display:block}
 .ttl{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;text-transform:uppercase;letter-spacing:.24em;margin-right:-.24em;font-size:clamp(19px,5.6cqw,30px)}
+.nm-img{line-height:0;display:none}.nm-img img{display:inline-block;height:auto}
+.n-all{width:clamp(190px,52cqw,320px)}
+.names.img .nm-img{display:block}.names.img .nm{display:none}
 .nm{font-family:'Great Vibes',cursive;font-size:clamp(34px,10cqw,54px);line-height:1.15}
 .dt{font-size:clamp(11px,3cqw,14px);font-weight:600;letter-spacing:.14em}
 .it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(15px,4cqw,19px);line-height:1.6;opacity:.92}
@@ -67,8 +70,11 @@ li.ok .st{color:var(--ok)}li.bad{cursor:pointer;border-color:rgba(255,183,168,.6
  <section class="deco">
   <span class="mono rv" id="mono" role="img" aria-label="Monogram S &amp; N"></span>
   <p class="ttl rv" style="--i:1;margin-top:6cqw">Kongsi Kenangan</p>
-  <p class="nm rv" style="--i:2;margin-top:2cqw">Syazwan &amp; Nazura</p>
-  <p class="dt rv" style="--i:3;margin-top:1.5cqw">AHAD | 29 OGOS 2027</p>
+  <div class="names rv" id="names" style="--i:2;margin-top:4cqw">
+   <p class="nm">Syazwan &amp; Nazura</p>
+   <p class="nm-img"><img class="n-all" src="nama.png" alt="Syazwan &amp; Nazura"></p>
+  </div>
+  <p class="dt rv" style="--i:3;margin-top:4cqw">AHAD | 29 OGOS 2027</p>
   <span class="vline rv" style="--i:4;margin:4cqw 0" aria-hidden="true"></span>
   <p class="it rv" style="--i:5">Terima kasih kerana meraikan hari bahagia kami.<br>Sudilah kiranya berkongsi gambar &amp; video<br>yang anda rakam sepanjang majlis.</p>
 
@@ -95,7 +101,7 @@ li.ok .st{color:var(--ok)}li.bad{cursor:pointer;border-color:rgba(255,183,168,.6
 <script>
 /* ===== CONFIG ===== */
 /* 👉 Paste your Apps Script Web App link (ends with /exec) between the quotes */
-var PHOTO_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQ1yw_YCl4uiSsUF8XFAsRFoRMSD7axIDYzUBGvFHIyLKLCVx8beVemt30OKCe0ien/exec";
+var PHOTO_SCRIPT_URL = "";
 /* Optional: link back to the invitation card, e.g. "https://kad-anda.vercel.app/". Leave "" to hide. */
 var CARD_URL = "";
 /* Artwork: put hiasan-atas.jpg, hiasan-bawah.jpg and initial.png in the SAME folder as this file
@@ -126,6 +132,10 @@ function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     m.classList.add("on");
   };
   mono.src = ASSET + "initial.png";
+  /* Names: lettering from the card cover (nama.png, in the same folder) */
+  var nm = new Image();
+  nm.onload = function () { $("#names").classList.add("img"); };
+  nm.src = ASSET + "nama.png";
   if (CARD_URL) { $("#bk2").href = CARD_URL; $("#bk1").hidden = false; $("#bk2").hidden = false; }
   if (!PHOTO_SCRIPT_URL) erEl.textContent = "Halaman belum disambungkan ke Google Drive (PHOTO_SCRIPT_URL kosong).";
 })();
