@@ -1,157 +1,390 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#360002">
-<title>Kongsi Kenangan · Syazwan &amp; Nazura</title>
-<meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Galeri Kenangan · Syazwan &amp; Nazura</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#360002;--gold:#eadfca;--ok:#bfe3c3;--err:#ffb7a8;--top:none;--bottom:none;--mono:none}
+/* ===== Theme: same as the invitation card (burgundy #360002, antique gold, Great Vibes / Cormorant / Montserrat) ===== */
+:root{--bg:#360002;--bg2:#4a0a12;--gold:#eadfca;--gold2:#d9c49a;--line:rgba(234,223,202,.45);--card:rgba(255,255,255,.05);--ok:#bfe3c3;--err:#ffb7a8;--top:none;--bottom:none}
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;background-color:var(--bg)}
-body{min-height:100vh;color:#fff;font-family:'Montserrat',system-ui,sans-serif;font-weight:500;line-height:1.45;-webkit-tap-highlight-color:transparent;overflow-x:hidden;
+html,body{margin:0;padding:0;background:var(--bg)}
+body{min-height:100vh;color:#fff;font:500 15px/1.45 'Montserrat',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden;
  background-image:radial-gradient(circle at 78% 30%,rgba(255,170,170,.06) 0 70px,transparent 71px),radial-gradient(circle at 15% 55%,rgba(255,170,170,.05) 0 110px,transparent 111px),radial-gradient(circle at 70% 85%,rgba(255,170,170,.05) 0 90px,transparent 91px);background-attachment:fixed}
-#sparkle{position:fixed;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cg fill='%23fff' fill-opacity='.35'%3E%3Ccircle cx='30' cy='22' r='1.2'/%3E%3Ccircle cx='120' cy='90' r='.9'/%3E%3Ccircle cx='96' cy='30' r='.7'/%3E%3Ccircle cx='24' cy='120' r='1'/%3E%3Ccircle cx='150' cy='150' r='.8'/%3E%3Ccircle cx='70' cy='70' r='.6'/%3E%3C/g%3E%3C/svg%3E");background-size:240px 240px;animation:twinkle 5s ease-in-out infinite alternate}
+body.lock{overflow:hidden}
+#sparkle{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cg fill='%23fff' fill-opacity='.35'%3E%3Ccircle cx='30' cy='22' r='1.2'/%3E%3Ccircle cx='120' cy='90' r='.9'/%3E%3Ccircle cx='96' cy='30' r='.7'/%3E%3Ccircle cx='24' cy='120' r='1'/%3E%3Ccircle cx='150' cy='150' r='.8'/%3E%3Ccircle cx='70' cy='70' r='.6'/%3E%3C/g%3E%3C/svg%3E");background-size:240px 240px;animation:twinkle 5s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.3}to{opacity:1}}
-.col{position:relative;width:100%;max-width:640px;margin:0 auto;container-type:inline-size}
-.deco{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30cqw 9cqw 40cqw;min-height:100vh;min-height:100svh}
-.deco::before,.deco::after{content:"";position:absolute;left:0;right:0;height:51.86cqw;background-repeat:no-repeat;background-size:100% auto;pointer-events:none;z-index:0}
-.deco::before{top:0;background-image:var(--top);background-position:top;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-.deco::after{bottom:0;background-image:var(--bottom);background-position:bottom;-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
-.deco>*{position:relative;z-index:1;margin:0;max-width:100%}
-/* simple gold lines when the artwork pictures are not linked */
-.noart .deco{padding-top:16cqw;padding-bottom:20cqw}
-.noart .deco::before,.noart .deco::after{height:1px;left:12%;right:12%;background:linear-gradient(90deg,transparent,#e8cf98,transparent);-webkit-mask-image:none;mask-image:none}
-.noart .deco::before{top:8cqw}.noart .deco::after{bottom:10cqw}
-.rv{opacity:0;filter:blur(8px);transform:translateY(10px);animation:rv 1s ease forwards;animation-delay:calc(var(--i,0)*120ms)}
-@keyframes rv{to{opacity:1;filter:none;transform:none}}
-.mono{display:none;width:clamp(90px,24cqw,140px);aspect-ratio:var(--ar,.55);background:linear-gradient(165deg,#fffaf1 0%,#f0e6d3 50%,#dacbaf 100%);-webkit-mask:var(--mono) center/contain no-repeat;mask:var(--mono) center/contain no-repeat;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
-.mono.on{display:block}
-.ttl{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;text-transform:uppercase;letter-spacing:.24em;margin-right:-.24em;font-size:clamp(19px,5.6cqw,30px)}
-.nm-img{line-height:0;display:none}.nm-img img{display:inline-block;height:auto}
-.n-all{width:clamp(190px,52cqw,320px)}
-.names.img .nm-img{display:block}.names.img .nm{display:none}
-.nm{font-family:'Great Vibes',cursive;font-size:clamp(34px,10cqw,54px);line-height:1.15}
-.dt{font-size:clamp(11px,3cqw,14px);font-weight:600;letter-spacing:.14em}
-.it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(15px,4cqw,19px);line-height:1.6;opacity:.92}
-.vline{width:1.5px;height:clamp(22px,6.5cqw,38px);background:#fff;flex:none;opacity:.9}
-.lbl{font-size:clamp(11px,2.9cqw,13px);letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:.6em!important}
-.box{width:100%;max-width:420px}
-.inp{display:block;width:100%;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(234,223,202,.8);border-radius:3px;font:500 16px 'Montserrat',sans-serif;padding:.75em .8em;text-align:center}
-.inp::placeholder{color:rgba(255,255,255,.6)}
-.inp:focus{outline:2px solid var(--gold);outline-offset:1px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2.6cqw,14px);margin-top:1.1em}
-.btn{display:flex;align-items:center;justify-content:center;gap:.45em;cursor:pointer;border-radius:999px;font:700 clamp(11.5px,3.1cqw,14px) 'Montserrat',sans-serif;letter-spacing:.1em;padding:1em .6em;user-select:none;transition:transform .15s}
-.btn:active{transform:scale(.96)}
-.btn.gold{background:linear-gradient(180deg,#fbf6ec,#e2d5bd);color:var(--bg);border:1px solid var(--gold)}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.btn svg{width:1.25em;height:1.25em;flex:none}
-input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.err{color:var(--err);font-size:.9em;min-height:1.2em;margin:.6em 0 0!important}
-.sum{display:none;margin-top:1.2em!important;padding:.8em 1em;border:1px solid rgba(234,223,202,.55);border-radius:3px;background:rgba(0,0,0,.18)}
-.sum b{font-size:1.6em}.sum span{display:block;font-size:.8em;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
-ul{list-style:none;padding:0;margin:.9em 0 0;text-align:left}
-li{display:flex;gap:.75em;align-items:center;padding:.6em .7em;margin-bottom:.5em;background:rgba(255,255,255,.05);border:1px solid rgba(234,223,202,.35);border-radius:3px;font-size:.85em}
-.th{width:44px;height:44px;flex:none;border-radius:2px;background:rgba(234,223,202,.15) center/cover no-repeat;display:grid;place-items:center;color:var(--gold)}
-.inf{flex:1;min-width:0}
-.fn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{display:block;height:3px;background:rgba(234,223,202,.2);border-radius:2px;margin-top:.45em;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8cf98,#fbf6ec);transition:width .2s}
-.st{flex:none;font-size:.85em;font-weight:600;color:var(--gold)}
-li.ok .st{color:var(--ok)}li.bad{cursor:pointer;border-color:rgba(255,183,168,.6)}li.bad .st{color:var(--err)}
-.note{font-size:clamp(12px,3.2cqw,14px);opacity:.8;margin-top:1em!important}
-.back{color:var(--gold);font-size:.85em;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid rgba(234,223,202,.5)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;filter:none;transform:none}}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.caps{text-transform:uppercase;letter-spacing:.24em;margin-right:-.24em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border-radius:999px;font:700 13px 'Montserrat',sans-serif;letter-spacing:.1em;padding:1em 1.3em;cursor:pointer;border:1px solid var(--gold);transition:transform .15s,opacity .2s;text-decoration:none;user-select:none}
+.btn:active{transform:scale(.96)}.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.gold{background:linear-gradient(180deg,#fbf6ec,#e2d5bd);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn svg{width:1.3em;height:1.3em;flex:none}
+.inp{display:block;width:100%;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(234,223,202,.8);border-radius:4px;font:500 16px 'Montserrat',sans-serif;padding:.8em .9em}
+.inp::placeholder{color:rgba(255,255,255,.55)}.inp:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
+.names-img{display:block;margin:0 auto;height:auto}
+.screen{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--bg);overflow:auto}
+
+/* ===== 1. Envelope intro ===== */
+#intro .t1{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.3em;margin:0 0 6px}
+#intro .t2{font-size:44px;margin:0;line-height:1.2}
+#intro .t3{font-size:12px;letter-spacing:.14em;opacity:.85;margin:6px 0 34px}
+.env{position:relative;width:min(78vw,320px);aspect-ratio:1.45;margin:40px auto 30px;cursor:pointer;perspective:900px}
+.env-back{position:absolute;inset:0;background:#5a0f19;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:linear-gradient(180deg,#fffaf1,#efe4d0);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3a0a10;transition:transform 1.1s cubic-bezier(.6,0,.2,1) .5s;z-index:1;padding:8px}
+.letter .script{font-size:clamp(26px,8vw,36px);line-height:1.1;color:#4a0a12}
+.letter small{font-size:10px;letter-spacing:.2em;margin-top:6px}
+.env-front{position:absolute;inset:0;z-index:2;border-radius:6px;background:
+ linear-gradient(to top right,#6b1420 49.6%,transparent 50%) left bottom/50.2% 100% no-repeat,
+ linear-gradient(to top left,#6b1420 49.6%,transparent 50%) right bottom/50.2% 100% no-repeat;pointer-events:none}
+.env-front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(170deg,transparent 49.5%,#61121d 50%) left/50.2% 100% no-repeat,linear-gradient(190deg,transparent 49.5%,#61121d 50%) right/50.2% 100% no-repeat}
+.env-flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;transform-origin:top;transition:transform .8s ease,z-index 0s .4s;
+ background:linear-gradient(to bottom right,#7a1a27 49.6%,transparent 50%) left top/50.2% 100% no-repeat,linear-gradient(to bottom left,#7a1a27 49.6%,transparent 50%) right top/50.2% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);z-index:4;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6ead2,#cdb994 70%,#a88d5f);display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.4);transition:opacity .4s;color:#4a0a12;font:400 24px 'Great Vibes',cursive}
+.env.open .seal{opacity:0}
+.env.open .env-flap{transform:rotateX(180deg);z-index:0}
+.env.open .letter{transform:translateY(-58%)}
+.tap{font-family:'Cormorant Garamond',serif;font-style:italic;opacity:.8;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+
+/* ===== 2. Name ===== */
+#nameS .box{width:min(100%,360px)}
+#nameS .t1{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.3em;margin:0 0 8px}
+#nameS .inp{text-align:center;margin:26px 0 14px}
+#nameS .btn{width:100%}
+
+/* ===== 3. App ===== */
+#app{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 0 110px;container-type:inline-size}
+.hero{position:relative;text-align:center;padding:30cqw 6cqw 4cqw}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:51.86cqw;background:var(--top) top/100% auto no-repeat;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);pointer-events:none}
+.noart .hero{padding-top:12cqw}
+.noart .hero::before{height:1px;left:15%;right:15%;top:6cqw;background:linear-gradient(90deg,transparent,#e8cf98,transparent);-webkit-mask-image:none;mask-image:none}
+.hero>*{position:relative}
+.hero .t1{color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.3em;margin:0 0 8px}
+.hero .nm{font-size:clamp(40px,12cqw,60px);margin:0;line-height:1.15}
+.hero .names-img{width:clamp(150px,40cqw,230px)}
+.hero .dt{font-size:12px;font-weight:600;letter-spacing:.14em;margin:10px 0 0}
+.hero .ven{font-size:12px;opacity:.75;margin:4px 0 0}
+.hero .cnt{display:inline-block;margin-top:12px;font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:.35em 1em}
+.hi{padding:6px 5cqw 0;text-align:center}
+.hi h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;margin:10px 0 2px}
+.hi p{margin:0;font-size:13px;opacity:.8}
+.hi a{color:var(--gold);font-size:12px;text-decoration:underline;cursor:pointer}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 5cqw 0}
+.acts .btn{padding:1.05em .6em;font-size:12.5px}
+.banner{margin:14px 5cqw 0;padding:.8em 1em;border:1px solid rgba(255,183,168,.5);background:rgba(255,183,168,.1);color:#ffd9d0;border-radius:4px;font-size:13px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;padding:26px 5cqw 10px}
+.sec-h h3{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:30px;color:var(--gold)}
+.sec-h span{font-size:12px;opacity:.8}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 5cqw 14px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;padding:.65em;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;cursor:pointer;color:var(--gold)}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 5cqw;align-items:start}
+.gcol{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer}
+.ph{position:relative;background:rgba(234,223,202,.08);min-height:120px;line-height:0}
+.ph img{width:100%;height:auto;display:block}
+.ph.bad{min-height:150px;display:grid;place-items:center;line-height:1.4;color:var(--gold);font-size:12px}
+.ph .who{position:absolute;left:6px;bottom:6px;background:rgba(30,0,4,.72);border-radius:999px;padding:.3em .7em;font-size:11px;line-height:1.2;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heart{position:absolute;right:6px;bottom:6px;display:inline-flex;align-items:center;gap:.3em;background:rgba(30,0,4,.72);border:0;border-radius:999px;padding:.3em .65em;font-size:12px;line-height:1.2;cursor:pointer}
+.heart svg{width:14px;height:14px}
+.heart.on svg{fill:#ff6b7f;stroke:#ff6b7f}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(30,0,4,.7);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:16px;line-height:1}
+.cap{padding:.7em .8em .8em;font-size:13px;line-height:1.45}
+.cap p{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cap b{display:block;color:var(--gold);font-size:11px;margin-top:.35em}
+.empty{grid-column:1/-1;text-align:center;padding:30px 10px;opacity:.8;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px}
+
+/* wishes */
+.wform{margin:0 5cqw;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.wform small{display:block;font-size:12px;opacity:.8;margin-bottom:8px}
+.wform .btn{width:100%;margin-top:10px}
+.wlist{display:grid;gap:10px;padding:14px 5cqw 0}
+.wish{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.wish .wb{flex:1;min-width:0}
+.wish .wn{font-weight:600;font-size:13px;color:var(--gold)}.wish .wt{font-size:11px;opacity:.65;margin-left:.4em;font-weight:500;color:#fff}
+.wish p{margin:.3em 0 0;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.wish img{width:52px;height:52px;object-fit:cover;border-radius:4px;flex:none;align-self:center}
+.av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--bg);background:var(--gold)}
+
+/* bottom nav */
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:rgba(40,0,3,.94);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+#nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(234,223,202,.7);cursor:pointer;padding:4px}
+#nav button.on{color:var(--gold)}
+#nav svg{width:22px;height:22px}
+#nav .mid span.c{width:58px;height:58px;margin-top:-30px;border-radius:50%;background:linear-gradient(180deg,#fbf6ec,#e2d5bd);color:var(--bg);display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gold),0 8px 18px rgba(0,0,0,.4)}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(20,0,2,.97);display:flex;flex-direction:column}
+.ov-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-items:center;cursor:pointer;font-size:18px;line-height:1;color:#fff}
+.sheet{margin-top:auto;background:var(--bg);border-top:1px solid var(--gold);border-radius:16px 16px 0 0;max-height:88vh;overflow:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px}
+.sheet .sub{margin:0 0 12px;font-size:12px;opacity:.8}
+.ulist{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.ulist li{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:12.5px}
+.ulist .th{width:44px;height:44px;flex:none;border-radius:3px;background:rgba(234,223,202,.15) center/cover no-repeat;display:grid;place-items:center;color:var(--gold)}
+.ulist .inf{flex:1;min-width:0}.ulist .fn{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:block;height:3px;background:rgba(234,223,202,.2);border-radius:2px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8cf98,#fbf6ec);transition:width .2s}
+.ulist .st{flex:none;font-weight:600;color:var(--gold);font-size:12px}
+.ulist li.ok .st{color:var(--ok)}.ulist li.bad .st{color:var(--err)}.ulist li.bad{cursor:pointer}
+.sheet .btn{width:100%;margin-top:10px}
+
+/* viewer */
+#viewer .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;touch-action:pan-y}
+#viewer .stage img{max-width:100%;max-height:100%;object-fit:contain}
+#viewer .stage iframe{width:100%;height:100%;border:0;max-width:720px}
+#viewer .nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(30,0,4,.6);color:var(--gold);font-size:22px;cursor:pointer;display:grid;place-items:center}
+#viewer .prev{left:8px}#viewer .next{right:8px}
+#viewer .info{display:flex;gap:10px;align-items:center;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#viewer .info .wb{flex:1;min-width:0}
+#viewer .info b{display:block;font-size:14px}#viewer .info small{opacity:.7;font-size:12px}
+#viewer .info p{margin:.3em 0 0;font-size:13px;white-space:pre-wrap;max-height:5.6em;overflow:auto}
+#viewer .heart{position:static;background:rgba(255,255,255,.08);border:1px solid var(--line);padding:.5em .9em;font-size:13px}
+
+/* slideshow */
+#slides{background:#1a0002;cursor:none}
+#slides .sl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.2s ease}
+#slides .sl.in{opacity:1}
+#slides .sl .bgb{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(30px) brightness(.45)}
+#slides .sl img.m{position:relative;max-width:92%;max-height:82%;object-fit:contain;box-shadow:0 20px 50px rgba(0,0,0,.6);border:6px solid #fbf6ec}
+#slides .lab{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:clamp(14px,2.2vw,24px);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+#slides .lab b{color:var(--gold);font-weight:600}
+#slides .wcard{position:relative;max-width:min(80%,900px);text-align:center;padding:5vh 6vw;border:1px solid var(--gold);background:rgba(54,0,2,.85)}
+#slides .wcard p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,3.6vw,46px);line-height:1.4;margin:0}
+#slides .wcard b{display:block;margin-top:1em;color:var(--gold);font-size:clamp(14px,1.8vw,22px);letter-spacing:.1em}
+#slides .brand{position:absolute;top:3%;left:0;right:0;text-align:center;z-index:2;pointer-events:none}
+#slides .brand .script{font-size:clamp(28px,4vw,54px);text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#slides .brand small{display:block;font-size:clamp(11px,1.3vw,15px);letter-spacing:.2em;color:var(--gold)}
+#slides .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:3;cursor:pointer}
+#slides .hint{position:absolute;inset:0;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;opacity:.85}
+
+/* photobooth */
+#booth{background:#120001}
+#booth .ov-top{justify-content:space-between}
+.pb-steps{display:flex;gap:6px;justify-content:center;margin-top:6px}.pb-steps i{width:5px;height:5px;border-radius:50%;background:rgba(234,223,202,.3)}.pb-steps i.on{background:var(--gold)}
+.pb-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 16px calc(16px + env(safe-area-inset-bottom));min-height:0;overflow:auto}
+.pb-cam{position:relative;width:min(100%,520px);aspect-ratio:4/3;background:#000;border-radius:6px;overflow:hidden;margin-top:8px;flex:none}
+.pb-cam video{width:100%;height:100%;object-fit:cover}
+.pb-cam.mir video{transform:scaleX(-1)}
+.pb-cd{position:absolute;inset:0;display:grid;place-items:center;font:400 130px 'Great Vibes',cursive;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}
+.pb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.pb-flash.go{animation:flash .45s ease}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.pb-flip{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pb-err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:13px;line-height:1.6}
+.pb-msg{margin:16px 0 10px;font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;text-align:center}
+.pb-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,520px)}
+.pb-slots button{aspect-ratio:4/3;border:1px dashed rgba(234,223,202,.4);border-radius:4px;background:center/cover no-repeat rgba(255,255,255,.03);color:rgba(234,223,202,.6);font-size:14px;cursor:pointer;position:relative;padding:0}
+.pb-slots button.cur{border-color:var(--gold);border-style:dashed;border-width:2px}
+.pb-slots button.full{border:1px solid var(--line)}
+.pb-slots button.full::after{content:"↻";position:absolute;right:4px;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:12px;line-height:20px}
+.pb-ctl{display:flex;align-items:center;justify-content:space-between;width:min(100%,520px);margin-top:18px}
+.pb-ctl .side{width:90px;display:flex}.pb-ctl .side.r{justify-content:flex-end}
+.shutter{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.35);background-clip:padding-box;cursor:pointer;transition:transform .15s}
+.shutter:active{transform:scale(.92)}.shutter[disabled]{opacity:.35}
+.lnk{background:none;border:0;color:rgba(234,223,202,.8);font-size:12px;cursor:pointer;padding:8px}
+.ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;cursor:pointer;color:#fff}
+.pb-done{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,520px);margin-top:14px}
+.themes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:10px calc(50% - 90px);scrollbar-width:none;flex:none}
+.themes::-webkit-scrollbar{display:none}
+.themes canvas{flex:none;width:180px;height:540px;scroll-snap-align:center;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.5);transition:transform .25s,opacity .25s;opacity:.55;transform:scale(.9)}
+.themes canvas.on{opacity:1;transform:none}
+.th-name{font-family:'Cormorant Garamond',serif;font-size:24px;margin:12px 0 2px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(234,223,202,.3)}.dots i.on{background:var(--gold)}
+.pb-wide{width:min(100%,520px)}
+.printer{position:relative;width:200px;height:600px;overflow:hidden;margin-top:6px;flex:none}
+.printer canvas{width:200px;height:600px;transform:translateY(-102%);animation:print 2.6s cubic-bezier(.4,0,.2,1) .3s forwards;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.printer.top{border-top:6px solid #2a0205;border-radius:3px}
+@keyframes print{to{transform:none}}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;background:var(--gold);color:var(--bg);font-weight:600;font-size:13px;padding:.6em 1.2em;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.printer canvas{transform:none}}
 </style>
 </head>
 <body class="noart">
 <div id="sparkle" aria-hidden="true"></div>
-<main class="col">
- <section class="deco">
-  <span class="mono rv" id="mono" role="img" aria-label="Monogram S &amp; N"></span>
-  <p class="ttl rv" style="--i:1;margin-top:6cqw">Kongsi Kenangan</p>
-  <div class="names rv" id="names" style="--i:2;margin-top:4cqw">
-   <p class="nm">Syazwan &amp; Nazura</p>
-   <p class="nm-img"><img class="n-all" src="nama.png" alt="Syazwan &amp; Nazura"></p>
-  </div>
-  <p class="dt rv" style="--i:3;margin-top:4cqw">AHAD | 29 OGOS 2027</p>
-  <span class="vline rv" style="--i:4;margin:4cqw 0" aria-hidden="true"></span>
-  <p class="it rv" style="--i:5">Terima kasih kerana meraikan hari bahagia kami.<br>Sudilah kiranya berkongsi gambar &amp; video<br>yang anda rakam sepanjang majlis.</p>
 
-  <div class="box rv" style="--i:6;margin-top:7cqw">
-   <p class="lbl">Nama anda</p>
-   <input class="inp" id="guest" placeholder="Contoh: Mak Long Kiah" autocomplete="name" maxlength="60">
-   <div class="btns">
-    <label class="btn gold" for="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>PILIH GAMBAR</label>
-    <label class="btn ghost" for="snap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>AMBIL GAMBAR</label>
-   </div>
-   <input id="pick" type="file" accept="image/*,video/*" multiple>
-   <input id="snap" type="file" accept="image/*,video/*" capture="environment">
-   <p class="err" id="er" role="alert"></p>
-   <div class="sum" id="sum" aria-live="polite"><b id="sumN">0</b><span>fail dihantar · terima kasih!</span></div>
-   <ul id="list"></ul>
-   <p class="note" id="keep" hidden>Sila kekalkan halaman ini terbuka sehingga semua fail bertanda ✓</p>
-  </div>
+<!-- 1. Envelope -->
+<section id="intro" class="screen" hidden>
+ <p class="t1">GALERI KENANGAN</p>
+ <p class="t2 script">Syazwan &amp; Nazura</p>
+ <p class="t3">WALIMATULURUS · AHAD, 29 OGOS 2027</p>
+ <div class="env" id="env" role="button" aria-label="Buka">
+  <div class="env-back"></div>
+  <div class="letter"><span class="script">Syazwan<br>&amp; Nazura</span><small>GALERI KENANGAN</small></div>
+  <div class="env-front"></div>
+  <div class="env-flap"></div>
+  <div class="seal">S&amp;N</div>
+ </div>
+ <p class="tap">Ketik sampul untuk membuka</p>
+</section>
 
-  <span class="vline rv" id="bk1" style="--i:7;margin:8cqw 0 4cqw" aria-hidden="true" hidden></span>
-  <a class="back rv" id="bk2" style="--i:8" href="#" hidden>KEMBALI KE KAD JEMPUTAN</a>
- </section>
+<!-- 2. Name -->
+<section id="nameS" class="screen" hidden>
+ <div class="box">
+  <p class="t1">WALIMATULURUS</p>
+  <div id="nameTitle"><p class="script" style="font-size:46px;margin:0;line-height:1.15">Syazwan &amp; Nazura</p></div>
+  <form id="nameF" novalidate>
+   <input class="inp" id="nameIn" placeholder="Masukkan nama anda" autocomplete="name" maxlength="60">
+   <button class="btn gold">TERUSKAN</button>
+  </form>
+ </div>
+</section>
+
+<!-- 3. App -->
+<main id="app" hidden>
+ <header class="hero">
+  <p class="t1">GALERI KENANGAN</p>
+  <div id="heroNames"><p class="nm script">Syazwan &amp; Nazura</p></div>
+  <p class="dt">AHAD | 29 OGOS 2027</p>
+  <p class="ven">Arcum Tent, Majma Mall, Kuching</p>
+  <span class="cnt" id="cnt">0 gambar · 0 ucapan</span>
+ </header>
+ <div id="cfgBanner" class="banner" hidden>Belum disambungkan ke Google Drive: isi <b>SCRIPT_URL</b> dalam fail ini.</div>
+
+ <div id="pGaleri">
+  <div class="hi"><h2>Hai, <span class="meName"></span>!</h2><p>Jom kongsi gambar &amp; kenangan bersama pengantin.</p><a id="chg1">Bukan <span class="meName"></span>? Tukar nama</a></div>
+  <div class="acts">
+   <button class="btn gold" id="bUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>GAMBAR &amp; VIDEO</button>
+   <button class="btn ghost" id="bBooth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="1"/><path d="M7 8h10M7 14h10"/></svg>PHOTOBOOTH</button>
+  </div>
+  <input id="fileIn" type="file" accept="image/*,video/*" multiple hidden>
+  <div class="sec-h"><h3>Kenangan</h3><span id="memCnt"></span></div>
+  <div class="tabs" role="tablist"><button class="on" data-tab="photo">GAMBAR</button><button data-tab="strip">PHOTOBOOTH</button></div>
+  <div class="grid" id="grid"></div>
+ </div>
+
+ <div id="pUcapan" hidden>
+  <div class="sec-h"><h3>Ucapan untuk pengantin</h3></div>
+  <form class="wform" id="wF" novalidate>
+   <small>Menghantar sebagai <b class="meName"></b> · <a id="chg2" style="color:var(--gold);text-decoration:underline;cursor:pointer">tukar</a></small>
+   <textarea class="inp" id="wIn" maxlength="1000" placeholder="Tulis ucapan untuk pengantin…"></textarea>
+   <button class="btn gold" id="wBtn">HANTAR UCAPAN</button>
+  </form>
+  <div class="wlist" id="wlist"></div>
+ </div>
 </main>
 
+<nav id="nav" hidden>
+ <button data-nav="galeri" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Galeri</button>
+ <button class="mid" data-nav="slides"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M10 8l4 2-4 2z" fill="currentColor"/><path d="M12 16v4M8 20h8"/></svg></span>Slideshow</button>
+ <button data-nav="ucapan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Ucapan</button>
+</nav>
+
+<!-- Upload sheet -->
+<div class="ov" id="upOv" hidden>
+ <div class="sheet">
+  <h3>Kongsi kenangan</h3>
+  <p class="sub">Dihantar sebagai <b class="meName"></b></p>
+  <ul class="ulist" id="ulist"></ul>
+  <textarea class="inp" id="upCap" maxlength="600" placeholder="Tulis ucapan untuk pengantin (pilihan)"></textarea>
+  <button class="btn gold" id="upGo">HANTAR</button>
+  <button class="btn ghost" id="upX">BATAL</button>
+ </div>
+</div>
+
+<!-- Viewer -->
+<div class="ov" id="viewer" hidden>
+ <div class="ov-top"><span id="vCount"></span><button class="x" id="vX" aria-label="Tutup">✕</button></div>
+ <div class="stage" id="vStage"></div>
+ <div class="info" id="vInfo"></div>
+</div>
+
+<!-- Slideshow -->
+<div class="ov" id="slides" hidden>
+ <div class="brand"><div class="script">Syazwan &amp; Nazura</div><small>GALERI KENANGAN · 29 OGOS 2027</small></div>
+ <button class="x" id="sX" aria-label="Tutup">✕</button>
+ <div id="sWrap"></div>
+</div>
+
+<!-- Photobooth -->
+<div class="ov" id="booth" hidden>
+ <div class="ov-top"><button class="x" id="pbX" aria-label="Tutup">✕</button><div><div id="pbTitle">PHOTOBOOTH</div><div class="pb-steps" id="pbDots"><i></i><i></i><i></i></div></div><span style="width:38px"></span></div>
+ <div class="pb-body" id="pbBody"></div>
+ <input id="pbFile" type="file" accept="image/*" capture="user" hidden>
+</div>
+
 <script>
-/* ===== CONFIG ===== */
-/* 👉 Paste your Apps Script Web App link (ends with /exec) between the quotes */
-var PHOTO_SCRIPT_URL = "";
-/* Optional: link back to the invitation card, e.g. "https://kad-anda.vercel.app/". Leave "" to hide. */
-var CARD_URL = "";
-/* Artwork: put hiasan-atas.jpg, hiasan-bawah.jpg and initial.png in the SAME folder as this file
-   (copy them from your invitation card). If they are missing, simple gold lines are shown instead. */
-var ASSET = "";
-var MAX_MB = 1024, PARALLEL = 2;
+/* =====================================================================
+   CONFIG — edit these
+   ===================================================================== */
+const CFG = {
+  SCRIPT_URL: "",   // 👉 your Apps Script Web App link (ends with /exec)
+  CARD_URL: "",     // optional: link to the invitation card
+  COUPLE: "Syazwan & Nazura",
+  STRIP_DATE: "29 · 08 · 2027",
+  MAX_MB: 1024
+};
+/* Artwork in the same folder: nama.png, hiasan-atas.jpg, hiasan-bawah.jpg (optional) */
 
-var $ = function (s) { return document.querySelector(s); };
-var guestEl = $("#guest"), listEl = $("#list"), erEl = $("#er");
-var queue = [], active = 0, sent = 0;
-function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+/* ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
+const sess = { get(k) { try { return sessionStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { sessionStorage.setItem(k, v) } catch (e) {} } };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let ME = store.get("kk_name") || "";
+let FEED = { posts: [], wishes: [] }, TAB = "photo", VIEW = "galeri";
+let liked = new Set(JSON.parse(store.get("kk_liked") || "[]"));
+const localThumb = {};
+const A = {}; // loaded artwork
 
-(function () {
-  var top = new Image();
-  top.onload = function () {
-    var r = document.documentElement.style;
-    r.setProperty("--top", 'url("' + ASSET + 'hiasan-atas.jpg")');
-    r.setProperty("--bottom", 'url("' + ASSET + 'hiasan-bawah.jpg")');
-    document.body.classList.remove("noart");
-  };
-  top.src = ASSET + "hiasan-atas.jpg";
-  var mono = new Image();
-  mono.onload = function () {
-    var m = $("#mono");
-    m.style.setProperty("--ar", (mono.naturalWidth / mono.naturalHeight).toFixed(3));
-    document.documentElement.style.setProperty("--mono", 'url("' + ASSET + 'initial.png")');
-    m.classList.add("on");
-  };
-  mono.src = ASSET + "initial.png";
-  /* Names: lettering from the card cover (nama.png, in the same folder) */
-  var nm = new Image();
-  nm.onload = function () { $("#names").classList.add("img"); };
-  nm.src = ASSET + "nama.png";
-  if (CARD_URL) { $("#bk2").href = CARD_URL; $("#bk1").hidden = false; $("#bk2").hidden = false; }
-  if (!PHOTO_SCRIPT_URL) erEl.textContent = "Halaman belum disambungkan ke Google Drive (PHOTO_SCRIPT_URL kosong).";
-})();
-
-/* Guest name: from ?to=Nama_Tetamu in the link, else what they typed last time */
-(function () { var n = "";
-  try { var v = new URLSearchParams(location.search).get("to"); if (v) n = v.replace(/_/g, " ").trim(); } catch (e) {}
-  guestEl.value = n || lsGet("guestName") || ""; })();
-guestEl.addEventListener("change", function () { lsSet("guestName", guestEl.value.trim()); });
-
-function needName() {
-  var n = guestEl.value.trim();
-  if (!n) { erEl.textContent = "Sila isi nama anda dahulu."; guestEl.focus(); return null; }
-  erEl.textContent = ""; lsSet("guestName", n); return n;
+function toast(m) { $$(".toast").forEach(t => t.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2800) }
+function lock(on) { document.body.classList.toggle("lock", on) }
+function ago(t, long) {
+  const s = (Date.now() - t) / 1000; let v;
+  if (s < 60) return "baru";
+  if (s < 3600) v = Math.floor(s / 60) + (long ? " minit" : "m");
+  else if (s < 86400) v = Math.floor(s / 3600) + (long ? " jam" : "j");
+  else v = Math.floor(s / 86400) + (long ? " hari" : "h");
+  return long ? v + " lalu" : v;
 }
+const COLORS = ["#eadfca", "#e8cf98", "#f3c9b8", "#d9c49a", "#f1d9a8", "#e6c3c8"];
+function avatar(n) { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `<span class="av" style="background:${COLORS[h % COLORS.length]}">${esc((String(n).trim()[0] || "?").toUpperCase())}</span>` }
+const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 
+/* ---------- Drive images ---------- */
+const imgUrl = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+const imgUrl2 = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+window.imgErr = el => {
+  const s = +(el.dataset.s || 0); el.dataset.s = s + 1;
+  if (s === 0) el.src = imgUrl2(el.dataset.id, el.dataset.w || 640);
+  else { const p = el.parentElement; el.remove(); if (p) { p.classList.add("bad"); if (!p.querySelector(".bmsg")) p.insertAdjacentHTML("afterbegin", '<span class="bmsg">Sedang diproses…</span>') } }
+};
+const imgTag = (p, w, cls = "") => `<img class="${cls}" ${localThumb[p.f] ? `src="${localThumb[p.f]}"` : `src="${imgUrl(p.f, w)}" data-id="${p.f}" data-w="${w}" onerror="imgErr(this)"`} alt="" loading="lazy" referrerpolicy="no-referrer">`;
+
+/* ---------- API ---------- */
+async function api(action, data) {
+  if (!CFG.SCRIPT_URL) throw new Error("SCRIPT_URL kosong");
+  const r = await fetch(CFG.SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...data }) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || "server"); return j;
+}
+async function loadFeed() {
+  if (!CFG.SCRIPT_URL) return;
+  try { const r = await fetch(CFG.SCRIPT_URL + "?action=feed&_=" + Date.now()); const j = await r.json(); if (j.ok) { FEED = { posts: j.posts || [], wishes: j.wishes || [] }; renderAll() } } catch (e) { console.log(e) }
+}
+function putFile(url, blob, mime, onp) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open("PUT", url, true); x.setRequestHeader("Content-Type", mime);
+    x.upload.onprogress = e => { if (e.lengthComputable && onp) onp(e.loaded / e.total) };
+    x.onload = () => { if (x.status === 200 || x.status === 201) { let id = ""; try { id = JSON.parse(x.responseText).id } catch (e) {} id ? res(id) : rej("noid") } else rej(x.status) };
+    x.onerror = () => rej("network"); x.send(blob);
+  });
+}
+async function uploadOne(blob, name, mime, type, caption, onp) {
+  if (blob.size > CFG.MAX_MB * 1048576) throw new Error("Fail terlalu besar");
+  const { url } = await api("uploadUrl", { guest: ME, fileName: name, mimeType: mime, size: blob.size, origin: location.origin });
+  const id = await putFile(url, blob, mime, onp);
+  if (/^image\//.test(mime) && !/hei[cf]/.test(mime)) { try { localThumb[id] = URL.createObjectURL(blob) } catch (e) {} }
+  const r = await api("addPost", { guest: ME, fileId: id, type, caption });
+  FEED.posts.unshift(r.post); renderAll(); return r.post;
+}
 function guessType(f) {
   if (f.type) return f.type;
   if (/\.(mov|qt)$/i.test(f.name)) return "video/quicktime";
@@ -160,82 +393,297 @@ function guessType(f) {
   return "image/jpeg";
 }
 
-function onFiles(e) {
-  var files = Array.prototype.slice.call(e.target.files || []); e.target.value = "";
-  if (!files.length) return;
-  var name = needName(); if (!name) return;
-  if (!PHOTO_SCRIPT_URL) { erEl.textContent = "Halaman belum disambungkan ke Google Drive."; return; }
-  files.forEach(function (f) {
-    var type = guessType(f), li = document.createElement("li");
-    li.innerHTML = '<span class="th"></span><span class="inf"><span class="fn"></span><span class="bar"><i></i></span></span><span class="st">…</span>';
-    li.querySelector(".fn").textContent = f.name;
-    var th = li.querySelector(".th");
-    if (/^image\/(jpe?g|png|gif|webp)$/.test(type)) { try { th.style.backgroundImage = "url(" + URL.createObjectURL(f) + ")"; } catch (x) {} }
-    else th.textContent = /^video/.test(type) ? "▶" : "✦";
-    listEl.insertBefore(li, listEl.firstChild);
-    queue.push({ file: f, type: type, li: li, guest: name });
-  });
-  $("#keep").hidden = false; pump();
-}
-
-function pump() {
-  while (active < PARALLEL && queue.length) {
-    active++;
-    upload(queue.shift()).then(done, done);
+/* ---------- Artwork ---------- */
+const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src });
+async function loadArt() {
+  [A.nama, A.atas, A.bawah] = await Promise.all([loadImg("nama.png"), loadImg("hiasan-atas.jpg"), loadImg("hiasan-bawah.jpg")]);
+  if (A.atas) { document.documentElement.style.setProperty("--top", 'url("hiasan-atas.jpg")'); document.body.classList.remove("noart") }
+  if (A.nama) {
+    $("#heroNames").innerHTML = '<img class="names-img" src="nama.png" alt="Syazwan &amp; Nazura">';
+    $("#nameTitle").innerHTML = '<img class="names-img" src="nama.png" alt="Syazwan &amp; Nazura" style="width:min(56vw,210px);margin:6px auto 0">';
   }
 }
-function done() { active--; pump(); }
-function setSt(job, t, cls) { job.li.querySelector(".st").textContent = t; job.li.className = cls || ""; }
 
-function getUrl(job) {
-  return fetch(PHOTO_SCRIPT_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "uploadUrl", guest: job.guest, fileName: job.file.name,
-      mimeType: job.type, size: job.file.size, origin: location.origin })
-  }).then(function (r) { return r.json(); }).then(function (j) {
-    if (!j.ok) throw new Error(j.error || "server");
-    return j.url;
-  });
+/* ---------- Flow: envelope → name → app ---------- */
+function show(id) { ["intro", "nameS"].forEach(s => $("#" + s).hidden = s !== id); const app = id === "app"; $("#app").hidden = !app; $("#nav").hidden = !app; lock(!app) }
+function boot() {
+  try { const v = new URLSearchParams(location.search).get("to"); if (v && !ME) { ME = v.replace(/_/g, " ").trim().slice(0, 60); store.set("kk_name", ME) } } catch (e) {}
+  if (!CFG.SCRIPT_URL) $("#cfgBanner").hidden = false;
+  if (sess.get("kk_intro")) afterIntro(); else show("intro");
+  loadArt(); loadFeed(); setInterval(() => { if (!document.hidden && $("#slides").hidden) loadFeed() }, 25000);
 }
+$("#env").onclick = () => { const e = $("#env"); if (e.classList.contains("open")) return; e.classList.add("open"); sess.set("kk_intro", "1"); setTimeout(afterIntro, 2000) };
+function afterIntro() { if (ME) openApp(); else askName() }
+function askName() { $("#nameIn").value = ME; show("nameS"); setTimeout(() => $("#nameIn").focus(), 300) }
+$("#nameF").onsubmit = e => { e.preventDefault(); const v = $("#nameIn").value.trim(); if (!v) { $("#nameIn").focus(); return } ME = v.slice(0, 60); store.set("kk_name", ME); openApp() };
+function openApp() { $$(".meName").forEach(x => x.textContent = ME); show("app"); renderAll() }
+$("#chg1").onclick = $("#chg2").onclick = askName;
 
-function upload(job) {
-  var f = job.file;
-  if (f.size > MAX_MB * 1048576) { setSt(job, "Terlalu besar", "bad"); return Promise.resolve(); }
-  setSt(job, "0%");
-  return getUrl(job)
-    .then(function (url) { return put(job, url); })
-    .then(function () {
-      job.li.querySelector(".bar i").style.width = "100%";
-      setSt(job, "✓", "ok"); sent++;
-      $("#sum").style.display = "block"; $("#sumN").textContent = sent;
-    })
-    .catch(function (err) {
-      console.log(err);
-      setSt(job, "Gagal · cuba lagi", "bad");
-      job.li.onclick = function () { job.li.onclick = null; queue.push(job); pump(); };
-    });
+/* ---------- Render ---------- */
+function renderAll() {
+  const P = FEED.posts, W = FEED.wishes;
+  $("#cnt").textContent = `${P.length} gambar · ${W.length + P.filter(p => p.c).length} ucapan`;
+  $("#memCnt").textContent = P.length + " memori";
+  renderGrid(); renderWishes();
 }
-
-function put(job, url) {
-  return new Promise(function (resolve, reject) {
-    var x = new XMLHttpRequest();
-    x.open("PUT", url, true);
-    x.setRequestHeader("Content-Type", job.type);
-    x.upload.onprogress = function (e) {
-      if (!e.lengthComputable) return;
-      var p = Math.round(e.loaded / e.total * 100);
-      job.li.querySelector(".bar i").style.width = p + "%"; setSt(job, p + "%");
-    };
-    x.onload = function () { (x.status === 200 || x.status === 201) ? resolve() : reject(x.status); };
-    x.onerror = function () { reject("network"); };
-    x.send(job.file);
-  });
+const shown = () => FEED.posts.filter(p => TAB === "strip" ? p.type === "strip" : p.type !== "strip");
+function card(p, i) {
+  return `<article class="card" data-i="${i}"><div class="ph">${imgTag(p, 640)}${p.type === "video" ? '<span class="play">▶</span>' : ""}<span class="who">${esc(p.g)} · ${ago(p.t)}</span><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button></div>${p.c ? `<div class="cap"><p>${esc(p.c)}</p>${p.c.length > 110 ? "<b>Baca lagi</b>" : ""}</div>` : ""}</article>`;
 }
+function renderGrid() {
+  const L = shown(), c = [[], []];
+  L.forEach((p, i) => c[i % 2].push(card(p, i)));
+  $("#grid").innerHTML = L.length ? `<div class="gcol">${c[0].join("")}</div><div class="gcol">${c[1].join("")}</div>` :
+    `<p class="empty">${TAB === "strip" ? "Belum ada photo strip. Cuba Photobooth!" : "Belum ada gambar. Jadilah yang pertama berkongsi kenangan."}</p>`;
+}
+function renderWishes() {
+  const items = FEED.wishes.map(w => ({ t: w.t, g: w.g, x: w.x })).concat(FEED.posts.filter(p => p.c).map(p => ({ t: p.t, g: p.g, x: p.c, p })));
+  items.sort((a, b) => b.t - a.t);
+  $("#wlist").innerHTML = items.length ? items.map(w => `<div class="wish">${avatar(w.g)}<div class="wb"><span class="wn">${esc(w.g)}<span class="wt">${ago(w.t, true)}</span></span><p>${esc(w.x)}</p></div>${w.p && w.p.type !== "video" ? imgTag(w.p, 200) : ""}</div>`).join("") :
+    `<p class="empty">Belum ada ucapan. Tinggalkan doa &amp; ucapan anda.</p>`;
+}
+$$(".tabs button").forEach(b => b.onclick = () => { TAB = b.dataset.tab; $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); renderGrid() });
+$("#grid").addEventListener("click", e => {
+  const h = e.target.closest("[data-like]"); if (h) { e.stopPropagation(); toggleLike(h.dataset.like); return }
+  const c = e.target.closest(".card"); if (c) openViewer(shown(), +c.dataset.i);
+});
 
-$("#pick").addEventListener("change", onFiles);
-$("#snap").addEventListener("change", onFiles);
-addEventListener("beforeunload", function (e) { if (active || queue.length) { e.preventDefault(); e.returnValue = ""; } });
+/* ---------- Likes ---------- */
+async function toggleLike(id) {
+  const p = FEED.posts.find(x => x.id === id); if (!p) return;
+  const on = !liked.has(id); on ? liked.add(id) : liked.delete(id); p.l = Math.max(0, p.l + (on ? 1 : -1));
+  store.set("kk_liked", JSON.stringify([...liked])); paintHearts(p);
+  try { const r = await api("like", { id, delta: on ? 1 : -1 }); p.l = r.likes; paintHearts(p) }
+  catch (e) { on ? liked.delete(id) : liked.add(id); p.l = Math.max(0, p.l + (on ? -1 : 1)); store.set("kk_liked", JSON.stringify([...liked])); paintHearts(p); toast("Tidak dapat disambung. Cuba lagi.") }
+}
+function paintHearts(p) { $$(`[data-like="${p.id}"]`).forEach(b => { b.classList.toggle("on", liked.has(p.id)); b.querySelector("span").textContent = p.l }) }
+
+/* ---------- Bottom nav ---------- */
+$$("#nav button").forEach(b => b.onclick = () => {
+  const n = b.dataset.nav; if (n === "slides") { openSlides(); return }
+  VIEW = n; $$("#nav button").forEach(x => x.classList.toggle("on", x === b));
+  $("#pGaleri").hidden = n !== "galeri"; $("#pUcapan").hidden = n !== "ucapan"; scrollTo(0, n === "ucapan" ? $(".hero").offsetHeight - 20 : 0);
+});
+
+/* ---------- Upload photos & videos ---------- */
+let upJobs = [];
+$("#bUp").onclick = () => { if (!CFG.SCRIPT_URL) { toast("SCRIPT_URL belum diisi"); return } $("#fileIn").click() };
+$("#fileIn").onchange = e => {
+  const files = [...(e.target.files || [])]; e.target.value = ""; if (!files.length) return;
+  upJobs = files.map(f => ({ f, type: guessType(f), done: false }));
+  $("#ulist").innerHTML = upJobs.map((j, i) => `<li data-i="${i}"><span class="th"></span><span class="inf"><span class="fn">${esc(j.f.name)}</span><span class="bar"><i></i></span></span><span class="st"></span></li>`).join("");
+  upJobs.forEach((j, i) => { const th = $(`#ulist [data-i="${i}"] .th`); if (/^image\/(jpe?g|png|gif|webp)$/.test(j.type)) th.style.backgroundImage = `url(${URL.createObjectURL(j.f)})`; else th.textContent = /^video/.test(j.type) ? "▶" : "✦" });
+  $("#upCap").value = ""; $("#upGo").disabled = false; $("#upGo").textContent = `HANTAR ${files.length} FAIL`; $("#upX").textContent = "BATAL";
+  $("#upOv").hidden = false; lock(true);
+};
+$("#upX").onclick = () => { if (upJobs.some(j => j.busy)) { if (!confirm("Upload masih berjalan. Tutup juga?")) return } $("#upOv").hidden = true; lock(false) };
+$("#upGo").onclick = async () => {
+  const go = $("#upGo"); go.disabled = true; go.textContent = "MENGHANTAR…";
+  const cap = $("#upCap").value.trim(); let capUsed = false;
+  const run = async (j, i) => {
+    const li = $(`#ulist [data-i="${i}"]`), st = li.querySelector(".st"), bar = li.querySelector(".bar i");
+    j.busy = true; li.className = ""; st.textContent = "0%";
+    const c = !capUsed && cap ? (capUsed = true, cap) : "";
+    try { await uploadOne(j.f, j.f.name, j.type, "photo", c, p => { bar.style.width = Math.round(p * 100) + "%"; st.textContent = Math.round(p * 100) + "%" }); j.done = true; li.className = "ok"; st.textContent = "✓"; bar.style.width = "100%" }
+    catch (err) { console.log(err); if (c) capUsed = false; li.className = "bad"; st.textContent = "Gagal · ketik"; li.onclick = () => { li.onclick = null; run(j, i).then(finish) } }
+    j.busy = false;
+  };
+  const finish = () => { const ok = upJobs.filter(j => j.done).length; if (upJobs.some(j => j.busy)) return;
+    go.textContent = ok === upJobs.length ? "✓ TERIMA KASIH!" : `${ok}/${upJobs.length} BERJAYA`; $("#upX").textContent = "TUTUP";
+    if (ok === upJobs.length) setTimeout(() => { if (!$("#upOv").hidden) { $("#upOv").hidden = true; lock(false); toast("Terima kasih! Kenangan anda telah dikongsi.") } }, 1400) };
+  let k = 0; const worker = async () => { while (k < upJobs.length) { const i = k++; await run(upJobs[i], i) } };
+  await Promise.all([worker(), worker()]); finish();
+};
+
+/* ---------- Viewer ---------- */
+let VL = [], VI = 0;
+function openViewer(list, i) { VL = list; VI = i; $("#viewer").hidden = false; lock(true); drawViewer() }
+function drawViewer() {
+  const p = VL[VI]; if (!p) return;
+  $("#vCount").textContent = `${VI + 1} / ${VL.length}`;
+  $("#vStage").innerHTML = (p.type === "video"
+    ? `<iframe src="https://drive.google.com/file/d/${p.f}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+    : imgTag(p, 1600)) + (VI > 0 ? '<button class="nav prev" aria-label="Sebelum">‹</button>' : "") + (VI < VL.length - 1 ? '<button class="nav next" aria-label="Seterusnya">›</button>' : "");
+  $("#vInfo").innerHTML = `${avatar(p.g)}<div class="wb"><b>${esc(p.g)}</b><small>${ago(p.t, true)}</small>${p.c ? `<p>${esc(p.c)}</p>` : ""}</div><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button>`;
+}
+const vGo = d => { const n = VI + d; if (n < 0 || n >= VL.length) return; VI = n; drawViewer() };
+$("#viewer").addEventListener("click", e => { const h = e.target.closest("[data-like]"); if (h) { toggleLike(h.dataset.like); return } if (e.target.closest(".prev")) vGo(-1); if (e.target.closest(".next")) vGo(1) });
+$("#vX").onclick = () => { $("#viewer").hidden = true; $("#vStage").innerHTML = ""; lock(false) };
+let tx = null; $("#vStage").addEventListener("touchstart", e => { tx = e.touches[0].clientX }, { passive: true });
+$("#vStage").addEventListener("touchend", e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) vGo(d < 0 ? 1 : -1); tx = null }, { passive: true });
+addEventListener("keydown", e => { if (!$("#viewer").hidden) { if (e.key === "ArrowLeft") vGo(-1); if (e.key === "ArrowRight") vGo(1); if (e.key === "Escape") $("#vX").click() } else if (!$("#slides").hidden && e.key === "Escape") closeSlides() });
+
+/* ---------- Slideshow (for the projector / TV) ---------- */
+let SS = { i: 0, t: null, poll: null };
+function slideItems() {
+  const P = FEED.posts.filter(p => p.type !== "video"), W = FEED.wishes.concat(FEED.posts.filter(p => p.c && p.type === "video").map(p => ({ g: p.g, x: p.c })));
+  const out = []; let w = 0; P.forEach((p, i) => { out.push({ p }); if ((i + 1) % 3 === 0 && W.length) out.push({ w: W[w++ % W.length] }) });
+  if (!P.length) W.forEach(x => out.push({ w: x })); return out;
+}
+function openSlides() {
+  $("#slides").hidden = false; lock(true); SS.i = 0; $("#sWrap").innerHTML = "";
+  try { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el) } catch (e) {}
+  nextSlide(); SS.t = setInterval(nextSlide, 6500); SS.poll = setInterval(loadFeed, 20000);
+}
+function nextSlide() {
+  const L = slideItems(), wrap = $("#sWrap");
+  if (!L.length) { wrap.innerHTML = '<div class="hint">Menunggu gambar pertama…</div>'; return }
+  const it = L[SS.i++ % L.length], d = document.createElement("div"); d.className = "sl";
+  if (it.p) { const src = localThumb[it.p.f] || imgUrl(it.p.f, 1600); d.innerHTML = `<div class="bgb" style="background-image:url('${src}')"></div><img class="m" src="${src}" data-id="${it.p.f}" data-w="1600" onerror="imgErr(this)" referrerpolicy="no-referrer" alt=""><div class="lab">📷 <b>${esc(it.p.g)}</b>${it.p.c ? " · " + esc(it.p.c.slice(0, 90)) : ""}</div>` }
+  else d.innerHTML = `<div class="wcard"><p>“${esc(it.w.x.slice(0, 280))}”</p><b>— ${esc(it.w.g)}</b></div>`;
+  wrap.appendChild(d); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("in")));
+  const old = [...wrap.children].slice(0, -1); setTimeout(() => old.forEach(o => o.remove()), 1300);
+}
+function closeSlides() { clearInterval(SS.t); clearInterval(SS.poll); $("#slides").hidden = true; $("#sWrap").innerHTML = ""; lock(false); try { if (document.fullscreenElement) document.exitFullscreen() } catch (e) {} }
+$("#sX").onclick = closeSlides;
+
+/* ---------- Wishes ---------- */
+$("#wF").onsubmit = async e => {
+  e.preventDefault(); const t = $("#wIn").value.trim(); if (!t) { $("#wIn").focus(); return }
+  const b = $("#wBtn"); b.disabled = true; b.textContent = "MENGHANTAR…";
+  try { const r = await api("wish", { guest: ME, text: t }); FEED.wishes.unshift(r.wish); $("#wIn").value = ""; renderAll(); toast("Terima kasih atas ucapan anda 💛") }
+  catch (err) { toast("Gagal menghantar. Semak internet dan cuba lagi.") }
+  b.disabled = false; b.textContent = "HANTAR UCAPAN";
+};
+
+/* =====================================================================
+   PHOTOBOOTH — 3 snaps → choose a theme → printed strip → gallery
+   ===================================================================== */
+const PB = { stream: null, facing: "user", shots: [null, null, null], cur: 0, busy: false, theme: 0, strip: null };
+$("#bBooth").onclick = () => { if (!CFG.SCRIPT_URL) { toast("SCRIPT_URL belum diisi"); return } openBooth() };
+$("#pbX").onclick = closeBooth;
+function openBooth() { PB.shots = [null, null, null]; PB.cur = 0; PB.strip = null; $("#booth").hidden = false; lock(true); pbStep1() }
+function closeBooth() { stopCam(); $("#booth").hidden = true; lock(false) }
+function stopCam() { if (PB.stream) { PB.stream.getTracks().forEach(t => t.stop()); PB.stream = null } }
+function pbHead(t, step) { $("#pbTitle").textContent = t; $$("#pbDots i").forEach((d, i) => d.classList.toggle("on", i < step)) }
+
+async function startCam() {
+  stopCam(); const v = $("#pbVid"); if (!v) return;
+  try {
+    PB.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: PB.facing, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+    v.srcObject = PB.stream; await v.play().catch(() => {});
+    $(".pb-cam").classList.toggle("mir", PB.facing === "user"); $("#pbErr").hidden = true;
+  } catch (e) {
+    $("#pbErr").hidden = false;
+  }
+}
+function pbStep1() {
+  pbHead("PHOTOBOOTH", 1);
+  $("#pbBody").innerHTML = `
+   <div class="pb-cam"><video id="pbVid" playsinline muted autoplay></video><div class="pb-cd" id="pbCd"></div><div class="pb-flash" id="pbFlash"></div>
+    <button class="pb-flip" id="pbFlip" aria-label="Tukar kamera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button>
+    <div class="pb-err" id="pbErr" hidden><div>Kamera tidak dapat dibuka di sini.<br>Buka pautan ini dalam <b>Safari / Chrome</b>, atau<br><button class="btn ghost" id="pbAlt" style="margin-top:12px">GUNA KAMERA TELEFON</button></div></div></div>
+   <p class="pb-msg" id="pbMsg"></p>
+   <div class="pb-slots" id="pbSlots"></div>
+   <div class="pb-ctl"><div class="side"><button class="lnk" id="pbReset">Mula semula</button></div><button class="shutter" id="pbShot" aria-label="Ambil gambar"></button><div class="side r"></div></div>
+   <div class="pb-done pb-wide" id="pbNextW" hidden><button class="btn ghost" id="pbReset2">MULA SEMULA</button><button class="btn gold" id="pbNext">SETERUSNYA ›</button></div>`;
+  $("#pbFlip").onclick = () => { PB.facing = PB.facing === "user" ? "environment" : "user"; startCam() };
+  $("#pbShot").onclick = snap;
+  $("#pbReset").onclick = $("#pbReset2").onclick = () => { PB.shots = [null, null, null]; PB.cur = 0; paintSlots() };
+  $("#pbNext").onclick = pbStep2;
+  $("#pbAlt").onclick = () => $("#pbFile").click();
+  paintSlots(); startCam();
+}
+function paintSlots() {
+  const full = PB.shots.every(Boolean), n = PB.shots.filter(Boolean).length;
+  $("#pbSlots").innerHTML = PB.shots.map((s, i) => `<button data-s="${i}" class="${s ? "full" : ""} ${!full && i === PB.cur ? "cur" : ""}" style="${s ? `background-image:url(${s.toDataURL("image/jpeg", .6)})` : ""}">${s ? "" : i + 1}</button>`).join("");
+  $$("#pbSlots button").forEach(b => b.onclick = () => { if (PB.busy) return; const i = +b.dataset.s; PB.shots[i] = null; PB.cur = i; paintSlots() });
+  $("#pbMsg").textContent = full ? "Ketik gambar untuk ambil semula" : n ? "Tekan butang untuk snap seterusnya" : "Tiga snap — pose sikit!";
+  pbHead(full ? "PHOTOBOOTH" : n ? `GAMBAR ${n} / 3` : "PHOTOBOOTH", 1);
+  $("#pbShot").disabled = full; $("#pbNextW").hidden = !full; $(".pb-ctl").hidden = full; $("#pbReset").hidden = !n;
+}
+async function snap() {
+  if (PB.busy) return; const v = $("#pbVid");
+  if (!PB.stream || !v.videoWidth) { $("#pbFile").click(); return }
+  PB.busy = true; $("#pbShot").disabled = true;
+  for (const n of [3, 2, 1]) { $("#pbTitle").textContent = `MENGAMBIL ${PB.cur + 1} / 3`; $("#pbCd").textContent = n; await sleep(800) }
+  $("#pbCd").textContent = ""; const f = $("#pbFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+  PB.shots[PB.cur] = grab(v, v.videoWidth, v.videoHeight, PB.facing === "user");
+  PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0;
+  PB.busy = false; paintSlots();
+}
+function grab(src, sw, sh, mirror) {
+  const W = 960, H = 720, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const r = Math.max(W / sw, H / sh), dw = sw * r, dh = sh * r;
+  if (mirror) { x.translate(W, 0); x.scale(-1, 1) }
+  x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh); return c;
+}
+$("#pbFile").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  const url = URL.createObjectURL(f), im = await loadImg(url); if (!im) { toast("Gambar tidak dapat dibaca"); return }
+  PB.shots[PB.cur] = grab(im, im.naturalWidth, im.naturalHeight, false); PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0; paintSlots();
+};
+
+/* ----- Strip themes ----- */
+function tint(img, color) { const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext("2d"); x.drawImage(img, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); return c }
+function spaced(x, t, cx, y, sp) { const ws = [...t].map(ch => x.measureText(ch).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let px = cx - tot / 2; x.textAlign = "left"; [...t].forEach((ch, i) => { x.fillText(ch, px, y); px += ws[i] + sp }) }
+function namesBlock(x, W, y, h, color) {
+  if (A.nama) { const c = tint(A.nama, color), w = h * c.width / c.height; x.drawImage(c, (W - w) / 2, y, w, h) }
+  else { x.fillStyle = color; x.textAlign = "center"; x.font = "400 92px 'Great Vibes'"; x.fillText("Syazwan", W / 2, y + h * .35); x.font = "400 60px 'Great Vibes'"; x.fillText("&", W / 2, y + h * .58); x.font = "400 92px 'Great Vibes'"; x.fillText("Nazura", W / 2, y + h * .9) }
+}
+const PH = { W: 520, H: 390, X: 40, Y: [150, 560, 970] };
+const THEMES = [
+  { name: "Burgundy Emas", bg: "#360002", frame: "#d9c49a",
+    deco(x, W, H) { x.strokeStyle = "#cbb999"; x.lineWidth = 2; x.strokeRect(16, 16, W - 32, H - 32); x.lineWidth = 1; x.strokeRect(26, 26, W - 52, H - 52) },
+    head(x, W) { x.fillStyle = "#eadfca"; x.font = "600 26px 'Cormorant Garamond'"; spaced(x, "WALIMATULURUS", W / 2, 100, 8) },
+    foot(x, W, H) { namesBlock(x, W, 1395, 270, "#ffffff"); x.fillStyle = "#eadfca"; x.font = "600 24px Montserrat"; spaced(x, CFG.STRIP_DATE, W / 2, 1735, 4) } },
+  { name: "Krim Klasik", bg: "#f6eee2", frame: "#5a0f19",
+    deco(x, W, H) { x.strokeStyle = "#5a0f19"; x.lineWidth = 1.5; x.strokeRect(20, 20, W - 40, H - 40) },
+    head(x, W) { x.fillStyle = "#5a0f19"; x.font = "600 26px 'Cormorant Garamond'"; spaced(x, "KENANGAN KITA", W / 2, 100, 8) },
+    foot(x, W, H) { namesBlock(x, W, 1395, 270, "#5a0f19"); x.fillStyle = "#5a0f19"; x.font = "600 24px Montserrat"; spaced(x, CFG.STRIP_DATE, W / 2, 1735, 4) } },
+  { name: "Mr & Mrs", bg: "#ffffff", frame: null,
+    deco() {},
+    head(x, W) { x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "400 92px 'Great Vibes'"; x.fillText("Mr & Mrs", W / 2, 120) },
+    foot(x, W, H) { x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "400 70px 'Great Vibes'"; x.fillText("Syazwan & Nazura", W / 2, 1520); x.font = "600 22px Montserrat"; spaced(x, CFG.STRIP_DATE, W / 2, 1590, 4); x.font = "28px serif"; x.fillText("♡", W / 2, 1680) } },
+  { name: "Hiasan Emas", bg: "#360002", frame: "#eadfca", need: "bawah",
+    deco(x, W, H) { if (A.bawah) { const h = W * A.bawah.naturalHeight / A.bawah.naturalWidth; x.drawImage(A.bawah, 0, H - h, W, h) } },
+    head(x, W) { x.fillStyle = "#eadfca"; x.font = "600 26px 'Cormorant Garamond'"; spaced(x, "GALERI KENANGAN", W / 2, 100, 8) },
+    foot(x, W, H) { x.fillStyle = "#ffffff"; x.textAlign = "center"; x.font = "400 64px 'Great Vibes'"; x.fillText("Syazwan & Nazura", W / 2, 1445); x.fillStyle = "#eadfca"; x.font = "600 20px Montserrat"; spaced(x, CFG.STRIP_DATE, W / 2, 1490, 4) } }
+];
+const themes = () => THEMES.filter(t => !t.need || A[t.need]);
+function renderStrip(t, scale) {
+  const W = 600, H = 1800, c = document.createElement("canvas"); c.width = W * scale; c.height = H * scale;
+  const x = c.getContext("2d"); x.scale(scale, scale); x.fillStyle = t.bg; x.fillRect(0, 0, W, H); x.textBaseline = "alphabetic";
+  t.deco(x, W, H);
+  PB.shots.forEach((s, i) => { const y = PH.Y[i]; if (t.frame) { x.fillStyle = t.frame; x.fillRect(PH.X - 5, y - 5, PH.W + 10, PH.H + 10) } x.drawImage(s, PH.X, y, PH.W, PH.H) });
+  t.head(x, W); t.foot(x, W, H); return c;
+}
+async function pbStep2() {
+  stopCam(); pbHead("PILIH TEMA", 2);
+  try { await Promise.all(["400 90px 'Great Vibes'", "600 26px 'Cormorant Garamond'", "600 24px Montserrat"].map(f => document.fonts.load(f))) } catch (e) {}
+  const T = themes();
+  $("#pbBody").innerHTML = `<p class="pb-msg">Langkah 2 / 2 · Pilih tema</p><div class="themes" id="pbThemes"></div><p class="th-name" id="pbTn"></p><div class="dots" id="pbTd">${T.map(() => "<i></i>").join("")}</div>
+   <div class="pb-wide"><button class="btn gold" id="pbPrint" style="width:100%">🖨 CETAK</button><button class="btn ghost" id="pbBack" style="width:100%;margin-top:10px">‹ AMBIL SEMULA</button></div>`;
+  const box = $("#pbThemes"); T.forEach((t, i) => { const c = renderStrip(t, .3); c.dataset.i = i; c.onclick = () => c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); box.appendChild(c) });
+  const pick = () => { const r = box.getBoundingClientRect(), mid = r.left + r.width / 2; let best = 0, bd = 1e9; $$("canvas", box).forEach((c, i) => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = i } }); PB.theme = best; $$("canvas", box).forEach((c, i) => c.classList.toggle("on", i === best)); $$("#pbTd i").forEach((d, i) => d.classList.toggle("on", i === best)); $("#pbTn").textContent = T[best].name };
+  box.addEventListener("scroll", () => requestAnimationFrame(pick), { passive: true }); pick();
+  $("#pbBack").onclick = () => pbStep1();
+  $("#pbPrint").onclick = () => pbStep3(T[PB.theme]);
+}
+async function pbStep3(t) {
+  pbHead("MENCETAK…", 3);
+  const strip = renderStrip(t, 1); PB.strip = strip;
+  const view = renderStrip(t, 1); view.style.cssText = "";
+  $("#pbBody").innerHTML = `<div class="printer top" id="pbPr"></div><p class="pb-msg" id="pbSt">Mencetak…</p>
+   <div class="pb-wide" id="pbAfter" hidden><button class="btn gold" id="pbShare" style="width:100%">KONGSI / SIMPAN</button><button class="btn ghost" id="pbGal" style="width:100%;margin-top:10px">LIHAT DI GALERI</button></div>`;
+  $("#pbPr").appendChild(view);
+  const blob = await new Promise(r => strip.toBlob(r, "image/jpeg", .92));
+  const up = uploadOne(blob, "photobooth.jpg", "image/jpeg", "strip", "").then(() => true).catch(err => { console.log(err); return false });
+  const [ok] = await Promise.all([up, sleep(3000)]);
+  pbHead("SIAP", 3); $("#pbPr").classList.remove("top");
+  $("#pbSt").textContent = ok ? "Strip siap dicetak & dimasukkan ke galeri" : "Strip siap, tetapi gagal dihantar ke galeri";
+  $("#pbAfter").hidden = false;
+  if (!ok) { $("#pbGal").textContent = "CUBA HANTAR SEMULA"; $("#pbGal").onclick = async () => { $("#pbGal").disabled = true; try { await uploadOne(blob, "photobooth.jpg", "image/jpeg", "strip", ""); toast("Berjaya dihantar ke galeri"); gotoStrips() } catch (e) { toast("Masih gagal. Semak internet.") } $("#pbGal").disabled = false } }
+  else $("#pbGal").onclick = gotoStrips;
+  $("#pbShare").onclick = async () => {
+    const file = new File([blob], "photobooth-syazwan-nazura.jpg", { type: "image/jpeg" });
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Syazwan & Nazura" }); return } } catch (e) { if (e && e.name === "AbortError") return }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  };
+}
+function gotoStrips() { closeBooth(); TAB = "strip"; $$(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === "strip")); $$("#nav button")[0].click(); renderGrid(); setTimeout(() => $(".tabs").scrollIntoView({ behavior: "smooth" }), 100) }
+
+boot();
 </script>
 </body>
 </html>
