@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#360002">
 <title>Galeri Kenangan · Syazwan &amp; Nazura</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&family=UnifrakturMaguntia&family=Pinyon+Script&family=Courier+Prime&display=swap" rel="stylesheet">
 <style>
 /* ===== Theme: same as the invitation card (burgundy #360002, antique gold, Great Vibes / Cormorant / Montserrat) ===== */
 :root{--bg:#360002;--bg2:#4a0a12;--gold:#eadfca;--gold2:#d9c49a;--line:rgba(234,223,202,.45);--card:rgba(255,255,255,.05);--ok:#bfe3c3;--err:#ffb7a8;--top:none;--bottom:none}
@@ -158,13 +158,14 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 #slides .sl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.2s ease}
 #slides .sl.in{opacity:1}
 #slides .sl .bgb{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(30px) brightness(.45)}
-#slides .sl img.m{position:relative;max-width:92%;max-height:82%;object-fit:contain;box-shadow:0 20px 50px rgba(0,0,0,.6);border:6px solid #fbf6ec}
-#slides .lab{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:clamp(14px,2.2vw,24px);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+#slides .mw{position:absolute;left:4%;right:4%;top:calc(env(safe-area-inset-top) + 16vh);bottom:calc(env(safe-area-inset-bottom) + 10vh);display:flex;align-items:center;justify-content:center}
+#slides .sl img.m{position:relative;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 50px rgba(0,0,0,.6);border:6px solid #fbf6ec}
+#slides .lab{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 3vh);text-align:center;font-size:clamp(14px,2.2vw,24px);text-shadow:0 2px 8px rgba(0,0,0,.7)}
 #slides .lab b{color:var(--gold);font-weight:600}
-#slides .wcard{position:relative;max-width:min(80%,900px);text-align:center;padding:5vh 6vw;border:1px solid var(--gold);background:rgba(54,0,2,.85)}
+#slides .wcard{position:relative;max-width:min(92%,900px);max-height:100%;overflow:hidden;text-align:center;padding:5vh 6vw;border:1px solid var(--gold);background:rgba(54,0,2,.85)}
 #slides .wcard p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,3.6vw,46px);line-height:1.4;margin:0}
 #slides .wcard b{display:block;margin-top:1em;color:var(--gold);font-size:clamp(14px,1.8vw,22px);letter-spacing:.1em}
-#slides .brand{position:absolute;top:3%;left:0;right:0;text-align:center;z-index:2;pointer-events:none}
+#slides .brand{position:absolute;top:calc(env(safe-area-inset-top) + 2.5vh);left:0;right:0;text-align:center;z-index:2;pointer-events:none}
 #slides .brand .bimg{display:block;margin:0 auto 6px;width:clamp(200px,30vw,420px);height:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
 #slides .brand .script{font-size:clamp(28px,4vw,54px);text-shadow:0 2px 10px rgba(0,0,0,.6)}
 #slides .brand small{display:block;font-size:clamp(11px,1.3vw,15px);letter-spacing:.2em;color:var(--gold)}
@@ -194,7 +195,7 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 .pb-ctl .side{width:90px;display:flex}.pb-ctl .side.r{justify-content:flex-end}
 .shutter{width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.35);background-clip:padding-box;cursor:pointer;transition:transform .15s}
 .shutter:active{transform:scale(.92)}.shutter[disabled]{opacity:.35}
-.lnk{background:none;border:0;color:rgba(234,223,202,.8);font-size:12px;cursor:pointer;padding:8px}
+.lnk{white-space:nowrap;background:none;border:0;color:rgba(234,223,202,.8);font-size:12px;cursor:pointer;padding:8px}
 .ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;cursor:pointer;color:#fff}
 .pb-done{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,520px);margin-top:14px}
 .themes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:10px calc(50% - 90px);scrollbar-width:none;flex:none}
@@ -258,6 +259,7 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
   <p class="ven">Arcum Tent, Majma Mall, Kuching</p>
   <span class="cnt" id="cnt">0 gambar · 0 ucapan</span>
  </header>
+ <div id="admBanner" class="banner" hidden style="border-color:var(--gold);background:rgba(234,223,202,.1);color:var(--gold)">👑 <b>Mod Pengantin</b> aktif: anda boleh edit &amp; padam semua gambar dan ucapan. <a id="admOut" style="color:#fff;text-decoration:underline;cursor:pointer">Keluar</a></div>
  <div id="cfgBanner" class="banner" hidden>Belum disambungkan ke Google Drive: isi <b>SCRIPT_URL</b> dalam fail ini.</div>
 
  <div id="pGaleri">
@@ -338,12 +340,12 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
    CONFIG — edit these
    ===================================================================== */
 const CFG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz0T6feQ9xgrF7IrX20a9btTcCYu6qeHZCKiyOa1Wnsr_VrPe7mVUXlFiJDqKz5LIBA/exec",   // 👉 your Apps Script Web App link (ends with /exec)
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwGwLrMqJk-qxHJ9tQmmD1ahHBZqdyzj3bIML7FbJJE9gQ7ZhGjTuVUuBGsOvQ0t2QA/exec",   // 👉 your Apps Script Web App link (ends with /exec)
   CARD_URL: "",     // optional: link to the invitation card
   COUPLE: "Syazwan & Nazura",
   STRIP_DATE: "29 · 08 · 2027",
   LONG_DATE: "29 Ogos 2027",
-  PLACE: "KUCHING, SARAWAK",
+  PLACE: "ARCUM TENT, KUCHING",
   MAX_MB: 1024
 };
 /* Artwork in the same folder: nama.png, hiasan-atas.jpg, hiasan-bawah.jpg (optional) */
@@ -363,7 +365,8 @@ const A = {}; // loaded artwork
 let TOK = store.get("kk_tok"), MYH = "";
 if (!/^[a-f0-9]{32}$/.test(TOK || "")) { const b = new Uint8Array(16); crypto.getRandomValues(b); TOK = [...b].map(x => x.toString(16).padStart(2, "0")).join(""); store.set("kk_tok", TOK) }
 (async () => { try { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(TOK)); MYH = [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 16); renderAll(); if (!$("#viewer").hidden) drawViewer() } catch (e) {} })();
-const mine = x => !!MYH && x && x.o === MYH;
+let PIN = store.get("kk_pin") || "";
+const mine = x => !!x && (!!PIN || (!!MYH && x.o === MYH));
 
 function toast(m) { $$(".toast").forEach(t => t.remove()); const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2800) }
 function lock(on) { document.body.classList.toggle("lock", on) }
@@ -426,8 +429,10 @@ function guessType(f) {
 /* ---------- Artwork ---------- */
 const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src });
 async function loadArt() {
-  [A.nama, A.atas, A.bawah, A.mono, A.baris, A.renda] = await Promise.all([loadImg("nama.png"), loadImg("hiasan-atas.jpg"), loadImg("hiasan-bawah.jpg"), loadImg("initial.png"), loadImg("nama-baris.png"), loadImg("tema-renda.jpg")]);
-  if (A.baris) $("#ssNames").outerHTML = '<img class="bimg" src="nama-baris.png" alt="Syazwan &amp; Nazura">';
+  [A.nama, A.atas, A.bawah, A.mono, A.baris] = await Promise.all([loadImg("nama.png"), loadImg("hiasan-atas.jpg"), loadImg("hiasan-bawah.jpg"), loadImg("initial.png"), loadImg("nama-baris.png")]);
+  let barisSrc = A.baris ? "nama-baris.png" : "";
+  if (!A.baris && A.nama) { try { A.baris = makeBaris(A.nama); if (A.baris) barisSrc = A.baris.toDataURL("image/png") } catch (e) { A.baris = null } }
+  if (barisSrc) $("#ssNames").outerHTML = `<img class="bimg" src="${barisSrc}" alt="Syazwan &amp; Nazura">`;
   if (A.mono) { const s = $("#seal"); s.classList.add("mono"); s.innerHTML = '<span class="seal-m" role="img" aria-label="Monogram"></span>' }
   if (A.atas) { document.documentElement.style.setProperty("--top", 'url("hiasan-atas.jpg")'); document.body.classList.remove("noart") }
   if (A.nama) {
@@ -437,6 +442,33 @@ async function loadArt() {
     $("#nameTitle").innerHTML = '<img class="names-img" src="nama.png" alt="Syazwan &amp; Nazura" style="width:min(56vw,210px);margin:6px auto 0">';
   }
 }
+
+/* One-line names built from nama.png (its three lines: Syazwan / & / Nazura) */
+function makeBaris(img) {
+  const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, W, H).data;
+  const rowInk = y => { for (let i = 0; i < W; i++) if (d[(y * W + i) * 4 + 3] > 20) return true; return false };
+  let bands = [], s = -1;
+  for (let y = 0; y <= H; y++) { const v = y < H && rowInk(y); if (v && s < 0) s = y; if (!v && s >= 0) { bands.push([s, y - 1]); s = -1 } }
+  const big = []; bands.forEach(b => { if (b[1] - b[0] < 14 && big.length) big[big.length - 1][1] = b[1]; else big.push(b) });
+  if (big.length !== 3) return null;
+  const parts = big.map(([y0, y1]) => { let a = W, b = 0; for (let y = y0; y <= y1; y++) for (let i = 0; i < W; i++) if (d[(y * W + i) * 4 + 3] > 20) { if (i < a) a = i; if (i > b) b = i } return { x: a, y: y0, w: b - a + 1, h: y1 - y0 + 1 } });
+  const [p1, p2, p3] = parts, gap = Math.round(p1.h * .11), OW = p1.w + p2.w + p3.w + gap * 2, OH = Math.max(p1.h, p3.h + Math.round(p1.h * .05)) + 4;
+  const o = document.createElement("canvas"); o.width = OW; o.height = OH; const ox = o.getContext("2d");
+  ox.drawImage(c, p1.x, p1.y, p1.w, p1.h, 0, 0, p1.w, p1.h);
+  ox.drawImage(c, p2.x, p2.y, p2.w, p2.h, p1.w + gap, Math.round(p1.h * .3), p2.w, p2.h);
+  ox.drawImage(c, p3.x, p3.y, p3.w, p3.h, p1.w + p2.w + gap * 2, Math.round(p1.h * .05), p3.w, p3.h);
+  return o;
+}
+
+/* ---------- Mod Pengantin (?admin) ---------- */
+function paintAdmin() { $("#admBanner").hidden = !PIN; renderAll() }
+async function adminLogin() {
+  const p = (prompt("Mod Pengantin\nMasukkan PIN:") || "").trim(); if (!p) return;
+  try { await api("checkPin", { pin: p }); PIN = p; store.set("kk_pin", p); paintAdmin(); toast("Mod Pengantin aktif 👑") }
+  catch (e) { toast(/PIN/.test(e.message) ? "PIN salah" : "Tidak dapat disambung. Cuba lagi.") }
+}
+$("#admOut").onclick = () => { PIN = ""; store.set("kk_pin", ""); paintAdmin(); toast("Keluar dari Mod Pengantin") };
 
 /* ---------- Flow: envelope → name → app ---------- */
 function show(id) { ["intro", "nameS"].forEach(s => $("#" + s).hidden = s !== id); const app = id === "app"; $("#app").hidden = !app; $("#nav").hidden = !app; lock(!app) }
@@ -452,6 +484,8 @@ function askName() { $("#nameIn").value = ME; show("nameS"); setTimeout(() => $(
 $("#nameF").onsubmit = e => { e.preventDefault(); const v = $("#nameIn").value.trim(); if (!v) { $("#nameIn").focus(); return } ME = v.slice(0, 60); store.set("kk_name", ME); store.set("kk_anon", ""); openApp() };
 $("#anonBtn").onclick = () => { ME = ""; store.set("kk_name", ""); store.set("kk_anon", "1"); openApp() };
 function openApp() {
+  $("#admBanner").hidden = !PIN;
+  try { if (new URLSearchParams(location.search).has("admin") && !PIN) setTimeout(adminLogin, 400) } catch (e) {}
   $$(".meName").forEach(x => x.textContent = ME || "Tetamu");
   $(".hi h2").innerHTML = ME ? `Hai, ${esc(ME)}!` : "Selamat datang!";
   $("#chg1").textContent = ME ? `Bukan ${ME}? Tukar nama` : "Mahu letak nama? Tambah nama";
@@ -469,7 +503,7 @@ function renderAll() {
 }
 const shown = () => FEED.posts.filter(p => TAB === "strip" ? p.type === "strip" : p.type !== "strip");
 function card(p, i) {
-  return `<article class="card" data-i="${i}"><div class="ph">${imgTag(p, 640)}${mine(p) ? '<span class="mine">ANDA</span>' : ""}${p.type === "video" ? '<span class="play">▶</span>' : ""}<span class="who">${esc(p.g)} · ${ago(p.t)}</span><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button></div>${p.c ? `<div class="cap"><p>${esc(p.c)}</p>${p.c.length > 110 ? "<b>Baca lagi</b>" : ""}</div>` : ""}</article>`;
+  return `<article class="card" data-i="${i}"><div class="ph">${imgTag(p, 640)}${MYH && p.o === MYH ? '<span class="mine">ANDA</span>' : ""}${p.type === "video" ? '<span class="play">▶</span>' : ""}<span class="who">${esc(p.g)} · ${ago(p.t)}</span><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button></div>${p.c ? `<div class="cap"><p>${esc(p.c)}</p>${p.c.length > 110 ? "<b>Baca lagi</b>" : ""}</div>` : ""}</article>`;
 }
 function renderGrid() {
   const L = shown(), c = [[], []];
@@ -570,8 +604,8 @@ function nextSlide() {
   const L = slideItems(), wrap = $("#sWrap");
   if (!L.length) { wrap.innerHTML = '<div class="hint">Menunggu gambar pertama…</div>'; return }
   const it = L[SS.i++ % L.length], d = document.createElement("div"); d.className = "sl";
-  if (it.p) { const src = localThumb[it.p.f] || imgUrl(it.p.f, 1600); d.innerHTML = `<div class="bgb" style="background-image:url('${src}')"></div><img class="m" src="${src}" data-id="${it.p.f}" data-w="1600" onerror="imgErr(this)" referrerpolicy="no-referrer" alt=""><div class="lab">📷 <b>${esc(it.p.g)}</b>${it.p.c ? " · " + esc(it.p.c.slice(0, 90)) : ""}</div>` }
-  else d.innerHTML = `<div class="wcard"><p>“${esc(it.w.x.slice(0, 280))}”</p><b>— ${esc(it.w.g)}</b></div>`;
+  if (it.p) { const src = localThumb[it.p.f] || imgUrl(it.p.f, 1600); d.innerHTML = `<div class="bgb" style="background-image:url('${src}')"></div><div class="mw"><img class="m" src="${src}" data-id="${it.p.f}" data-w="1600" onerror="imgErr(this)" referrerpolicy="no-referrer" alt=""></div><div class="lab">📷 <b>${esc(it.p.g)}</b>${it.p.c ? " · " + esc(it.p.c.slice(0, 90)) : ""}</div>` }
+  else d.innerHTML = `<div class="mw"><div class="wcard"><p>“${esc(it.w.x.slice(0, 280))}”</p><b>— ${esc(it.w.g)}</b></div></div>`;
   wrap.appendChild(d); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("in")));
   const old = [...wrap.children].slice(0, -1); setTimeout(() => old.forEach(o => o.remove()), 1300);
 }
@@ -597,18 +631,18 @@ $("#edGo").onclick = async () => {
   if (!ED) return; const { k, x, del } = ED, go = $("#edGo"); go.disabled = true; go.textContent = del ? "MEMADAM…" : "MENYIMPAN…";
   try {
     if (del) {
-      await api(k === "w" ? "deleteWish" : "deletePost", { id: x.id, token: TOK });
+      await api(k === "w" ? "deleteWish" : "deletePost", { id: x.id, token: TOK, pin: PIN });
       if (k === "w") FEED.wishes = FEED.wishes.filter(i => i !== x);
       else { FEED.posts = FEED.posts.filter(i => i !== x); const vi = VL.indexOf(x); if (vi >= 0) { VL.splice(vi, 1); if (!VL.length) $("#vX").click(); else { VI = Math.min(VI, VL.length - 1); drawViewer() } } }
       toast(k === "w" ? "Ucapan dipadam" : "Telah dipadam dari galeri");
     } else {
       const v = $("#edIn").value.trim();
-      if (k === "w") { if (!v) { go.disabled = false; go.textContent = "SIMPAN"; $("#edIn").focus(); return } const r = await api("editWish", { id: x.id, token: TOK, text: v }); x.x = r.x }
-      else { const r = await api("editPost", { id: x.id, token: TOK, caption: v }); x.c = r.c; if (!$("#viewer").hidden) drawViewer() }
+      if (k === "w") { if (!v) { go.disabled = false; go.textContent = "SIMPAN"; $("#edIn").focus(); return } const r = await api("editWish", { id: x.id, token: TOK, pin: PIN, text: v }); x.x = r.x }
+      else { const r = await api("editPost", { id: x.id, token: TOK, pin: PIN, caption: v }); x.c = r.c; if (!$("#viewer").hidden) drawViewer() }
       toast("Disimpan ✓");
     }
     renderAll(); closeEdit();
-  } catch (err) { go.disabled = false; go.textContent = del ? "YA, PADAM" : "SIMPAN"; toast(/kebenaran/i.test(err.message) ? "Hanya boleh diubah dari telefon yang menghantarnya." : "Gagal. Semak internet dan cuba lagi.") }
+  } catch (err) { go.disabled = false; go.textContent = del ? "YA, PADAM" : "SIMPAN"; if (PIN && /kebenaran/i.test(err.message)) { PIN = ""; store.set("kk_pin", ""); paintAdmin() } toast(/kebenaran/i.test(err.message) ? "Tiada kebenaran. Gambar ini dihantar dari telefon/browser lain." : "Gagal. Semak internet dan cuba lagi.") }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-ed],[data-del]"); if (!b) return; e.stopPropagation(); openEdit(b.dataset.ed || b.dataset.del, !!b.dataset.del) }, true);
 
@@ -624,10 +658,10 @@ $("#wF").onsubmit = async e => {
 /* =====================================================================
    PHOTOBOOTH — 3 snaps → choose a theme → printed strip → gallery
    ===================================================================== */
-const PB = { stream: null, facing: "user", shots: [null, null, null], cur: 0, busy: false, theme: 0, strip: null };
+const PB = { stream: null, facing: "user", shots: [null, null, null], cur: 0, busy: false, theme: 0, t: null, strip: null };
 $("#bBooth").onclick = () => { if (!CFG.SCRIPT_URL) { toast("SCRIPT_URL belum diisi"); return } openBooth() };
 $("#pbX").onclick = closeBooth;
-function openBooth() { PB.shots = [null, null, null]; PB.cur = 0; PB.strip = null; $("#booth").hidden = false; lock(true); pbStep1() }
+function openBooth() { PB.shots = []; PB.cur = 0; PB.strip = null; PB.t = null; $("#booth").hidden = false; lock(true); pbChoose() }
 function closeBooth() { stopCam(); $("#booth").hidden = true; lock(false) }
 function stopCam() { if (PB.stream) { PB.stream.getTracks().forEach(t => t.stop()); PB.stream = null } }
 function pbHead(t, step) { $("#pbTitle").textContent = t; $$("#pbDots i").forEach((d, i) => d.classList.toggle("on", i < step)) }
@@ -643,42 +677,48 @@ async function startCam() {
   }
 }
 function pbStep1() {
-  pbHead("PHOTOBOOTH", 1);
+  pbHead("PHOTOBOOTH", 2);
   $("#pbBody").innerHTML = `
    <div class="pb-cam"><video id="pbVid" playsinline muted autoplay></video><div class="pb-cd" id="pbCd"></div><div class="pb-flash" id="pbFlash"></div>
     <button class="pb-flip" id="pbFlip" aria-label="Tukar kamera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button>
     <div class="pb-err" id="pbErr" hidden><div>Kamera tidak dapat dibuka di sini.<br>Buka pautan ini dalam <b>Safari / Chrome</b>, atau<br><button class="btn ghost" id="pbAlt" style="margin-top:12px">GUNA KAMERA TELEFON</button></div></div></div>
    <p class="pb-msg" id="pbMsg"></p>
    <div class="pb-slots" id="pbSlots"></div>
-   <div class="pb-ctl"><div class="side"><button class="lnk" id="pbReset">Mula semula</button></div><button class="shutter" id="pbShot" aria-label="Ambil gambar"></button><div class="side r"></div></div>
-   <div class="pb-done pb-wide" id="pbNextW" hidden><button class="btn ghost" id="pbReset2">MULA SEMULA</button><button class="btn gold" id="pbNext">SETERUSNYA ›</button></div>`;
+   <div class="pb-ctl"><div class="side"><button class="lnk" id="pbReset">Mula semula</button></div><button class="shutter" id="pbShot" aria-label="Ambil gambar"></button><div class="side r"><button class="lnk" id="pbTheme">‹ Tukar tema</button></div></div>
+   <div class="pb-done pb-wide" id="pbNextW" hidden><button class="btn ghost" id="pbReset2">MULA SEMULA</button><button class="btn gold" id="pbNext">🖨 CETAK</button></div>
+   <button class="lnk" id="pbTheme2" style="margin-top:8px" hidden>‹ Tukar tema</button>`;
   $("#pbFlip").onclick = () => { PB.facing = PB.facing === "user" ? "environment" : "user"; startCam() };
   $("#pbShot").onclick = snap;
-  $("#pbReset").onclick = $("#pbReset2").onclick = () => { PB.shots = [null, null, null]; PB.cur = 0; paintSlots() };
-  $("#pbNext").onclick = pbStep2;
+  $("#pbReset").onclick = $("#pbReset2").onclick = () => { PB.shots = PB.shots.map(() => null); PB.cur = 0; paintSlots() };
+  $("#pbNext").onclick = () => pbStep3(PB.t);
+  $("#pbTheme").onclick = $("#pbTheme2").onclick = () => { stopCam(); pbChoose() };
+  $("#pbSlots").style.gridTemplateColumns = `repeat(${PB.shots.length},1fr)`;
+  { const r0 = (PB.t.rects || DEFR)[0]; PB.aspect = r0[2] / r0[3]; const cam = $(".pb-cam"); cam.style.aspectRatio = String(PB.aspect); cam.style.width = PB.aspect < 1.2 ? "min(100%,380px)" : "" }
   $("#pbAlt").onclick = () => $("#pbFile").click();
   paintSlots(); startCam();
 }
 function paintSlots() {
   const full = PB.shots.every(Boolean), n = PB.shots.filter(Boolean).length;
   $("#pbSlots").innerHTML = PB.shots.map((s, i) => `<button data-s="${i}" class="${s ? "full" : ""} ${!full && i === PB.cur ? "cur" : ""}" style="${s ? `background-image:url(${s.toDataURL("image/jpeg", .6)})` : ""}">${s ? "" : i + 1}</button>`).join("");
+  $$("#pbSlots button").forEach(b => { b.style.aspectRatio = String(PB.aspect || 4 / 3) });
   $$("#pbSlots button").forEach(b => b.onclick = () => { if (PB.busy) return; const i = +b.dataset.s; PB.shots[i] = null; PB.cur = i; paintSlots() });
-  $("#pbMsg").textContent = full ? "Sentuh gambar untuk ambil semula" : n ? "Tekan butang untuk snap seterusnya" : "Tiga snap — pose sikit!";
-  pbHead(full ? "PHOTOBOOTH" : n ? `GAMBAR ${n} / 3` : "PHOTOBOOTH", 1);
-  $("#pbShot").disabled = full; $("#pbNextW").hidden = !full; $(".pb-ctl").hidden = full; $("#pbReset").hidden = !n;
+  const N = PB.shots.length, word = { 3: "Tiga", 4: "Empat" }[N] || N;
+  $("#pbMsg").textContent = full ? "Sentuh gambar untuk ambil semula" : n ? "Tekan butang untuk snap seterusnya" : `${PB.t.name} · ${word} snap — pose sikit!`;
+  pbHead(full ? "PHOTOBOOTH" : n ? `GAMBAR ${n} / ${N}` : "PHOTOBOOTH", 2);
+  $("#pbShot").disabled = full; $("#pbNextW").hidden = !full; $(".pb-ctl").hidden = full; $("#pbReset").hidden = !n; $("#pbTheme").hidden = !!n; $("#pbTheme2").hidden = !full;
 }
 async function snap() {
   if (PB.busy) return; const v = $("#pbVid");
   if (!PB.stream || !v.videoWidth) { $("#pbFile").click(); return }
   PB.busy = true; $("#pbShot").disabled = true;
-  for (const n of [3, 2, 1]) { $("#pbTitle").textContent = `MENGAMBIL ${PB.cur + 1} / 3`; $("#pbCd").textContent = n; await sleep(800) }
+  for (const n of [3, 2, 1]) { $("#pbTitle").textContent = `MENGAMBIL ${PB.cur + 1} / ${PB.shots.length}`; $("#pbCd").textContent = n; await sleep(800) }
   $("#pbCd").textContent = ""; const f = $("#pbFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
-  PB.shots[PB.cur] = grab(v, v.videoWidth, v.videoHeight, PB.facing === "user");
+  PB.shots[PB.cur] = grab(v, v.videoWidth, v.videoHeight, PB.facing === "user", PB.aspect);
   PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0;
   PB.busy = false; paintSlots();
 }
-function grab(src, sw, sh, mirror) {
-  const W = 960, H = 720, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+function grab(src, sw, sh, mirror, aspect) {
+  aspect = aspect || 4 / 3; const W = aspect >= 1 ? 1200 : Math.round(1200 * aspect), H = aspect >= 1 ? Math.round(1200 / aspect) : 1200, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   const r = Math.max(W / sw, H / sh), dw = sw * r, dh = sh * r;
   if (mirror) { x.translate(W, 0); x.scale(-1, 1) }
   x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh); return c;
@@ -686,11 +726,11 @@ function grab(src, sw, sh, mirror) {
 $("#pbFile").onchange = async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
   const url = URL.createObjectURL(f), im = await loadImg(url); if (!im) { toast("Gambar tidak dapat dibaca"); return }
-  PB.shots[PB.cur] = grab(im, im.naturalWidth, im.naturalHeight, false); PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0; paintSlots();
+  PB.shots[PB.cur] = grab(im, im.naturalWidth, im.naturalHeight, false, PB.aspect); PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0; paintSlots();
 };
 
 /* ----- Strip themes ----- */
-function tint(img, color) { const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext("2d"); x.drawImage(img, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); return c }
+function tint(img, color) { const c = document.createElement("canvas"); c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height; const x = c.getContext("2d"); x.drawImage(img, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); return c }
 function spaced(x, t, cx, y, sp) { const ws = [...t].map(ch => x.measureText(ch).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let px = cx - tot / 2; x.textAlign = "left"; [...t].forEach((ch, i) => { x.fillText(ch, px, y); px += ws[i] + sp }) }
 function namesBlock(x, W, y, h, color) {
   if (A.nama) { const c = tint(A.nama, color), w = h * c.width / c.height; x.drawImage(c, (W - w) / 2, y, w, h) }
@@ -786,38 +826,186 @@ function wavy(x, x0, y0, x1, y1, amp, wl) { const L = Math.hypot(x1 - x0, y1 - y
 function heartLine(x, cx, cy, s) { x.beginPath(); x.moveTo(cx, cy + 10 * s); x.bezierCurveTo(cx - 16 * s, cy - 2 * s, cx - 10 * s, cy - 14 * s, cx, cy - 5 * s); x.bezierCurveTo(cx + 10 * s, cy - 14 * s, cx + 16 * s, cy - 2 * s, cx, cy + 10 * s); x.stroke() }
 const DATE_DOT = () => CFG.STRIP_DATE.replace(/\s*·\s*/g, ".");
 
+/* ---- extra helpers for the frame themes ---- */
+function off(W, H, fn) { const c = document.createElement("canvas"); c.width = W; c.height = H; fn(c.getContext("2d"), W, H); return c }
+const PAINTS = {};
+function paintBg(w, h, key, base, pal, o) {
+  o = o || {}; const k = key + w + "x" + h; if (PAINTS[k]) return PAINTS[k];
+  const r = mkRand(o.seed || 5), sw = o.small || 50, sm = off(sw, Math.round(sw * h / w), (s, W, H) => {
+    s.fillStyle = base; s.fillRect(0, 0, W, H);
+    for (let i = 0; i < (o.blobs || 240); i++) { s.globalAlpha = o.ba || .55; s.fillStyle = pal[Math.floor(r() * pal.length)]; s.beginPath(); s.ellipse(r() * W, r() * H, 1 + r() * (o.bs || 5), 1 + r() * (o.bs2 || 3), r() * 3, 0, 7); s.fill() }
+  });
+  const c = off(w, h, (x) => {
+    x.imageSmoothingQuality = "high"; x.drawImage(sm, 0, 0, w, h); x.lineCap = "round";
+    for (let i = 0; i < (o.strokes || 0); i++) { x.globalAlpha = o.sa || .2; x.strokeStyle = pal[Math.floor(r() * pal.length)]; x.lineWidth = 4 + r() * (o.sw || 12); const X = r() * w, Y = r() * h, a = (o.ang || 0) - .6 + r() * 1.2, L = 12 + r() * (o.sl || 30); x.beginPath(); x.moveTo(X, Y); x.lineTo(X + Math.cos(a) * L, Y + Math.sin(a) * L); x.stroke() }
+    x.globalAlpha = 1;
+  });
+  return PAINTS[k] = c;
+}
+function stampEdge(x, X, Y, w, h, color, R, step, inner) {
+  const c = off(w + 2 * R, h + 2 * R, (o) => {
+    o.fillStyle = color; o.fillRect(R, R, w, h); if (inner) inner(o, R);
+    o.globalCompositeOperation = "destination-out";
+    for (let i = 0; i <= w; i += step) { o.beginPath(); o.arc(R + i, R, R, 0, 7); o.fill(); o.beginPath(); o.arc(R + i, R + h, R, 0, 7); o.fill() }
+    for (let j = 0; j <= h; j += step) { o.beginPath(); o.arc(R, R + j, R, 0, 7); o.fill(); o.beginPath(); o.arc(R + w, R + j, R, 0, 7); o.fill() }
+  });
+  x.drawImage(c, X - R, Y - R);
+}
+function dotsInside(o, R, w, h, color, gap) { o.fillStyle = color; const r = mkRand(9); for (let y = R + 6; y < R + h; y += gap) for (let X = R + 6 + ((y / gap) % 2) * gap / 2; X < R + w; X += gap) { o.beginPath(); o.arc(X + r() * 2, y + r() * 2, 1.6, 0, 7); o.fill() } }
+function laceFrame(x, X, Y, w, h) {
+  const m = 104, W = w + 2 * m, H = h + 2 * m;
+  const c = off(W, H, (o) => {
+    o.fillStyle = "#fbf8f4"; o.fillRect(30, 30, W - 60, H - 60);
+    const st = 58; for (let i = 30; i <= W - 30; i += st) { o.beginPath(); o.arc(i, 30, 30, 0, 7); o.fill(); o.beginPath(); o.arc(i, H - 30, 30, 0, 7); o.fill() }
+    for (let j = 30; j <= H - 30; j += st) { o.beginPath(); o.arc(30, j, 30, 0, 7); o.fill(); o.beginPath(); o.arc(W - 30, j, 30, 0, 7); o.fill() }
+    o.save(); o.beginPath(); o.rect(44, 44, W - 88, H - 88); o.rect(m - 6, m - 6, w + 12, h + 12); o.clip("evenodd");
+    o.strokeStyle = "#ddd3cc"; o.lineWidth = 3; for (let d = -H; d < W + H; d += 24) { o.beginPath(); o.moveTo(d, 0); o.lineTo(d + H, H); o.stroke(); o.beginPath(); o.moveTo(d + H, 0); o.lineTo(d, H); o.stroke() } o.restore();
+    o.globalCompositeOperation = "destination-out";
+    for (let i = 30; i <= W - 30; i += st) { [[i, 28], [i, H - 28]].forEach(([a, b]) => { o.beginPath(); o.ellipse(a, b, 9, 13, 0, 0, 7); o.fill() }) }
+    for (let j = 30 + st / 2; j <= H - 30; j += st) { [[28, j], [W - 28, j]].forEach(([a, b]) => { o.beginPath(); o.ellipse(a, b, 13, 9, 0, 0, 7); o.fill() }) }
+  });
+  x.save(); x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 14; x.shadowOffsetY = 6; x.drawImage(c, X - m, Y - m); x.restore();
+}
+function heartFrame(x, cx, cy, w, h, color, s) {
+  const P = heartPts(cx, cy, w, h), S = evenly(P, 44);
+  const c = off(x.canvas.width / s, x.canvas.height / s, (o) => {
+    o.fillStyle = color; pathPts(o, P); o.fill(); S.forEach(p => { o.beginPath(); o.arc(p[0], p[1], 27, 0, 7); o.fill() });
+    o.globalCompositeOperation = "destination-out";
+    S.forEach(p => { const dx = cx - p[0], dy = cy - p[1], L = Math.hypot(dx, dy) || 1, q = [p[0] + dx / L * 4, p[1] + dy / L * 4]; o.beginPath(); o.arc(q[0], q[1], 8, 0, 7); o.fill(); o.beginPath(); o.arc(q[0] - 9, q[1] + 6, 3.5, 0, 7); o.fill(); o.beginPath(); o.arc(q[0] + 9, q[1] + 6, 3.5, 0, 7); o.fill() });
+  });
+  x.save(); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 12; x.shadowOffsetY = 5; x.drawImage(c, 0, 0, c.width, c.height); x.restore();
+  return heartPts(cx, cy + 6, w - 120, h - 120);
+}
+function ticket(x, X, Y, w, h, stub, paper, notch) {
+  const c = off(w, h, (o) => {
+    o.fillStyle = paper; o.fillRect(0, 0, w, h);
+    o.fillStyle = "rgba(120,90,80,.07)"; const r = mkRand(4); for (let i = 0; i < 500; i++) o.fillRect(r() * w, r() * h, 2, 2);
+    o.fillStyle = notch || "#7a2a40"; for (let y = 22; y < h - 10; y += 34) { o.beginPath(); o.arc(stub, y, 6, 0, 7); o.fill() }
+    o.globalCompositeOperation = "destination-out"; [[stub, 0], [stub, h]].forEach(([a, b]) => { o.beginPath(); o.arc(a, b, 22, 0, 7); o.fill() });
+    for (let y = 30; y < h; y += 60) { o.beginPath(); o.arc(0, y, 9, 0, 7); o.fill() }
+  });
+  x.save(); x.shadowColor = "rgba(0,0,0,.28)"; x.shadowBlur = 12; x.shadowOffsetY = 5; x.drawImage(c, X, Y); x.restore();
+}
+function vTicket(x, X, Y, w, h, stub, paper, notch) {
+  const c = off(w, h, (o) => {
+    o.fillStyle = paper; o.fillRect(0, 0, w, h);
+    o.fillStyle = notch; for (let X2 = 22; X2 < w - 10; X2 += 34) { o.beginPath(); o.arc(X2, stub, 6, 0, 7); o.fill() }
+    o.globalCompositeOperation = "destination-out"; [[0, stub], [w, stub]].forEach(([a, b]) => { o.beginPath(); o.arc(a, b, 22, 0, 7); o.fill() });
+    for (let X2 = 30; X2 < w; X2 += 60) { o.beginPath(); o.arc(X2, h, 9, 0, 7); o.fill(); o.beginPath(); o.arc(X2, 0, 9, 0, 7); o.fill() }
+  });
+  x.save(); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 12; x.shadowOffsetY = 5; x.drawImage(c, X, Y); x.restore();
+}
+function stampCard(x, cx, cy, w, h, rot, paper, fl, f2) {
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 10; x.shadowOffsetY = 4;
+  stampEdge(x, -w / 2, -h / 2, w, h, paper, 9, 22, (o, R) => {
+    o.fillStyle = "rgba(0,0,0,.06)"; o.fillRect(R + 14, R + 14, w - 28, h - 28);
+    o.save(); o.translate(R + w / 2, R + h * .48); flowerDahlia(o, -w * .12, -h * .1, w * .2, .3, fl, f2); flowerDahlia(o, w * .14, h * .05, w * .17, 1.1, fl, f2); o.restore();
+    o.strokeStyle = "rgba(60,40,40,.35)"; o.lineWidth = 2; o.beginPath(); o.arc(R + w * .75, R + h * .25, w * .2, 0, 7); o.stroke();
+    for (let i = 0; i < 3; i++) { o.beginPath(); o.moveTo(R + w * .3, R + h * .2 + i * 10); o.bezierCurveTo(R + w * .5, R + h * .14 + i * 10, R + w * .6, R + h * .26 + i * 10, R + w * .95, R + h * .2 + i * 10); o.stroke() }
+    o.fillStyle = "rgba(60,40,40,.6)"; o.font = `600 ${Math.round(w * .1)}px 'Cormorant Garamond'`; o.textAlign = "right"; o.fillText("15¢", R + w - 18, R + h - 18);
+  });
+  x.restore();
+}
+function fan(x, cx, cy, r, rot, c1, c2, rib) {
+  x.save(); x.translate(cx, cy); x.rotate(rot);
+  x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 10; x.shadowOffsetY = 4;
+  x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, r, Math.PI * 1.08, Math.PI * 1.92); x.closePath(); x.fillStyle = c1; x.fill(); x.shadowBlur = 0;
+  x.save(); x.clip(); x.fillStyle = c2; for (let a = 0; a < 26; a++) for (let d = r * .35; d < r; d += r * .09) { const ang = Math.PI * (1.08 + .84 * a / 25); x.beginPath(); x.ellipse(Math.cos(ang) * d, Math.sin(ang) * d, r * .02, r * .035, ang, 0, 7); x.fill() } x.restore();
+  x.strokeStyle = rib; x.lineWidth = 2.5; for (let a = 0; a <= 16; a++) { const ang = Math.PI * (1.08 + .84 * a / 16); x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(ang) * r, Math.sin(ang) * r); x.stroke() }
+  x.beginPath(); x.arc(0, 0, r * .3, Math.PI * 1.08, Math.PI * 1.92); x.stroke(); x.beginPath(); x.arc(0, 0, r, Math.PI * 1.08, Math.PI * 1.92); x.stroke();
+  x.strokeStyle = "#c9a24a"; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(10, r * .3, -10, r * .45, 0, r * .55); x.stroke(); x.fillStyle = "#c9a24a"; x.beginPath(); x.ellipse(0, r * .62, 9, 22, 0, 0, 7); x.fill();
+  x.restore();
+}
+function lily(x, cx, cy, r, rot, c1, c2) {
+  x.save(); x.translate(cx, cy); x.rotate(rot || 0); x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 8; x.shadowOffsetY = 3;
+  for (let i = 0; i < 6; i++) { x.save(); x.rotate(i / 6 * Math.PI * 2 + (i % 2) * .2); const g = x.createLinearGradient(0, 0, 0, -r); g.addColorStop(0, c2); g.addColorStop(.6, c1); g.addColorStop(1, "#fff4f6"); x.fillStyle = g; x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(r * .36, -r * .3, r * .22, -r * .8, 0, -r); x.bezierCurveTo(-r * .22, -r * .8, -r * .36, -r * .3, 0, 0); x.fill(); x.fillStyle = "rgba(120,20,50,.35)"; for (let k = 0; k < 6; k++) { x.beginPath(); x.arc((k % 2 ? 1 : -1) * r * .05, -r * (.25 + k * .07), 2.2, 0, 7); x.fill() } x.restore() }
+  x.shadowBlur = 0; x.strokeStyle = "#9b7a3a"; x.lineWidth = 2; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + .3; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * r * .45, Math.sin(a) * r * .45); x.stroke(); x.fillStyle = "#c46a2a"; x.beginPath(); x.ellipse(Math.cos(a) * r * .47, Math.sin(a) * r * .47, 3, 7, a, 0, 7); x.fill() }
+  x.restore();
+}
+function leafSpray(x, x0, y0, x1, y1, color) {
+  x.save(); x.strokeStyle = color; x.fillStyle = color; x.lineWidth = 3; x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo((x0 + x1) / 2 + 40, (y0 + y1) / 2 - 30, x1, y1); x.stroke();
+  for (let t = .1; t < 1; t += .14) { const px = x0 + (x1 - x0) * t + Math.sin(t * 3) * 20, py = y0 + (y1 - y0) * t, a = Math.atan2(y1 - y0, x1 - x0) + (t * 10 % 2 > 1 ? .9 : -.9); x.save(); x.translate(px, py); x.rotate(a); x.beginPath(); x.ellipse(18, 0, 20, 8, 0, 0, 7); x.fill(); x.restore() }
+  x.restore();
+}
+function paperclip(x, X, Y, len, rot, color) {
+  x.save(); x.translate(X, Y); x.rotate(rot); x.strokeStyle = color; x.lineWidth = 6; x.lineCap = "round"; x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 4; x.shadowOffsetY = 2;
+  const w = 26; x.beginPath(); x.moveTo(-w / 2 + 8, len * .75); x.lineTo(-w / 2 + 8, 14); x.arc(0, 14, w / 2 - 8, Math.PI, 0); x.lineTo(w / 2 - 8, len * .85); x.arc(-4, len * .85, w / 2 - 4, 0, Math.PI); x.lineTo(-w / 2, 6); x.arc(w / 2 - w / 2 + 4, 6, w / 2 + 4 - 4 + 4, Math.PI, 0); x.lineTo(w / 2 + 4, len * .7); x.stroke(); x.restore();
+}
+function kraftTag(x, cx, cy, r) {
+  x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 12; x.shadowOffsetY = 5; const g = x.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r); g.addColorStop(0, "#d4b78a"); g.addColorStop(1, "#a98a5c"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.shadowBlur = 0;
+  x.fillStyle = "#6b4f2a"; x.beginPath(); x.arc(cx, cy - r * .72, r * .07, 0, 7); x.fill();
+  x.strokeStyle = "#8a6a3a"; x.lineWidth = 2; x.beginPath(); x.moveTo(cx, cy - r * .72); x.bezierCurveTo(cx + r * .2, cy - r * 1.1, cx + r * .5, cy - r * 1.3, cx + r * .9, cy - r * 1.5); x.stroke();
+  x.beginPath(); x.ellipse(cx - r * .15, cy - r * 1.05, r * .22, r * .1, -.5, 0, 7); x.stroke(); x.beginPath(); x.ellipse(cx + r * .25, cy - r * 1.12, r * .22, r * .1, .4, 0, 7); x.stroke(); x.restore();
+}
+function sparkle(x, cx, cy, r) { x.save(); x.shadowColor = "rgba(255,255,255,.9)"; x.shadowBlur = r * .8; star4(x, cx, cy, r, true, "#ffffff"); x.restore() }
+function waxSeal(x, cx, cy, r) {
+  x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 10; x.shadowOffsetY = 4; const g = x.createRadialGradient(cx - r * .3, cy - r * .35, r * .1, cx, cy, r); g.addColorStop(0, "#f1d690"); g.addColorStop(.6, "#c9a24a"); g.addColorStop(1, "#8a6a26"); x.fillStyle = g;
+  x.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, rr = r * (1 + Math.sin(i * 2.7) * .04); i ? x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr) : x.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr) } x.fill(); x.shadowBlur = 0;
+  x.strokeStyle = "rgba(110,80,20,.55)"; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, r * .72, 0, 7); x.stroke(); x.lineWidth = 2; spiral(x, cx, cy, r * .5, 2.2, 1); x.restore();
+}
+function lacePeonyBand(x, W, H, top) {
+  x.save(); x.beginPath(); x.moveTo(0, H); x.lineTo(0, top + 40); for (let X = 0; X <= W; X += 140) x.arc(X + 70, top + 40, 70, Math.PI, 0); x.lineTo(W, H); x.closePath(); x.clip();
+  x.fillStyle = "rgba(255,255,255,.12)"; x.fillRect(0, top - 40, W, H); x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 1.6;
+  const s = 16; for (let y = top - 40, r = 0; y < H; y += s * 1.5, r++) for (let X = (r % 2) * s * .87; X < W; X += s * 1.73) { x.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; i ? x.lineTo(X + Math.cos(a) * s, y + Math.sin(a) * s) : x.moveTo(X + Math.cos(a) * s, y + Math.sin(a) * s) } x.closePath(); x.stroke() }
+  x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = 4; [[230, top + 190, 70], [560, top + 230, 90], [900, top + 200, 60]].forEach(([a, b, r]) => { for (let i = 0; i < 6; i++) { x.save(); x.translate(a, b); x.rotate(i / 6 * Math.PI * 2); x.beginPath(); x.ellipse(0, -r * .55, r * .28, r * .5, 0, 0, 7); x.stroke(); x.restore() } x.beginPath(); x.arc(a, b, r * .15, 0, 7); x.stroke() });
+  x.restore();
+  x.save(); x.strokeStyle = "#ffffff"; x.lineWidth = 5; x.beginPath(); for (let X = 0; X <= W; X += 140) x.arc(X + 70, top + 40, 70, Math.PI, 0); x.stroke(); x.fillStyle = "#fff"; for (let X = 0; X <= W; X += 140) for (let a = Math.PI; a <= 2 * Math.PI + .01; a += Math.PI / 9) { x.beginPath(); x.arc(X + 70 + Math.cos(a) * 76, top + 40 + Math.sin(a) * 76, 3.5, 0, 7); x.fill() } x.restore();
+}
+function silkBg(x, W, H, X0, w, c0, c1, line, seed) {
+  x.save(); x.beginPath(); x.rect(X0, 0, w, H); x.clip(); const g = x.createLinearGradient(X0, 0, X0 + w, H); g.addColorStop(0, c0); g.addColorStop(1, c1); x.fillStyle = g; x.fillRect(X0, 0, w, H);
+  const r = mkRand(seed || 3); x.lineCap = "round";
+  for (let i = 0; i < 70; i++) { const y = r() * H * 1.3 - H * .15, amp = 40 + r() * 120; x.strokeStyle = line; x.globalAlpha = .06 + r() * .14; x.lineWidth = 8 + r() * 40; x.beginPath(); x.moveTo(X0 - 50, y); x.bezierCurveTo(X0 + w * .3, y - amp, X0 + w * .6, y + amp, X0 + w + 50, y - amp * .3); x.stroke() }
+  x.globalAlpha = 1; x.restore();
+}
+function glitter(x, X0, Y0, w, h, n, seed) { const r = mkRand(seed || 8); x.save(); x.fillStyle = "#ffffff"; x.shadowColor = "rgba(255,255,255,.9)"; for (let i = 0; i < n; i++) { const s = r(); x.globalAlpha = .3 + s * .7; x.shadowBlur = s * 8; x.beginPath(); x.arc(X0 + r() * w, Y0 + r() * h, .6 + s * 2.2, 0, 7); x.fill() } x.restore() }
+function calendarCard(x, X, Y, w, h) {
+  x.save(); x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = "#ffffff"; x.fillRect(X, Y, w, h); x.restore();
+  const g = x.createLinearGradient(X + w / 2 - 80, 0, X + w / 2 + 80, 0); g.addColorStop(0, "#c8b38a"); g.addColorStop(.5, "#f3e6c4"); g.addColorStop(1, "#b39a6a");
+  x.save(); x.fillStyle = g; x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 6; x.beginPath(); x.roundRect ? x.roundRect(X + w / 2 - 80, Y - 26, 160, 48, 10) : x.rect(X + w / 2 - 80, Y - 26, 160, 48); x.fill(); x.strokeStyle = "#b39a6a"; x.lineWidth = 6; x.beginPath(); x.ellipse(X + w / 2, Y - 34, 40, 30, 0, Math.PI, 0); x.stroke(); x.restore();
+  x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "500 76px 'Cormorant Garamond'"; x.fillText("August", X + w / 2, Y + 140); x.fillRect(X + 40, Y + 175, w - 80, 2);
+  const cols = ["M", "TU", "W", "TH", "F", "SA", "SU"], cw = (w - 60) / 7; x.font = "500 22px 'Cormorant Garamond'"; cols.forEach((c, i) => x.fillText(c, X + 30 + cw * (i + .5), Y + 235));
+  x.font = "500 24px Montserrat"; let day = 1; const start = 6;
+  for (let row = 0; day <= 31; row++) for (let col = 0; col < 7 && day <= 31; col++) { if (row === 0 && col < start) continue; const cx = X + 30 + cw * (col + .5), cy = Y + 295 + row * 62;
+    if (day === 29) { x.save(); x.strokeStyle = "#8a1c2c"; x.lineWidth = 3; heartLine(x, cx, cy - 8, 2.4); x.restore(); x.fillStyle = "#8a1c2c"; x.font = "700 24px Montserrat"; x.fillText(day, cx, cy); x.font = "500 24px Montserrat"; x.fillStyle = "#1a1a1a" } else x.fillText(day, cx, cy); day++ }
+  x.font = "500 30px 'Cormorant Garamond'"; x.fillText("2027", X + w / 2, Y + h - 50);
+}
+function calendarSun(x, X, Y, w, h) {
+  x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = "#ffffff"; x.fillRect(X, Y, w, h); x.restore();
+  x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "400 120px 'Pinyon Script'"; x.fillText("August", X + w / 2, Y + 175);
+  x.font = "500 30px Montserrat"; x.fillText("2027", X + w / 2, Y + 235); x.fillRect(X + w / 2 - 150, Y + 232, 70, 2); x.fillRect(X + w / 2 + 80, Y + 232, 70, 2);
+  const cols = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], cw = (w - 50) / 7; x.font = "500 20px Montserrat"; cols.forEach((c, i) => x.fillText(c, X + 25 + cw * (i + .5), Y + 300));
+  x.font = "500 22px Montserrat";
+  for (let d = 1; d <= 31; d++) { const i = d - 1, col = i % 7, row = Math.floor(i / 7), cx = X + 25 + cw * (col + .5), cy = Y + 355 + row * 52;
+    x.fillText(d, cx, cy); if (d === 29) { x.save(); x.strokeStyle = "#1a1a1a"; x.lineWidth = 2.5; x.beginPath(); x.arc(cx, cy - 8, 30, 0, 7); x.stroke(); x.restore() } }
+}
+function postStamp(x, cx, cy, w, h, rot) {
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 10; x.shadowOffsetY = 4;
+  stampEdge(x, -w / 2, -h / 2, w, h, "#e3e6d4", 8, 20, (o, R) => {
+    o.save(); o.translate(R + w * .55, R + h * .5); o.strokeStyle = "#c2456f"; o.fillStyle = "rgba(242,166,190,.55)"; o.lineWidth = 2.5;
+    for (let i = 0; i < 6; i++) { o.save(); o.rotate(i / 6 * Math.PI * 2); o.beginPath(); o.ellipse(0, -h * .2, h * .12, h * .2, 0, 0, 7); o.fill(); o.stroke(); o.restore() }
+    o.fillStyle = "#c2456f"; o.beginPath(); o.arc(0, 0, h * .06, 0, 7); o.fill(); o.restore();
+    o.strokeStyle = "rgba(60,110,150,.75)"; o.lineWidth = 3; o.beginPath(); o.arc(R + w * .12, R + h * .55, h * .3, 0, 7); o.stroke(); o.beginPath(); o.arc(R + w * .12, R + h * .55, h * .22, 0, 7); o.stroke();
+  });
+  x.restore();
+}
+function linen(x, X0, Y0, w, h, base) {
+  x.save(); x.beginPath(); x.rect(X0, Y0, w, h); x.clip(); x.fillStyle = base; x.fillRect(X0, Y0, w, h);
+  const r = mkRand(21); for (let y = Y0; y < Y0 + h; y += 3) { x.fillStyle = `rgba(0,0,0,${.05 + r() * .1})`; x.fillRect(X0, y, w, 1) } for (let X = X0; X < X0 + w; X += 4) { x.fillStyle = `rgba(255,255,255,${.02 + r() * .05})`; x.fillRect(X, Y0, 1, h) }
+  x.restore();
+}
 const DEFR = [[40, 150, 520, 390], [40, 560, 520, 390], [40, 970, 520, 390]];
 const THEMES = [
   { name: "Burgundy Emas", bg: "#360002", frame: "#d9c49a",
     back(x, W, H) { x.strokeStyle = "#cbb999"; x.lineWidth = 2; x.strokeRect(16, 16, W - 32, H - 32); x.lineWidth = 1; x.strokeRect(26, 26, W - 52, H - 52) },
     head(x, W) { x.fillStyle = "#eadfca"; x.font = "600 26px 'Cormorant Garamond'"; spaced(x, "WALIMATULURUS", W / 2, 100, 8) },
-    foot(x, W, H) { namesBlock(x, W, 1395, 270, "#ffffff"); x.fillStyle = "#eadfca"; x.font = "600 24px Montserrat"; spaced(x, CFG.STRIP_DATE, W / 2, 1735, 4) } },
-  { name: "Krim Klasik", bg: "#f6eee2", frame: "#5a0f19",
-    back(x, W, H) { x.strokeStyle = "#5a0f19"; x.lineWidth = 1.5; x.strokeRect(20, 20, W - 40, H - 40) },
-    head(x, W) { x.fillStyle = "#5a0f19"; x.font = "600 26px 'Cormorant Garamond'"; spaced(x, "KENANGAN KITA", W / 2, 100, 8) },
-    foot(x, W, H) { namesBlock(x, W, 1395, 270, "#5a0f19"); x.fillStyle = "#5a0f19"; x.font = "600 24px Montserrat"; spaced(x, CFG.STRIP_DATE, W / 2, 1735, 4) } },
-
-  { name: "Minimalis", bg: "#ffffff", gray: true, H: 1660, rects: [[34, 34, 532, 399], [34, 449, 532, 399], [34, 864, 532, 399]],
+    foot(x, W, H) { namesLineAt(x, W / 2, 1530, 480, "#ffffff", "center"); x.fillStyle = "#eadfca"; x.font = "600 24px Montserrat"; spaced(x, CFG.STRIP_DATE, W / 2, 1660, 4) } },
+  { name: "Minimalis", bg: "#ffffff", gray: true, rects: [[34, 140, 532, 399], [34, 555, 532, 399], [34, 970, 532, 399]],
     back(x, W, H) { grain(x, W, H, .18) },
     foot(x, W, H) {
-      namesLineAt(x, 40, 1370, 420, "#1c1c1c", "left");
-      x.fillStyle = "#1c1c1c"; x.fillRect(W - 150, 1520, 110, 2);
-      x.textAlign = "right"; x.font = "500 24px Montserrat"; x.fillText(DATE_DOT(), W - 40, 1568); x.font = "500 17px Montserrat"; x.fillText(CFG.PLACE, W - 40, 1600);
+      namesLineAt(x, W / 2, 1488, 440, "#1c1c1c", "center");
+      x.fillStyle = "#1c1c1c"; x.fillRect(W / 2 - 55, 1578, 110, 2);
+      x.textAlign = "center"; x.font = "500 24px Montserrat"; x.fillText(DATE_DOT(), W / 2, 1626); x.font = "500 17px Montserrat"; x.fillText(CFG.PLACE, W / 2, 1658);
     } },
-
-  { name: "Mutiara Cinta", bg: "#6e1a20", rects: [[95, 175, 410, 360], [120, 640, 410, 360], [80, 1105, 410, 360]],
-    back(x, W, H) { const g = x.createRadialGradient(W * .5, H * .42, 60, W * .5, H * .5, H * .72); g.addColorStop(0, "#a3363c"); g.addColorStop(1, "#4d0e14"); x.fillStyle = g; x.fillRect(0, 0, W, H); grain(x, W, H, 1) },
-    photo(x, s, r) {
-      const [X, Y, w, h] = r, P = heartPts(X + w / 2, Y + h / 2, w, h);
-      x.save(); pathPts(x, P); x.clip(); drawCover(x, s, X, Y, w, h); x.restore();
-      x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowBlur = 6; x.shadowOffsetY = 3; evenly(P, 31).forEach(p => pearl(x, p[0], p[1], 15)); x.restore();
-    },
-    over(x, W, H) {
-      star4(x, 75, 600, 32, false, "#fbf3e6", 5); star4(x, 540, 1060, 30, false, "#fbf3e6", 5); star4(x, 530, 560, 18, false, "#fbf3e6", 4); star4(x, 70, 1540, 22, false, "#fbf3e6", 4);
-      pixHeart(x, 540, 70, 7, "#fbf3e6"); pixHeart(x, 470, 1585, 7, "#fbf3e6"); pixHeart(x, 560, 1700, 5, "#fbf3e6");
-    },
-    head(x, W) { x.save(); x.translate(W / 2 - 10, 92); x.rotate(-.06); namesLineAt(x, 0, 0, 330, "#fbf3e6", "center"); x.restore() },
-    foot(x, W, H) { x.save(); x.translate(W / 2 - 10, 1660); x.rotate(-.1); x.fillStyle = "#fbf3e6"; x.textAlign = "center"; x.font = "400 104px 'Great Vibes'"; x.fillText("Madly in Love", 0, 0); x.restore() } },
 
   { name: "Baldu Bunga", bg: "#5a0f19", rects: [[50, 150, 500, 420], [50, 600, 500, 375], [50, 1005, 500, 375]],
     back(x, W, H) {
@@ -838,26 +1026,11 @@ const THEMES = [
       flowerLily(x, 45, 1720, 85, .3); flowerDahlia(x, 150, 1765, 50, 0, "#e9dcc6", "#b9a487"); flowerDahlia(x, 565, 1730, 70, .4, "#a01e30", "#4a0610");
     },
     foot(x, W, H) {
-      x.fillStyle = "#f4ead8"; x.textAlign = "left"; x.font = "500 24px 'Cormorant Garamond'"; const a = x.measureText("The ").width; x.font = "600 58px 'Cormorant Garamond'"; const b = x.measureText("Wedding").width; x.font = "500 24px 'Cormorant Garamond'"; const c = x.measureText(" of").width;
-      let px = W / 2 - (a + b + c) / 2; x.font = "500 24px 'Cormorant Garamond'"; x.fillText("The ", px, 1470); px += a; x.font = "600 58px 'Cormorant Garamond'"; x.fillText("Wedding", px, 1470); px += b; x.font = "500 24px 'Cormorant Garamond'"; x.fillText(" of", px, 1470);
+      x.fillStyle = "#f4ead8"; x.textAlign = "center"; x.font = "400 52px 'Pinyon Script'"; x.fillText("The Wedding of", W / 2, 1472);
       namesLineAt(x, W / 2, 1555, 420, "#f4ead8", "center");
-      x.font = "600 28px 'Cormorant Garamond'"; spaced(x, CFG.STRIP_DATE.replace(/·/g, "."), W / 2, 1650, 5);
-      star4(x, 495, 1430, 14, true, "#e8cf98"); star4(x, 110, 1555, 12, true, "#e8cf98");
+      x.font = "500 26px Montserrat"; spaced(x, DATE_DOT(), W / 2, 1650, 3);
+      star4(x, 505, 1428, 14, true, "#e8cf98"); star4(x, 58, 1500, 12, true, "#e8cf98");
     } },
-
-  { name: "Renda Polka", W: 840, H: 1740, need: "renda", rects: [[138, 172, 566, 334], [138, 608, 566, 340], [138, 1045, 566, 340]],
-    back(x, W, H) { x.drawImage(A.renda, 0, 0, W, H) },
-    foot(x, W, H) { namesLineAt(x, W / 2, 1570, 470, "#ffffff", "center"); x.fillStyle = "#f6c3d6"; x.font = "600 26px Montserrat"; spaced(x, CFG.STRIP_DATE, W / 2, 1665, 5) } },
-
-  { name: "Taman Renda", bg: "#fffdf8", rects: [[110, 210, 380, 285], [110, 590, 380, 285], [110, 970, 380, 285]],
-    back(x, W, H) {
-      const m = 36; x.drawImage(painted(W - 2 * m, H - 2 * m), m, m);
-      x.fillStyle = "#fffdf8"; for (let i = m; i <= W - m; i += 26) { x.beginPath(); x.arc(i, m, 14, 0, 7); x.fill(); x.beginPath(); x.arc(i, H - m, 14, 0, 7); x.fill() } for (let j = m; j <= H - m; j += 26) { x.beginPath(); x.arc(m, j, 14, 0, 7); x.fill(); x.beginPath(); x.arc(W - m, j, 14, 0, 7); x.fill() }
-      x.fillStyle = "#ddd6c8"; for (let i = 13; i < W; i += 26) { x.beginPath(); x.arc(i, 16, 3.5, 0, 7); x.fill(); x.beginPath(); x.arc(i, H - 16, 3.5, 0, 7); x.fill() } for (let j = 13; j < H; j += 26) { x.beginPath(); x.arc(16, j, 3.5, 0, 7); x.fill(); x.beginPath(); x.arc(W - 16, j, 3.5, 0, 7); x.fill() }
-    },
-    photo(x, s, r) { scallopFrame(x, ...r); drawCover(x, s, ...r) },
-    head(x, W) { x.fillStyle = "#ffffff"; x.textAlign = "center"; x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 6; x.font = "400 54px 'Great Vibes'"; x.fillText("with love", W / 2, 135); x.shadowBlur = 0 },
-    foot(x, W, H) { x.save(); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 8; namesBlock(x, W, 1300, 300, "#ffffff"); x.fillStyle = "#ffffff"; x.font = "500 26px Montserrat"; spaced(x, DATE_DOT(), W / 2, 1680, 3); x.restore() } },
 
   { name: "Reben Klasik", bg: "#f8f2e4", rects: [[46, 140, 508, 381], [46, 540, 508, 381], [46, 940, 508, 381]],
     over(x, W, H) {
@@ -868,7 +1041,7 @@ const THEMES = [
       side(); x.translate(W, 0); x.scale(-1, 1); side(); x.restore();
       x.save(); x.strokeStyle = "#7a1424"; x.lineWidth = 3; heartLine(x, W / 2, 1735, 1.1); x.restore();
     },
-    foot(x, W, H) { x.fillStyle = "#7a1424"; x.font = "600 30px 'Cormorant Garamond'"; spaced(x, "THE WEDDING OF", W / 2, 1455, 4); namesLineAt(x, W / 2, 1548, 430, "#7a1424", "center"); x.font = "600 30px 'Cormorant Garamond'"; spaced(x, DATE_DOT(), W / 2, 1650, 3) } },
+    foot(x, W, H) { x.fillStyle = "#7a1424"; x.textAlign = "center"; x.font = "400 46px 'Pinyon Script'"; x.fillText("The Wedding of", W / 2, 1462); namesLineAt(x, W / 2, 1548, 430, "#7a1424", "center"); x.font = "500 26px Montserrat"; spaced(x, DATE_DOT(), W / 2, 1650, 3) } },
 
   { name: "The Wedding Post", bg: "#ffffff", rects: [[40, 245, 520, 390], [40, 650, 520, 390], [40, 1055, 520, 390]],
     back(x, W, H) { grain(x, W, H, .08) },
@@ -876,32 +1049,129 @@ const THEMES = [
       x.fillStyle = "#111"; x.textAlign = "center"; x.font = "400 62px 'UnifrakturMaguntia'"; x.fillText("The Wedding Post", W / 2, 100);
       x.fillRect(40, 122, 520, 3); x.fillRect(40, 129, 520, 1);
       x.font = "600 16px Montserrat"; x.textAlign = "left"; x.fillText(CFG.LONG_DATE.toUpperCase(), 40, 162); x.textAlign = "right"; x.fillText("EDISI KHAS", W - 40, 162);
-      x.font = "700 36px 'Cormorant Garamond'"; spaced(x, "SIMPAN TARIKH", W / 2, 214, 3);
+      x.font = "700 36px 'Cormorant Garamond'"; spaced(x, "SAVE THE DATE", W / 2, 214, 3);
     },
-    foot(x, W, H) { namesLineAt(x, W / 2, 1550, 470, "#111", "center"); x.fillStyle = "#111"; x.fillRect(40, 1632, 520, 1); x.textAlign = "center"; x.font = "italic 500 24px 'Cormorant Garamond'"; x.fillText("Walimatulurus · Arcum Tent, Kuching", W / 2, 1675) } }
+    foot(x, W, H) { namesLineAt(x, W / 2, 1550, 470, "#111", "center"); x.fillStyle = "#111"; x.fillRect(40, 1632, 520, 1); x.textAlign = "center"; x.font = "italic 500 24px 'Cormorant Garamond'"; x.fillText("Walimatulurus · Arcum Tent, Kuching", W / 2, 1675) } },
+  /* ===== Frame themes (portrait 1200 × 1800, landscape 1800 × 1200, one strip) ===== */
+  { name: "Tiket Renda", W: 1200, H: 1800, rects: [[146, 545, 908, 908]],
+    back(x, W, H) { x.drawImage(paintBg(W, H, "rose", "#b25a73", ["#a84d68", "#bd6a83", "#9b4560", "#c47b92", "#b35b74", "#8f3c57"], { blobs: 300, bs: 4, strokes: 500, sa: .12, sw: 8 }), 0, 0); grain(x, W, H, 1);
+      lily(x, 70, 420, 120, .4, "#f2a6be", "#c2456f"); leafSpray(x, 10, 560, 170, 900, "#6f8a5a"); lily(x, 1140, 600, 95, -.3, "#f2a6be", "#c2456f"); leafSpray(x, 1190, 650, 1080, 1050, "#6f8a5a");
+      stampCard(x, 800, 140, 170, 230, .05, "#d9cbb6", "#8f7ad1", "#5a4a9a"); stampCard(x, 1060, 150, 230, 200, .25, "#8d8fb0", "#f3e6c4", "#c9a36a");
+      laceFrame(x, 146, 545, 908, 908) },
+    over(x, W, H) { fan(x, 190, 1720, 230, -.35, "#f3c3cf", "#7ea08c", "#c99aa5"); sparkle(x, 70, 1730, 18); sparkle(x, 960, 1650, 22); sparkle(x, 1120, 1560, 12); sparkle(x, 600, 1700, 14) },
+    head(x, W) { ticket(x, 0, 60, 715, 300, 534, "#f6ece2", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 270, 150, 4); namesLineAt(x, 270, 250, 440, "#8a2a4a", "center");
+      x.fillStyle = "#8e2a4a"; x.font = "600 64px 'Cormorant Garamond'"; x.textAlign = "center"; x.fillText("29", 622, 142); x.font = "600 52px 'Cormorant Garamond'"; x.fillText("OGOS", 622, 218); x.font = "600 64px 'Cormorant Garamond'"; x.fillText("2027", 622, 300) } },
+
+  { name: "Tiket Taman", W: 1200, H: 1800, rects: [[146, 545, 908, 908]],
+    back(x, W, H) { x.drawImage(paintBg(W, H, "garden", "#2e3127", ["#2a2f22", "#3b4030", "#4c4a35", "#5b5a44", "#6e5f4e", "#2f3a2c", "#8a7a68", "#b49a9a", "#7d8a6a"], { blobs: 320, bs: 4, strokes: 700, sa: .16, sw: 10 }), 0, 0);
+      const v = x.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1100); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.45)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
+      lily(x, 70, 420, 120, .4, "#f2a6be", "#c2456f"); leafSpray(x, 10, 560, 170, 900, "#7d9a6a"); lily(x, 1140, 600, 95, -.3, "#f2a6be", "#c2456f"); leafSpray(x, 1190, 650, 1080, 1050, "#7d9a6a");
+      stampCard(x, 800, 140, 170, 230, .05, "#d9cbb6", "#8f7ad1", "#5a4a9a"); stampCard(x, 1060, 150, 230, 200, .25, "#8d8fb0", "#f3e6c4", "#c9a36a");
+      laceFrame(x, 146, 545, 908, 908) },
+    over(x, W, H) { fan(x, 190, 1720, 230, -.35, "#e8dcef", "#b9a3cf", "#cbb7d9"); sparkle(x, 70, 1730, 18); sparkle(x, 960, 1650, 22); sparkle(x, 1120, 1560, 12); sparkle(x, 600, 1700, 14) },
+    head(x, W) { ticket(x, 0, 60, 715, 300, 534, "#f3ece6", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 270, 150, 4); namesLineAt(x, 270, 250, 440, "#8a2a4a", "center");
+      x.fillStyle = "#8e2a4a"; x.font = "600 64px 'Cormorant Garamond'"; x.textAlign = "center"; x.fillText("29", 622, 142); x.font = "600 52px 'Cormorant Garamond'"; x.fillText("OGOS", 622, 218); x.font = "600 64px 'Cormorant Garamond'"; x.fillText("2027", 622, 300) } },
+
+  { name: "Hati Taman", W: 1200, H: 1800, rects: [[100, 200, 680, 540], [100, 915, 680, 540]],
+    back(x, W, H, s) { x.drawImage(paintBg(W, H, "garden", "#2e3127", ["#2a2f22", "#3b4030", "#4c4a35", "#5b5a44", "#6e5f4e", "#2f3a2c", "#8a7a68", "#b49a9a", "#7d8a6a"], { blobs: 320, bs: 4, strokes: 700, sa: .16, sw: 10 }), 0, 0);
+      const v = x.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1100); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.45)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
+      lily(x, 720, 60, 90, .2, "#f2a6be", "#c2456f"); lily(x, 30, 760, 80, 1, "#f2a6be", "#c2456f");
+      x.__h = [heartFrame(x, 440, 470, 800, 650, "#f2c4d2", s), heartFrame(x, 440, 1185, 800, 650, "#f2c4d2", s)] },
+    photo(x, s, r, i) { const P = x.__h[i]; x.save(); pathPts(x, P); x.clip(); const xs = P.map(p => p[0]), ys = P.map(p => p[1]), X = Math.min(...xs), Y = Math.min(...ys); drawCover(x, s, X, Y, Math.max(...xs) - X, Math.max(...ys) - Y); x.restore() },
+    over(x, W, H) { stampCard(x, 1010, 1180, 260, 300, -.1, "#8d8fb0", "#f3e6c4", "#c9a36a"); stampCard(x, 960, 1560, 230, 280, .12, "#d9cbb6", "#8f7ad1", "#5a4a9a"); lily(x, 1100, 1390, 80, .8, "#f2a6be", "#c2456f");
+      fan(x, 190, 1720, 230, -.35, "#e8dcef", "#b9a3cf", "#cbb7d9"); sparkle(x, 70, 1730, 18); sparkle(x, 600, 1700, 20); sparkle(x, 1150, 1730, 14) },
+    head(x, W) { vTicket(x, 885, 0, 285, 800, 560, "#f6efe9", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 52px 'Cormorant Garamond'"; spaced(x, "WEDDING", 1027, 110, 3);
+      x.save(); x.translate(1027, 330); if (A.nama) { const c = tint(A.nama, "#8a2a4a"), h = 300, w = h * c.width / c.height; x.drawImage(c, -w / 2, -h / 2, w, h) } x.restore();
+      x.fillStyle = "#8e2a4a"; x.font = "600 60px 'Cormorant Garamond'"; x.fillText("29", 1027, 640); x.font = "600 46px 'Cormorant Garamond'"; x.fillText("OGOS", 1027, 702); x.font = "600 56px 'Cormorant Garamond'"; x.fillText("2027", 1027, 770) } },
+
+  { name: "Reben Bunga", W: 1200, H: 1800, rects: [[186, 520, 828, 828]],
+    back(x, W, H) { x.drawImage(paintBg(W, H, "petal", "#d97a8a", ["#e8879f", "#f2a0a8", "#d9537a", "#f6c38a", "#e4b55a", "#8aa36a", "#f7d6c9", "#c94a6a", "#b23a5a"], { small: 22, blobs: 120, bs: 5, bs2: 3, strokes: 900, sa: .14, sw: 14, sl: 50 }), 0, 0);
+      stampEdge(x, 96, 432, 1008, 1100, "#f3c2cd", 14, 34, (o, R) => { o.fillStyle = "#f6cfd8"; o.fillRect(R + 30, R + 30, 1008 - 60, 1100 - 60); o.globalCompositeOperation = "destination-out"; for (let i = 40; i < 1008 - 20; i += 34) { [[R + i, R + 22], [R + i, R + 1100 - 22]].forEach(([a, b]) => { o.beginPath(); o.arc(a, b, 5, 0, 7); o.fill() }) } for (let j = 40; j < 1100 - 20; j += 34) { [[R + 22, R + j], [R + 1008 - 22, R + j]].forEach(([a, b]) => { o.beginPath(); o.arc(a, b, 5, 0, 7); o.fill() }) } }) },
+    photo(x, s, r) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(...r, 22) : x.rect(...r); x.clip(); drawCover(x, s, ...r); x.restore() },
+    over(x, W, H) { fan(x, 260, 330, 180, -.5, "#a9d9b6", "#f2a6be", "#5a3a2a"); fan(x, 1000, 300, 180, .45, "#a9d9b6", "#f2a6be", "#5a3a2a") },
+    head(x, W) {
+      x.save(); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 12; x.shadowOffsetY = 6;
+      x.fillStyle = "#b02a5c"; x.beginPath(); x.moveTo(200, 210); x.lineTo(290, 200); x.lineTo(290, 420); x.lineTo(200, 440); x.quadraticCurveTo(170, 330, 200, 210); x.fill(); x.beginPath(); x.moveTo(1000, 230); x.lineTo(1080, 250); x.quadraticCurveTo(1060, 360, 1100, 470); x.lineTo(1000, 440); x.fill();
+      const g = x.createLinearGradient(0, 180, 0, 440); g.addColorStop(0, "#f04f8a"); g.addColorStop(1, "#c93468"); x.fillStyle = g; x.beginPath(); x.moveTo(260, 185); x.quadraticCurveTo(620, 150, 1030, 215); x.lineTo(1030, 440); x.quadraticCurveTo(620, 380, 260, 420); x.closePath(); x.fill(); x.restore();
+      x.fillStyle = "#ffffff"; x.textAlign = "center"; x.font = "600 54px 'Cormorant Garamond'"; spaced(x, "WEDDING", W / 2, 120, 3); x.font = "600 40px 'Cormorant Garamond'"; x.fillText("OF", W / 2, 170);
+      x.save(); x.shadowColor = "rgba(240,255,150,.8)"; x.shadowBlur = 18; namesLineAt(x, W / 2 + 10, 305, 720, "#f4f9b0", "center"); x.restore() },
+    foot(x, W, H) { x.fillStyle = "#8a1f3a"; x.textAlign = "center"; x.font = "700 60px 'Cormorant Garamond'"; x.fillText("29 . 08 . 2027", W / 2, 1450); sparkle(x, 120, 1680, 20); sparkle(x, 1080, 1640, 16) } },
+
+  { name: "Tiket Hijau", W: 1200, H: 1800, rects: [[150, 460, 900, 900]],
+    back(x, W, H) { x.drawImage(paintBg(W, H, "moss", "#5c7a44", ["#4f6b3a", "#5f7a45", "#6e8a50", "#3f5a30", "#7d9a5c", "#a9bb8a"], { blobs: 280, bs: 5, strokes: 900, sa: .16, sw: 7, sl: 26, ang: 0 }), 0, 0);
+      const r = mkRand(12); x.strokeStyle = "rgba(255,255,255,.55)"; x.lineCap = "round"; for (let i = 0; i < 140; i++) { x.lineWidth = 2 + r() * 4; const X = r() * W, Y = r() * H; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + 10 + r() * 22, Y + r() * 4); x.stroke() }
+      x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = "#58542f"; x.fillRect(120, 428, 960, 1080); x.restore() },
+    over(x, W, H) { lacePeonyBand(x, W, H, 1440); paperclip(x, 110, 380, 230, .45, "#b9a37a"); flowerDahlia(x, 1010, 1600, 210, .3, "#c23a46", "#5c0a16"); flowerDahlia(x, 1150, 1470, 120, 1.1, "#b02a3a", "#4a0610"); lily(x, 140, 1640, 110, .5, "#f3eee4", "#c9b99a"); stampCard(x, 1030, 210, 220, 270, .18, "#d9cbb6", "#c23a46", "#5c0a16") },
+    head(x, W) { ticket(x, 0, 55, 715, 300, 534, "#f4ece2", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 262, 145, 4); namesLineAt(x, 262, 245, 440, "#7a1424", "center");
+      x.fillStyle = "#7a1424"; x.font = "600 64px 'Cormorant Garamond'"; x.fillText("29", 622, 137); x.font = "600 52px 'Cormorant Garamond'"; x.fillText("OGOS", 622, 213); x.font = "600 64px 'Cormorant Garamond'"; x.fillText("2027", 622, 295) } },
+
+  { name: "Setem Burgundy", W: 1200, H: 1800, rects: [[140, 600, 920, 920]],
+    back(x, W, H) { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#8a2a36"); g.addColorStop(.5, "#6e1a27"); g.addColorStop(1, "#4a0d16"); x.fillStyle = g; x.fillRect(0, 0, W, H); grain(x, W, H, 1);
+      stampEdge(x, 70, 300, 1060, 1320, "#efe4cf", 18, 46, (o, R) => dotsInside(o, R, 1060, 1320, "rgba(255,255,255,.85)", 26)) },
+    photo(x, s, r) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(...r, 24) : x.rect(...r); x.clip(); drawCover(x, s, ...r); x.restore() },
+    over(x, W, H) { paperclip(x, 120, 230, 260, .55, "#9c8e74"); kraftTag(x, 1110, 360, 115); sparkle(x, 180, 120, 18); sparkle(x, 1040, 90, 24); sparkle(x, 140, 1700, 26); sparkle(x, 1060, 1690, 20) },
+    head(x, W) { x.fillStyle = "#f3e9da"; x.textAlign = "center"; x.font = "400 76px 'Pinyon Script'"; x.fillText("The Beginning of Forever", W / 2, 140); x.font = "400 48px 'Courier Prime'"; spaced(x, "WEDDING OF", W / 2, 225, 6);
+      namesLineAt(x, W / 2, 430, 720, "#5a0f19", "center"); x.fillStyle = "#5a0f19"; x.font = "600 58px 'Cormorant Garamond'"; x.textAlign = "center"; x.fillText("29 .08. 2027", W / 2, 550) } },
+
+  { name: "Setem Strip", rects: [[70, 470, 460, 440], [70, 1010, 460, 440]],
+    back(x, W, H) { for (let X = 0; X < W; X += 12) { x.fillStyle = (X / 12) % 2 ? "#5c1520" : "#4a0f19"; x.fillRect(X, 0, 12, H) } grain(x, W, H, 1);
+      stampEdge(x, 30, 430, 540, 1060, "#f3e8da", 16, 40) },
+    over(x, W, H) { x.fillStyle = "#4a0f19"; for (let X = 20; X <= 580; X += 40) { x.beginPath(); x.arc(X, 960, 11, 0, 7); x.fill() } x.fillRect(20, 958, 560, 4); kraftTag(x, 70, 420, 46) },
+    head(x, W) { x.fillStyle = "#f3e9da"; x.textAlign = "center"; x.font = "400 50px 'Pinyon Script'"; x.fillText("The Beginning of Forever", W / 2, 120); x.font = "400 30px 'Courier Prime'"; spaced(x, "WEDDING OF", W / 2, 180, 5); namesLineAt(x, W / 2, 285, 440, "#f3e9da", "center") },
+    foot(x, W, H) { x.fillStyle = "#f3e9da"; x.font = "400 34px 'Courier Prime'"; spaced(x, "29.08.2027", W / 2, 1650, 4); sparkle(x, 90, 1730, 14); sparkle(x, 510, 1720, 18) } },
+
+  { name: "Kalendar Sutera", W: 1800, H: 1200, rects: [[677, 106, 441, 438], [151, 642, 438, 438]],
+    back(x, W, H) { silkBg(x, W, H, 0, 1270, "#1d3a66", "#0d1d38", "#9cc0ef", 3); glitter(x, 0, 0, 1270, H, 600, 4); silkBg(x, W, H, 1270, 530, "#dfe6f1", "#9fb0c8", "#ffffff", 7);
+      [[677, 106], [151, 642]].forEach(([X, Y]) => stampEdge(x, X - 40, Y - 40, 521, 518, "#ffffff", 9, 20)) },
+    over(x, W, H) { lily(x, 905, 850, 170, .6, "#f6ecd2", "#d9c08a"); calendarCard(x, 1232, 140, 528, 780); waxSeal(x, 1215, 905, 72) },
+    head(x, W) { x.fillStyle = "#ffffff"; x.textAlign = "center"; x.font = "400 44px 'Pinyon Script'"; x.fillText("Beginning of Forever", 320, 150); x.font = "500 52px 'Cormorant Garamond'"; spaced(x, "WEDDING OF", 320, 215, 4); namesLineAt(x, 320, 320, 540, "#ffffff", "center"); x.font = "500 34px Montserrat"; spaced(x, "29 . 08 . 2027", 320, 420, 3) } },
+  { name: "Kalendar Coklat", W: 1800, H: 1200, rects: [[95, 83, 672, 672], [846, 594, 559, 557]],
+    back(x, W, H) { x.fillStyle = "#16100c"; x.fillRect(0, 0, W, H); linen(x, 0, 0, 980, H, "#4a3528"); grain(x, W, H, .6);
+      lily(x, 1270, 330, 230, 2.4, "#c9a56a", "#5a4020"); lily(x, 1560, 760, 210, .3, "#a8874f", "#3e2a12"); lily(x, 1080, 1120, 200, 1.2, "#b8955a", "#4a3416");
+      stampEdge(x, 68, 42, 733, 751, "#f6f2ea", 17, 44); stampEdge(x, 823, 559, 609, 622, "#f6f2ea", 15, 40) },
+    photo(x, s, r) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(...r, 12) : x.rect(...r); x.clip(); drawCover(x, s, ...r); x.restore() },
+    over(x, W, H) { calendarSun(x, 1274, 0, 526, 612); postStamp(x, 1012, 242, 230, 175, -.45); lily(x, 170, 1060, 230, .5, "#f2a6be", "#c2456f"); leafSpray(x, 40, 1200, 300, 980, "#5f7a4a"); lily(x, 1660, 880, 200, -.4, "#f2a6be", "#c2456f"); leafSpray(x, 1760, 1180, 1560, 960, "#5f7a4a") },
+    head(x, W) { namesLineAt(x, 560, 960, 470, "#f6efe6", "center"); x.fillStyle = "#e9dccb"; x.font = "500 26px Montserrat"; spaced(x, "29 . 08 . 2027", 560, 1060, 3) } }
 ];
+/* order: burgundy and light themes take turns */
+const ORDER = ["Kalendar Sutera", "Kalendar Coklat", "Burgundy Emas", "Minimalis", "Setem Burgundy", "Reben Bunga", "Baldu Bunga", "Reben Klasik", "Tiket Taman", "Tiket Renda", "Setem Strip", "The Wedding Post", "Hati Taman", "Tiket Hijau"];
+THEMES.sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
 const themes = () => THEMES.filter(t => !t.need || A[t.need]);
-function renderStrip(t, scale) {
+const nShots = t => (t.rects || DEFR).length;
+const PHC = [];
+function phShot(i) {
+  if (PHC[i]) return PHC[i]; const c = document.createElement("canvas"); c.width = 960; c.height = 720; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 960, 720); g.addColorStop(0, "#d8c9b6"); g.addColorStop(1, "#a99582"); x.fillStyle = g; x.fillRect(0, 0, 960, 720);
+  x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 14; x.lineJoin = "round"; x.strokeRect(330, 250, 300, 220); x.beginPath(); x.arc(480, 360, 70, 0, 7); x.stroke(); x.strokeRect(390, 215, 90, 35);
+  x.fillStyle = "rgba(255,255,255,.9)"; x.font = "600 110px Montserrat, sans-serif"; x.textAlign = "center"; x.fillText(String(i + 1), 480, 640); return PHC[i] = c;
+}
+function renderStrip(t, scale, shots) {
+  shots = shots || PB.shots;
   const W = t.W || 600, H = t.H || 1800, c = document.createElement("canvas"); c.width = Math.round(W * scale); c.height = Math.round(H * scale);
   const x = c.getContext("2d"); x.scale(scale, scale); x.fillStyle = t.bg || "#fff"; x.fillRect(0, 0, W, H); x.textBaseline = "alphabetic";
-  if (t.back) t.back(x, W, H);
+  if (t.back) t.back(x, W, H, scale);
   const R = t.rects || DEFR;
-  PB.shots.forEach((s0, i) => { const s = t.gray ? grayOf(s0) : s0, r = R[i]; x.save(); if (t.photo) t.photo(x, s, r, i); else { if (t.frame) { x.fillStyle = t.frame; x.fillRect(r[0] - 5, r[1] - 5, r[2] + 10, r[3] + 10) } drawCover(x, s, ...r) } x.restore() });
+  R.forEach((r, i) => { const s0 = shots[i] || phShot(i), s = t.gray ? grayOf(s0) : s0; x.save(); if (t.photo) t.photo(x, s, r, i); else { if (t.frame) { x.fillStyle = t.frame; x.fillRect(r[0] - 5, r[1] - 5, r[2] + 10, r[3] + 10) } drawCover(x, s, ...r) } x.restore() });
   if (t.over) t.over(x, W, H, R);
   x.save(); if (t.head) t.head(x, W, H); x.restore(); x.save(); if (t.foot) t.foot(x, W, H); x.restore();
   return c;
 }
-async function pbStep2() {
-  stopCam(); pbHead("PILIH TEMA", 2);
-  try { await Promise.all(["400 90px 'Great Vibes'", "600 26px 'Cormorant Garamond'", "italic 500 24px 'Cormorant Garamond'", "700 36px 'Cormorant Garamond'", "600 24px Montserrat", "400 62px 'UnifrakturMaguntia'"].map(f => document.fonts.load(f))) } catch (e) {}
-  const T = themes();
-  $("#pbBody").innerHTML = `<p class="pb-msg">Langkah 2 / 2 · Pilih tema</p><div class="themes" id="pbThemes"></div><p class="th-name" id="pbTn"></p><div class="dots" id="pbTd">${T.map(() => "<i></i>").join("")}</div>
-   <div class="pb-wide"><button class="btn gold" id="pbPrint" style="width:100%">🖨 CETAK</button><button class="btn ghost" id="pbBack" style="width:100%;margin-top:10px">‹ AMBIL SEMULA</button></div>`;
-  const box = $("#pbThemes"); T.forEach((t, i) => { const c = renderStrip(t, .3); c.dataset.i = i; c.onclick = () => c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); box.appendChild(c) });
-  const pick = () => { const r = box.getBoundingClientRect(), mid = r.left + r.width / 2; let best = 0, bd = 1e9; $$("canvas", box).forEach((c, i) => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = i } }); PB.theme = best; $$("canvas", box).forEach((c, i) => c.classList.toggle("on", i === best)); $$("#pbTd i").forEach((d, i) => d.classList.toggle("on", i === best)); $("#pbTn").textContent = T[best].name };
-  box.addEventListener("scroll", () => requestAnimationFrame(pick), { passive: true }); pick();
-  $("#pbBack").onclick = () => pbStep1();
-  $("#pbPrint").onclick = () => pbStep3(T[PB.theme]);
+async function pbChoose() {
+  pbHead("PILIH TEMA", 1);
+  try { await Promise.all(["400 90px 'Great Vibes'", "600 26px 'Cormorant Garamond'", "italic 500 24px 'Cormorant Garamond'", "700 36px 'Cormorant Garamond'", "600 24px Montserrat", "500 26px Montserrat", "400 62px 'UnifrakturMaguntia'", "400 78px 'Pinyon Script'", "400 48px 'Courier Prime'"].map(f => document.fonts.load(f))) } catch (e) {}
+  const T = themes(), prev = PB.t ? Math.max(0, T.indexOf(PB.t)) : 0;
+  $("#pbBody").innerHTML = `<p class="pb-msg">Langkah 1 / 3 · Pilih tema strip</p><div class="themes" id="pbThemes"></div><p class="th-name" id="pbTn"></p><p class="pb-msg" id="pbTc" style="margin:0 0 8px"></p><div class="dots" id="pbTd">${T.map(() => "<i></i>").join("")}</div>
+   <div class="pb-wide"><button class="btn gold" id="pbPick" style="width:100%">PILIH TEMA INI ›</button></div>`;
+  const box = $("#pbThemes"); T.forEach((t, i) => { const c = renderStrip(t, .3, []); c.dataset.i = i; c.onclick = () => c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); box.appendChild(c) });
+  const pick = () => { const r = box.getBoundingClientRect(), mid = r.left + r.width / 2; let best = 0, bd = 1e9; $$("canvas", box).forEach((c, i) => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = i } }); PB.theme = best; $$("canvas", box).forEach((c, i) => c.classList.toggle("on", i === best)); $$("#pbTd i").forEach((d, i) => d.classList.toggle("on", i === best)); $("#pbTn").textContent = T[best].name; $("#pbTc").textContent = nShots(T[best]) + " gambar" };
+  box.addEventListener("scroll", () => requestAnimationFrame(pick), { passive: true });
+  if (prev) setTimeout(() => { const c = $$("canvas", box)[prev]; if (c) c.scrollIntoView({ inline: "center", block: "nearest" }); pick() }, 30); else pick();
+  $("#pbPick").onclick = () => {
+    const t = T[PB.theme], n = nShots(t);
+    if (PB.t !== t || PB.shots.length !== n) { PB.shots = Array.from({ length: n }, (_, i) => PB.shots[i] || null) }
+    if (PB.t && PB.t !== t) { const a0 = (PB.t.rects || DEFR)[0], a1 = (t.rects || DEFR)[0]; if (Math.abs(a0[2] / a0[3] - a1[2] / a1[3]) > .05) PB.shots = PB.shots.map(() => null) }
+    PB.t = t; PB.cur = Math.max(0, PB.shots.findIndex(s => !s)); pbStep1();
+  };
 }
 async function pbStep3(t) {
   pbHead("MENCETAK…", 3);
