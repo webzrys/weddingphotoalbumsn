@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#360002">
+<meta name="theme-color" content="#f7e9eb">
 <title>Galeri Kenangan · Syazwan &amp; Nazura</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&family=UnifrakturMaguntia&family=Pinyon+Script&family=Courier+Prime&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&family=UnifrakturMaguntia&family=Pinyon+Script&family=Courier+Prime&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Space+Mono:wght@400;700&family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@400&family=Allison&family=Monsieur+La+Doulaise&family=Quicksand:wght@700&family=Mrs+Saint+Delafield&family=Oswald:wght@300&family=Amatic+SC:wght@700&family=Caveat:wght@400;500;700&family=Satisfy&family=Josefin+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== Theme: same as the invitation card (burgundy #360002, antique gold, Great Vibes / Cormorant / Montserrat) ===== */
 :root{--bg:#360002;--bg2:#4a0a12;--gold:#eadfca;--gold2:#d9c49a;--line:rgba(234,223,202,.45);--card:rgba(255,255,255,.05);--ok:#bfe3c3;--err:#ffb7a8;--top:none;--bottom:none}
@@ -82,7 +82,7 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 .hi p{margin:0;font-size:13px;opacity:.8}
 .hi a{color:var(--gold);font-size:12px;text-decoration:underline;cursor:pointer}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 5cqw 0}
-.acts .btn{padding:1.05em .6em;font-size:12.5px}
+.acts .btn{padding:1.05em .6em;font-size:12.5px}.acts .btn.wide{grid-column:1/-1}
 .banner{margin:14px 5cqw 0;padding:.8em 1em;border:1px solid rgba(255,183,168,.5);background:rgba(255,183,168,.1);color:#ffd9d0;border-radius:4px;font-size:13px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;padding:26px 5cqw 10px}
 .sec-h h3{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:30px;color:var(--gold)}
@@ -183,7 +183,7 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 .pb-cd{position:absolute;inset:0;display:grid;place-items:center;font:400 130px 'Great Vibes',cursive;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}
 .pb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.pb-flash.go{animation:flash .45s ease}
 @keyframes flash{0%{opacity:.95}100%{opacity:0}}
-.pb-flip{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pb-flip{position:absolute;right:10px;bottom:10px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;cursor:pointer}
 .pb-err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:13px;line-height:1.6}
 .pb-msg{margin:16px 0 10px;font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;text-align:center}
 .pb-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,520px)}
@@ -198,9 +198,9 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 .lnk{white-space:nowrap;background:none;border:0;color:rgba(234,223,202,.8);font-size:12px;cursor:pointer;padding:8px}
 .ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;cursor:pointer;color:#fff}
 .pb-done{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,520px);margin-top:14px}
-.themes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:10px calc(50% - 90px);scrollbar-width:none;flex:none}
+.themes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:8px calc(50% - 90px);scrollbar-width:none;flex:1 1 auto;min-height:0;align-items:center}
 .themes::-webkit-scrollbar{display:none}
-.themes canvas{flex:none;width:180px;height:auto;align-self:center;scroll-snap-align:center;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.5);transition:transform .25s,opacity .25s;opacity:.55;transform:scale(.9)}
+.themes canvas{flex:none;width:180px;height:auto;max-height:100%;align-self:center;scroll-snap-align:center;border-radius:3px;box-shadow:0 10px 24px rgba(0,0,0,.5);transition:transform .25s,opacity .25s;opacity:.55;transform:scale(.9)}
 .themes canvas.on{opacity:1;transform:none}
 .th-name{font-family:'Cormorant Garamond',serif;font-size:24px;margin:12px 0 2px}
 .dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(234,223,202,.3)}.dots i.on{background:var(--gold)}
@@ -214,92 +214,267 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 #edOv{z-index:130}
 #edOv .sheet p.q{font-size:14px;line-height:1.5;margin:4px 0 6px}
 .btn.red{background:#8a1c22;border-color:#c25a5f;color:#fff}
+/* ===== Gallery look: blush pink + mauve ===== */
+body.gal{--bg:#24070b;--bg2:#33090f;--gold:#f8eef0;--line:rgba(245,228,231,.38);--card:rgba(255,255,255,.06);background:#fffcfc;background-image:none;font-family:'Jost','Montserrat',system-ui,sans-serif}
+body.gal #sparkle{display:none}
+#app{--ink:#4a0a12;--mv:#6b1420;--deep:#3d0a10;--mut:#9a6a70;--ln:#efdfe1;--soft:#f8eef0;background:#fffcfc;color:var(--ink);min-height:100vh;font-family:'Jost','Montserrat',sans-serif}
+.khero{position:relative;text-align:center;padding:54px 16px 26px;background:linear-gradient(180deg,#f7e9eb 0%,#fffcfc 100%)}
+.kk{font:500 11.5px 'Jost',sans-serif;letter-spacing:.34em;margin:0 0 16px;color:var(--mut)}
+.knames img{display:block;width:min(78vw,420px);height:auto;margin:0 auto}
+.kfb{font:500 clamp(34px,9vw,48px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0;color:var(--deep)}
+.kdate{font:500 13px 'Jost',sans-serif;letter-spacing:.32em;color:var(--mv);margin:16px 0 0;display:flex;align-items:center;justify-content:center;gap:12px}
+.kdate::before,.kdate::after{content:"";width:28px;height:1px;background:#d9b3b9}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px auto 0;max-width:460px}
+.kstats>div{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:14px 4px 12px;box-shadow:0 4px 14px rgba(107,20,32,.06)}
+.kstats b{display:block;font:600 clamp(30px,8.5vw,38px)/1 'Cormorant Garamond',Georgia,serif;color:var(--deep)}
+.kstats span{display:block;font:500 10.5px 'Jost',sans-serif;letter-spacing:.2em;color:var(--mut);margin-top:6px}
+.kbar{position:sticky;top:0;z-index:15;display:flex;gap:10px;align-items:center;padding:12px 14px;background:rgba(255,252,252,.95);border-bottom:1px solid var(--ln);backdrop-filter:blur(8px)}
+.kic{width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:#fff;display:grid;place-items:center;color:var(--mv);flex:none;cursor:pointer}
+.kic.dark{background:var(--mv);border-color:var(--mv);color:#fff}
+.kseg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);background:#f5e6e8;border-radius:999px;padding:4px;min-width:0}
+.kseg button{border:0;background:none;border-radius:999px;padding:10px 2px;font:500 14px 'Jost',sans-serif;color:var(--mut);cursor:pointer}
+.kseg button.on{background:#fff;color:var(--deep);box-shadow:0 1px 4px rgba(107,20,32,.15)}
+#app .hi h2{font:500 30px 'Cormorant Garamond',Georgia,serif;color:var(--deep)}#app .hi p{color:var(--mut);opacity:1}#app .hi a{color:var(--mv)}
+#app .btn{font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.12em;border-radius:16px}
+#app .btn.gold{background:var(--mv);border-color:var(--mv);color:#fff;box-shadow:0 6px 16px rgba(107,20,32,.22)}
+#app .btn.ghost{background:#fff;border-color:#d9b3b9;color:var(--mv)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 14px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip2{flex:none;border:1px solid #e8d2d5;border-radius:999px;padding:10px 16px;font:500 12px 'Jost',sans-serif;letter-spacing:.12em;color:var(--mut);background:#fff;cursor:pointer;white-space:nowrap}
+.chip2.on{background:var(--mv);color:#fff;border-color:var(--mv)}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 14px}
+.kcard{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:#f4e6e8;cursor:pointer}
+.kcard img{width:100%;height:100%;object-fit:cover;display:block}
+.kcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(40,5,10,.55));pointer-events:none}
+.kcard.bad{display:grid;place-items:center}.kcard .bmsg{font:500 11px 'Jost',sans-serif;color:var(--mut)}
+.kname{position:absolute;left:9px;right:9px;bottom:7px;z-index:1;font:italic 600 16px 'Cormorant Garamond',Georgia,serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kcard.v .kname{right:32px}
+.kmic{position:absolute;right:7px;bottom:7px;z-index:1;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--mv);display:grid;place-items:center}.kmic svg{width:13px;height:13px}
+.kh,.kdel{position:absolute;top:6px;z-index:1;width:32px;height:32px;border-radius:50%;border:0;background:rgba(40,5,10,.4);display:grid;place-items:center;color:#fff;cursor:pointer;padding:0}
+.kh{right:6px}.kdel{left:6px}.kh svg,.kdel svg{width:16px;height:16px}.kh .n{display:none}
+.kh.on{background:#3d0a10}.kh.on svg{fill:#fff;stroke:#fff}
+.kplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:40px;height:40px;border-radius:50%;background:rgba(40,5,10,.5);color:#fff;display:grid;place-items:center;font-size:14px}
+.kempty{grid-column:1/-1;text-align:center;padding:34px 12px;font:italic 500 19px 'Cormorant Garamond',Georgia,serif;color:var(--mut);margin:0}
+.gguest{margin:12px 14px 0;padding:14px 0 4px;background:#fff;border:1px solid var(--ln);border-radius:20px}.gguest .kgrid{padding:8px 12px 10px}
+.gh{display:flex;align-items:center;gap:10px;padding:0 14px}.gh b{font:600 20px 'Cormorant Garamond',Georgia,serif;color:var(--deep);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gh span{font:500 10.5px 'Jost',sans-serif;letter-spacing:.16em;color:var(--mut)}
+#app .av{background:var(--mv)!important;color:#fff}
+#app .wform{margin:16px 14px 0;background:#fff;border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:0 4px 14px rgba(107,20,32,.05)}#app .wform small{color:var(--mut);opacity:1}#app .wform a{color:var(--mv);text-decoration:underline;cursor:pointer}
+#app .inp,body.gal .sheet .inp{background:#fff;color:var(--ink,#4a0a12);border-color:#e8d2d5;border-radius:14px;font-family:'Jost',sans-serif}#app .inp::placeholder,body.gal .sheet .inp::placeholder{color:#b8949a}#app .inp:focus,body.gal .sheet .inp:focus{outline-color:#6b1420}
+#app .wlist{padding:14px 14px 0;display:grid;gap:10px}#app .wish{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:14px}#app .wish .wn{color:var(--deep);font-weight:600}#app .wish .wt{color:var(--mut);opacity:1}#app .wish p{color:var(--ink)}
+#app .own button{color:var(--mv)}#app .own button.del{color:#b3261e}
+#app .empty{color:var(--mut)}
+#app .banner{margin:12px 14px 0;border-radius:16px}.kadm{border-color:var(--deep);background:var(--deep);color:#f1dfe2}.kadm a{color:#fff;text-decoration:underline;cursor:pointer}.kcfg{border-color:#e3c4c9;background:#f8edef;color:#4a0a12}
+body.gal #nav{background:rgba(255,255,255,.96);border-top:1px solid #efdfe1}body.gal #nav button{color:#b8949a;font-family:'Jost',sans-serif;font-weight:500}body.gal #nav button.on{color:#6b1420}
+body.gal #nav .mid span.c{background:#6b1420;color:#fff;box-shadow:0 0 0 4px #fff,0 8px 18px rgba(107,20,32,.35)}
+body.gal .ov{background:rgba(20,4,7,.97)}
+body.gal #viewer,body.gal #slides,body.gal #booth{background:#1a0508}
+body.gal #upOv,body.gal #edOv{background:rgba(40,5,10,.5)}
+body.gal .sheet{background:#fff;color:#4a0a12;border-top:0;border-radius:24px 24px 0 0}
+body.gal .sheet h3{color:#3d0a10;font-weight:600}body.gal .sheet .sub{color:#9a6a70;opacity:1}
+body.gal .ulist li{background:#fffcfc;border-color:#efdfe1;border-radius:12px}body.gal .ulist .th{background-color:#f5e6e8;color:#6b1420;border-radius:8px}
+body.gal .ulist .bar{background:#efdfe1}body.gal .ulist .bar i{background:#6b1420}body.gal .ulist .st{color:#6b1420}body.gal .ulist li.ok .st{color:#3c8a5a}body.gal .ulist li.bad .st{color:#b3261e}
+body.gal .sheet .btn{font-family:'Jost',sans-serif;font-weight:500;border-radius:16px}body.gal .sheet .btn.gold{background:#6b1420;border-color:#6b1420;color:#fff}body.gal .sheet .btn.ghost{background:#fff;border-color:#d9b3b9;color:#6b1420}body.gal .sheet .btn.red{background:#b3261e;border-color:#b3261e}
+body.gal .toast{background:#3d0a10;color:#fff;font-family:'Jost',sans-serif;font-weight:500}
+/* ===== Voice wishes ===== */
+.rec{margin-top:10px}
+.recb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px dashed #d9b3b9;background:#fffcfc;color:#6b1420;border-radius:14px;padding:12px;font:500 13px 'Jost',sans-serif;letter-spacing:.08em;cursor:pointer}
+.recb svg{width:18px;height:18px}
+.recon{display:flex;align-items:center;gap:10px;border:1px solid #e8d2d5;background:#fffafa;border-radius:14px;padding:10px 12px;color:#3d0a10;font:500 14px 'Jost',sans-serif}
+.recon .dot{width:10px;height:10px;border-radius:50%;background:#d23c5f;animation:blink 1s infinite;flex:none}@keyframes blink{50%{opacity:.25}}
+.recon .tm{flex:1;font-variant-numeric:tabular-nums}.recon .lv{display:flex;gap:2px;align-items:center;height:22px;flex:2}.recon .lv i{flex:1;background:#c98f99;border-radius:2px;min-height:3px;transition:height .1s}
+.recon button{border:0;background:#6b1420;color:#fff;border-radius:999px;padding:8px 14px;font:500 12px 'Jost',sans-serif;letter-spacing:.08em;cursor:pointer}
+.recdone{display:flex;align-items:center;gap:8px}.recdone .vplay{flex:1}
+.recdone .rx{border:0;background:none;color:#9a6a70;font:500 12px 'Jost',sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
+.vplay{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #e8d2d5;background:#fffcfc;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;color:#3d0a10;margin-top:8px;font-family:'Jost',sans-serif}
+.vplay .pi{width:32px;height:32px;border-radius:50%;background:#6b1420;color:#fff;display:grid;place-items:center;flex:none}.vplay .pi svg{width:14px;height:14px}
+.vplay .wave{flex:1;display:flex;align-items:center;gap:2px;height:26px;min-width:0}
+.vplay .wave i{flex:1;border-radius:2px;background:#e3c4c9;min-width:2px}
+.vplay .wave i.p{background:#6b1420}
+.vplay .vt{font-size:12px;font-variant-numeric:tabular-nums;color:#9a6a70;flex:none}
+.vplay.load .pi{opacity:.6}
+#viewer .vplay{background:rgba(255,255,255,.1);border-color:var(--line);color:#fff}#viewer .vplay .wave i{background:rgba(255,255,255,.3)}#viewer .vplay .wave i.p{background:#fff}#viewer .vplay .vt{color:rgba(255,255,255,.7)}#viewer .vplay .pi{background:#fff;color:#3d0a10}
+.wish .vplay{max-width:320px}
+/* ===== BM / EN ===== */
+#langT{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:60;display:flex;border-radius:999px;padding:3px;background:rgba(255,255,255,.12);border:1px solid rgba(234,223,202,.45);font:600 11px 'Jost','Montserrat',sans-serif;letter-spacing:.1em}
+#langT button{border:0;background:none;color:rgba(255,255,255,.75);padding:6px 11px;border-radius:999px;cursor:pointer}
+#langT button.on{background:#eadfca;color:#360002}
+body.gal #langT{background:#fff;border-color:#e8d2d5}body.gal #langT button{color:#9a6a70}body.gal #langT button.on{background:#6b1420;color:#fff}
+body.lock.gal #langT{display:none}
+/* ===== Envelope & name screens: same blush + mauve as the gallery ===== */
+#intro,#nameS{background:radial-gradient(circle at 50% 0,#f9eef0 0,#fffcfc 60%);color:#3d0a10;font-family:'Jost','Montserrat',sans-serif}
+body:not(.gal) #sparkle{display:none}
+#intro .t1,#nameS .t1{color:#9a6a70;font-weight:500;letter-spacing:.34em}
+#intro .t3{color:#6b1420;opacity:1;font-weight:500}
+#intro .tap{color:#6b1420;opacity:1}
+#intro .t2,#nameS .script{color:#3d0a10}
+.nmask.big{width:min(40vw,170px);margin:0 auto;background:#3d0a10}
+#nameS .nmask.big{width:min(48vw,190px)}
+.env-back{background:#5a1019;box-shadow:0 18px 40px rgba(40,5,10,.28)}
+.env-front{background:linear-gradient(to top right,#6b1420 49.6%,transparent 50%) left bottom/50.2% 100% no-repeat,linear-gradient(to top left,#6b1420 49.6%,transparent 50%) right bottom/50.2% 100% no-repeat}
+.env-front::after{background:linear-gradient(170deg,transparent 49.5%,#61121d 50%) left/50.2% 100% no-repeat,linear-gradient(190deg,transparent 49.5%,#61121d 50%) right/50.2% 100% no-repeat}
+.env-flap{background:linear-gradient(to bottom right,#a8485a 49.6%,transparent 50%) left top/50.2% 100% no-repeat,linear-gradient(to bottom left,#a8485a 49.6%,transparent 50%) right top/50.2% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(40,5,10,.3))}
+.letter{background:linear-gradient(180deg,#ffffff,#fbf3f4);color:#3d0a10;overflow:hidden}
+.letter .script{color:#3d0a10}
+.letter .nmask{background:#3d0a10}
+.letter small{color:#6b1420}
+.seal{background:radial-gradient(circle at 35% 30%,#fff,#f4e4e7 70%,#dfbfc4);color:#3d0a10;box-shadow:0 4px 10px rgba(40,5,10,.3)}
+.seal.mono{background:radial-gradient(circle at 35% 30%,#a8485a,#3d0a10 75%);border:1.5px solid #f4e4e7;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 6px 14px rgba(40,5,10,.35)}
+.seal-m{background:linear-gradient(170deg,#fff,#f8eef0)}
+#nameS .inp{background:#fff;color:#4a0a12;border:1px solid #e8d2d5;border-radius:14px;font-family:'Jost',sans-serif}
+#nameS .inp::placeholder{color:#b8949a}#nameS .inp:focus{outline-color:#6b1420}
+#nameS .btn{font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.12em;border-radius:16px}
+#nameS .btn.gold{background:#6b1420;border-color:#6b1420;color:#fff;box-shadow:0 6px 16px rgba(107,20,32,.22)}
+#nameS .btn.ghost{background:#fff;border-color:#d9b3b9;color:#6b1420}
+#nameS p{color:#9a6a70}
+#langT{background:#fff;border-color:#e8d2d5}#langT button{color:#9a6a70}#langT button.on{background:#6b1420;color:#fff}
+.toast{background:#3d0a10;color:#fff}
+html,body:not(.gal){background:#fffcfc}
+/* names slots (adjustable in Mod Pengantin) */
+.nslot{display:block;transform-origin:center;transition:transform .12s}
+.nslot>*{display:block;width:100%;height:auto}
+.letter .nslot{width:46%}.nslot .nmask{width:100%;margin:0}
+.knames .nslot{width:min(78vw,420px);margin:0 auto}.knames .nslot img{width:100%}
+#lookOv .sheet{max-width:640px;margin-left:auto;margin-right:auto;width:100%}
+.lseg{display:grid;grid-template-columns:1fr 1fr;background:#f5e6e8;border-radius:999px;padding:4px;margin:12px 0}
+.lseg button{border:0;background:none;border-radius:999px;padding:10px;font:500 14px 'Jost',sans-serif;color:#9a6a70;cursor:pointer}.lseg button.on{background:#fff;color:#3d0a10;box-shadow:0 1px 4px rgba(107,20,32,.15)}
+.lprev{border-radius:18px;overflow:hidden;margin-bottom:12px;display:grid;place-items:center;padding:18px 0}
+.lprev.env{background:#fffcfc}.lprev.hero{background:linear-gradient(180deg,#f7e9eb,#fffcfc);padding:26px 0}
+.lp-env{position:relative;width:min(78vw,320px);aspect-ratio:1.45}.lp-env .env-back{border-radius:6px}.lp-env .letter{transition:none}
+.lrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.lsl{display:grid;grid-template-columns:7.5em 1fr 3.2em;align-items:center;gap:8px;font:500 13px 'Jost',sans-serif;color:#3d0a10;margin:8px 0}
+.lsl input{width:100%;accent-color:#6b1420}.lsl output{text-align:right;color:#9a6a70;font-variant-numeric:tabular-nums}
+.lck{display:flex;align-items:center;gap:10px;font:500 14px 'Jost',sans-serif;color:#3d0a10;margin:12px 0 4px}.lck input{width:20px;height:20px;accent-color:#6b1420}
+#lookOv .sub{font-size:12px;margin:6px 0 12px}
+.kadm a+a{margin-left:10px}
+#qrOv .sheet{max-width:640px;margin-left:auto;margin-right:auto;width:100%;max-height:92vh;overflow:auto}
+.qrl{display:block;font:500 13px 'Jost',sans-serif;margin:10px 0 12px}.qrl .inp{margin-top:6px;font-size:14px}
+.qrg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.qrg figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.qrp{aspect-ratio:1/1.7;display:grid;place-items:center;background:#f3eeea;border-radius:6px;overflow:hidden;padding:8px}.qrp canvas{max-width:100%;max-height:100%;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.qrg figcaption{font:500 12px 'Jost',sans-serif;text-align:center}.qrg .btn{font-size:11px;padding:.9em .4em}
+#pinOv .sheet{max-width:640px;margin-left:auto;margin-right:auto;width:100%}
+#pinOv .inp{text-align:center;letter-spacing:.4em;font-size:20px}
+.perr{min-height:1.2em;margin:8px 0;font-size:13px;color:#b3261e;text-align:center}
+#viewer .dlb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:#fff;flex:none;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;background:var(--gold);color:var(--bg);font-weight:600;font-size:13px;padding:.6em 1.2em;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.4);max-width:90vw;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.printer canvas{transform:none}}
+
+/* ===== Elegant: white & burgundy ===== */
+.kk{font:400 11px 'Bodoni Moda',serif;letter-spacing:.42em}
+.kstats>div{border-radius:3px;box-shadow:none}
+.kstats b{font-family:'Bodoni Moda',serif;font-weight:400}
+#app .hi h2{font:400 26px 'Bodoni Moda',serif;letter-spacing:.02em}
+#app .btn,body.gal .sheet .btn,#nameS .btn,#nameS .inp,#app .inp,body.gal .sheet .inp{border-radius:3px}
+.kseg,.kseg button,.lseg,.lseg button,.chip2{border-radius:3px}
+.kcard{border-radius:4px}
+.gguest,#app .wform,#app .wish,#app .banner,.lprev{border-radius:6px}
+.recb,.recon{border-radius:3px}
+body.gal .sheet{border-radius:10px 10px 0 0}
+.kdate{font-family:'Bodoni Moda',serif;font-weight:400}
+.env-back{background:#c98f99}
+.env-front{background:linear-gradient(to top right,#7a1a27 49.6%,transparent 50%) left bottom/50.2% 100% no-repeat,linear-gradient(to top left,#7a1a27 49.6%,transparent 50%) right bottom/50.2% 100% no-repeat}
+.env-front::after{background:linear-gradient(170deg,transparent 49.5%,#70172a 50%) left/50.2% 100% no-repeat,linear-gradient(190deg,transparent 49.5%,#70172a 50%) right/50.2% 100% no-repeat}
+.env-flap{background:linear-gradient(to bottom right,#8a2432 49.6%,transparent 50%) left top/50.2% 100% no-repeat,linear-gradient(to bottom left,#8a2432 49.6%,transparent 50%) right top/50.2% 100% no-repeat}
+.seal.mono{background:radial-gradient(circle at 35% 30%,#c4566a,#6b1420 75%);border:1.5px solid #fff;box-shadow:0 0 0 3px rgba(107,20,32,.25),0 6px 14px rgba(107,20,32,.3)}
+.env-back{box-shadow:0 18px 40px rgba(107,20,32,.18)}
+.letter{background:linear-gradient(180deg,#ffffff,#fdf7f8)}
+.khero{background:linear-gradient(180deg,#f7e9eb 0%,#fffcfc 100%)}
+#intro,#nameS{background:radial-gradient(circle at 50% 0,#f7e9eb 0,#fffcfc 62%)}
+.kdate::before,.kdate::after,.kk+*{}
+.env-back{background:#5a0f19;box-shadow:0 18px 40px rgba(74,10,18,.25)}
+.letter{background:linear-gradient(180deg,#ffffff,#fbf3f4)}
+.seal.mono{background:radial-gradient(circle at 35% 30%,#a8485a,#4a0a12 75%);border:1.5px solid #fff;box-shadow:0 0 0 3px rgba(107,20,32,.18),0 6px 14px rgba(74,10,18,.35)}
 </style>
 </head>
 <body class="noart">
 <div id="sparkle" aria-hidden="true"></div>
+<div id="langT" role="group" aria-label="Bahasa / Language"><button data-lang="bm" class="on">BM</button><button data-lang="en">EN</button></div>
 
 <!-- 1. Envelope -->
 <section id="intro" class="screen" hidden>
- <p class="t1">GALERI KENANGAN</p>
+ <p class="t1" data-t="gallery">GALERI KENANGAN</p>
  <div id="introNames"><p class="t2 script">Syazwan &amp; Nazura</p></div>
- <p class="t3">WALIMATULURUS · AHAD, 29 OGOS 2027</p>
+ <p class="t3" data-t="introDate">WALIMATULURUS · AHAD, 29 OGOS 2027</p>
  <div class="env" id="env" role="button" aria-label="Buka">
   <div class="env-back"></div>
-  <div class="letter" id="letter"><span class="script">Syazwan<br>&amp; Nazura</span><small>GALERI KENANGAN</small></div>
+  <div class="letter" id="letter"><span class="script">Syazwan<br>&amp; Nazura</span><small data-t="gallery">GALERI KENANGAN</small></div>
   <div class="env-front"></div>
   <div class="env-flap"></div>
   <div class="seal" id="seal">S&amp;N</div>
  </div>
- <p class="tap">Sentuh sampul untuk membuka</p>
+ <p class="tap" data-t="tap">Sentuh sampul untuk membuka</p>
 </section>
 
 <!-- 2. Name -->
 <section id="nameS" class="screen" hidden>
  <div class="box">
-  <p class="t1">WALIMATULURUS</p>
+  <p class="t1" data-t="walima">WALIMATULURUS</p>
   <div id="nameTitle"><p class="script" style="font-size:46px;margin:0;line-height:1.15">Syazwan &amp; Nazura</p></div>
   <form id="nameF" novalidate>
-   <input class="inp" id="nameIn" placeholder="Masukkan nama anda" autocomplete="name" maxlength="60">
-   <button class="btn gold">TERUSKAN</button>
-   <button type="button" class="btn ghost" id="anonBtn" style="margin-top:10px">TERUSKAN TANPA NAMA</button>
-   <p style="font-size:12px;opacity:.7;margin:12px 0 0">Tanpa nama, gambar &amp; ucapan anda dipaparkan sebagai <b>"Tetamu"</b>.</p>
+   <input class="inp" id="nameIn" data-tp="namePh" placeholder="Masukkan nama anda" autocomplete="name" maxlength="60">
+   <button class="btn gold" data-t="cont">TERUSKAN</button>
+   <button type="button" class="btn ghost" id="anonBtn" style="margin-top:10px" data-t="anon">TERUSKAN TANPA NAMA</button>
+   <p style="font-size:12px;opacity:.7;margin:12px 0 0" data-th="anonNote">Tanpa nama, gambar &amp; ucapan anda dipaparkan sebagai <b>"Tetamu"</b>.</p>
   </form>
  </div>
 </section>
 
 <!-- 3. App -->
 <main id="app" hidden>
- <header class="hero">
-  <p class="t1">GALERI KENANGAN</p>
-  <div id="heroNames"><p class="nm script">Syazwan &amp; Nazura</p></div>
-  <p class="dt">AHAD | 29 OGOS 2027</p>
-  <p class="ven">Arcum Tent, Majma Mall, Kuching</p>
-  <span class="cnt" id="cnt">0 gambar · 0 ucapan</span>
+ <header class="khero">
+  <p class="kk" data-t="majlis">MAJLIS PERKAHWINAN</p>
+  <div id="heroNames" class="knames"><p class="kfb">Syazwan &amp; Nazura</p></div>
+  <p class="kdate" data-t="kdate">29 OGOS 2027</p>
+  <div class="kstats"><div><b id="sG">0</b><span data-t="sPhotos">GAMBAR</span></div><div><b id="sT">0</b><span data-t="sGuests">TETAMU</span></div><div><b id="sU">0</b><span data-t="sWishes">UCAPAN</span></div></div>
  </header>
- <div id="admBanner" class="banner" hidden style="border-color:var(--gold);background:rgba(234,223,202,.1);color:var(--gold)">👑 <b>Mod Pengantin</b> aktif: anda boleh edit &amp; padam semua gambar dan ucapan. <a id="admOut" style="color:#fff;text-decoration:underline;cursor:pointer">Keluar</a></div>
- <div id="cfgBanner" class="banner" hidden>Belum disambungkan ke Google Drive: isi <b>SCRIPT_URL</b> dalam fail ini.</div>
 
- <div id="pGaleri">
-  <div class="hi"><h2>Hai, <span class="meName"></span>!</h2><p>Jom kongsi gambar &amp; kenangan bersama pengantin.</p><a id="chg1">Bukan <span class="meName"></span>? Tukar nama</a></div>
-  <div class="acts">
-   <button class="btn gold" id="bUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>GAMBAR &amp; VIDEO</button>
-   <button class="btn ghost" id="bBooth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="1"/><path d="M7 8h10M7 14h10"/></svg>PHOTOBOOTH</button>
-  </div>
-  <input id="fileIn" type="file" accept="image/*,video/*" multiple hidden>
-  <div class="sec-h"><h3>Kenangan</h3><span id="memCnt"></span></div>
-  <div class="tabs" role="tablist"><button class="on" data-tab="photo">GAMBAR</button><button data-tab="strip">PHOTOBOOTH</button></div>
-  <div class="grid" id="grid"></div>
+ <div class="kbar">
+  <button class="kic" id="kHome" aria-label="Ke atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></button>
+  <div class="kseg" role="tablist"><button class="on" data-v="semua" data-t="tAll">Semua</button><button data-v="tetamu" data-t="tGuests">Tetamu</button><button data-v="ucapan" data-t="tWishes">Ucapan</button></div>
+  <button class="kic dark" id="kDl" aria-label="Muat turun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
  </div>
 
- <div id="pUcapan" hidden>
-  <div class="sec-h"><h3>Ucapan untuk pengantin</h3></div>
+ <div id="admBanner" class="banner kadm" hidden>👑 <span data-th="admTxt"><b>Mod Pengantin</b> aktif: anda boleh padam &amp; edit semua gambar dan ucapan.</span> <a id="admLook" data-t="admLook">Tetapan nama</a><a id="admQr" data-t="admQr">Kad QR</a><a id="admPin" data-t="admPin">Tukar PIN</a><a id="admOut" data-t="logout">Keluar</a></div>
+ <div id="cfgBanner" class="banner kcfg" hidden data-th="cfgTxt">Belum disambungkan ke Google Drive: isi <b>SCRIPT_URL</b> dalam fail ini.</div>
+
+ <div class="hi"><h2>Hai, <span class="meName"></span>!</h2><p data-t="hiSub">Jom kongsi gambar &amp; kenangan bersama pengantin.</p><a id="chg1">Bukan <span class="meName"></span>? Tukar nama</a></div>
+ <div class="acts">
+  <button class="btn gold" id="bUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="bUp">GAMBAR &amp; VIDEO</span></button>
+  <button class="btn ghost" id="bBooth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="1"/><path d="M7 8h10M7 14h10"/></svg>PHOTOBOOTH</button>
+  <button class="btn ghost wide" id="bStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg><span data-t="bStory">IG STORY</span></button>
+ </div>
+ <input id="fileIn" type="file" accept="image/*,video/*" multiple hidden>
+
+ <section id="vSemua">
+  <div class="chips" id="chips"></div>
+  <div class="kgrid" id="grid"></div>
+ </section>
+ <section id="vTetamu" hidden><div id="glist"></div></section>
+ <section id="vUcapan" hidden>
   <form class="wform" id="wF" novalidate>
-   <small>Menghantar sebagai <b class="meName"></b> · <a id="chg2" style="color:var(--gold);text-decoration:underline;cursor:pointer">tukar</a></small>
-   <textarea class="inp" id="wIn" maxlength="1000" placeholder="Tulis ucapan untuk pengantin…"></textarea>
-   <button class="btn gold" id="wBtn">HANTAR UCAPAN</button>
+   <small><span data-t="sendAs">Menghantar sebagai</span> <b class="meName"></b> · <a id="chg2">tukar</a></small>
+   <textarea class="inp" id="wIn" maxlength="1000" data-tp="wishPh" placeholder="Tulis ucapan untuk pengantin…"></textarea>
+   <div class="rec" id="recW"></div>
+   <button class="btn gold" id="wBtn" data-t="sendWish">HANTAR UCAPAN</button>
   </form>
   <div class="wlist" id="wlist"></div>
- </div>
+ </section>
 </main>
 
 <nav id="nav" hidden>
- <button data-nav="galeri" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Galeri</button>
- <button class="mid" data-nav="slides"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M10 8l4 2-4 2z" fill="currentColor"/><path d="M12 16v4M8 20h8"/></svg></span>Slideshow</button>
- <button data-nav="ucapan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Ucapan</button>
+ <button data-nav="galeri" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span data-t="nGal">Galeri</span></button>
+ <button class="mid" data-nav="slides"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M10 8l4 2-4 2z" fill="currentColor"/><path d="M12 16v4M8 20h8"/></svg></span><span>Slideshow</span></button>
+ <button data-nav="ucapan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="tWishes">Ucapan</span></button>
 </nav>
 
 <!-- Upload sheet -->
 <div class="ov" id="upOv" hidden>
  <div class="sheet">
-  <h3>Kongsi kenangan</h3>
-  <p class="sub">Dihantar sebagai <b class="meName"></b></p>
+  <h3 data-t="share">Kongsi kenangan</h3>
+  <p class="sub"><span data-t="sentAs">Dihantar sebagai</span> <b class="meName"></b></p>
   <ul class="ulist" id="ulist"></ul>
-  <textarea class="inp" id="upCap" maxlength="600" placeholder="Tulis ucapan untuk pengantin (pilihan)"></textarea>
+  <textarea class="inp" id="upCap" maxlength="600" data-tp="capPh" placeholder="Tulis ucapan untuk pengantin (pilihan)"></textarea>
+  <div class="rec" id="recU"></div>
   <button class="btn gold" id="upGo">HANTAR</button>
-  <button class="btn ghost" id="upX">BATAL</button>
+  <button class="btn ghost" id="upX" data-t="cancel">BATAL</button>
  </div>
 </div>
 
@@ -310,7 +485,52 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
   <p class="q" id="edQ"></p>
   <textarea class="inp" id="edIn" maxlength="1000"></textarea>
   <button class="btn gold" id="edGo"></button>
-  <button class="btn ghost" id="edX">BATAL</button>
+  <button class="btn ghost" id="edX" data-t="cancel">BATAL</button>
+ </div>
+</div>
+
+<!-- Mod Pengantin: printable QR table cards (PDF) -->
+<div class="ov" id="qrOv" hidden>
+ <div class="sheet">
+  <h3 data-t="qrTitle">Kad QR untuk meja tetamu</h3>
+  <p class="sub" data-t="qrSub">Cetak dan letak di meja. Tetamu imbas QR untuk terus ke galeri.</p>
+  <label class="qrl"><span data-t="qrLink">Link galeri</span><input class="inp" id="qrUrl" inputmode="url" autocomplete="off"></label>
+  <div class="qrg">
+   <figure><div class="qrp" id="qrP1"></div><figcaption data-t="qrC1">Snap it, Share it</figcaption><button class="btn gold" id="qrD1" data-t="qrDl">MUAT TURUN PDF</button></figure>
+   <figure><div class="qrp" id="qrP2"></div><figcaption data-t="qrC2">Scan the QR</figcaption><button class="btn gold" id="qrD2" data-t="qrDl">MUAT TURUN PDF</button></figure>
+  </div>
+  <button class="btn ghost" id="qrX" data-t="close">TUTUP</button>
+ </div>
+</div>
+
+<!-- Mod Pengantin: PIN (log in / create / change) -->
+<div class="ov" id="pinOv" hidden>
+ <form class="sheet" id="pinF" novalidate>
+  <h3 id="pinT"></h3>
+  <p class="sub" id="pinS"></p>
+  <input class="inp" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">
+  <input class="inp" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" style="margin-top:10px">
+  <p class="perr" id="pinE" role="alert"></p>
+  <button class="btn gold" id="pinGo"></button>
+  <button type="button" class="btn ghost" id="pinX" data-t="cancel">BATAL</button>
+ </form>
+</div>
+
+<!-- Mod Pengantin: names on the envelope and gallery header -->
+<div class="ov" id="lookOv" hidden>
+ <div class="sheet">
+  <h3 data-t="lkTitle">Tetapan nama pengantin</h3>
+  <div class="lseg"><button class="on" data-k="env" data-t="lkEnv">Sampul</button><button data-k="hero" data-t="lkHero">Galeri</button></div>
+  <div class="lprev env" id="lPrev"></div>
+  <div class="lrow"><button class="btn ghost" id="lFile" data-t="lkFile">TUKAR GAMBAR</button><button class="btn ghost" id="lReset" data-t="lkReset">GUNA ASAL</button></div>
+  <input type="file" id="lIn" accept="image/png,image/jpeg,image/webp" hidden>
+  <label class="lsl"><span data-t="lkSize">Saiz</span><input type="range" id="lS" min="30" max="300" step="1"><output id="lSo"></output></label>
+  <label class="lsl"><span data-t="lkX">Kiri / kanan</span><input type="range" id="lX" min="-60" max="60" step="1"><output id="lXo"></output></label>
+  <label class="lsl"><span data-t="lkY">Atas / bawah</span><input type="range" id="lY" min="-60" max="60" step="1"><output id="lYo"></output></label>
+  <label class="lck"><input type="checkbox" id="lT"><span data-t="lkTint">Warnakan ikut tema</span></label>
+  <p class="sub" data-t="lkTip">Tip: guna gambar PNG berlatar lutsinar.</p>
+  <button class="btn gold" id="lGo" data-t="save">SIMPAN</button>
+  <button class="btn ghost" id="lCancel" data-t="cancel">BATAL</button>
  </div>
 </div>
 
@@ -323,7 +543,7 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 
 <!-- Slideshow -->
 <div class="ov" id="slides" hidden>
- <div class="brand"><div class="script" id="ssNames">Syazwan &amp; Nazura</div><small>GALERI KENANGAN · 29 OGOS 2027</small></div>
+ <div class="brand"><div class="script" id="ssNames">Syazwan &amp; Nazura</div><small data-t="ssSub">GALERI KENANGAN · 29 OGOS 2027</small></div>
  <button class="x" id="sX" aria-label="Tutup">✕</button>
  <div id="sWrap"></div>
 </div>
@@ -332,7 +552,8 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 <div class="ov" id="booth" hidden>
  <div class="ov-top"><button class="x" id="pbX" aria-label="Tutup">✕</button><div><div id="pbTitle">PHOTOBOOTH</div><div class="pb-steps" id="pbDots"><i></i><i></i><i></i></div></div><span style="width:38px"></span></div>
  <div class="pb-body" id="pbBody"></div>
- <input id="pbFile" type="file" accept="image/*" capture="user" hidden>
+ <input id="pbFile" type="file" accept="image/*" capture="environment" hidden>
+ <input id="stFile" type="file" accept="image/*" hidden>
 </div>
 
 <script>
@@ -340,7 +561,7 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
    CONFIG — edit these
    ===================================================================== */
 const CFG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyk9uZQCdcioSNSYC5w1LRiGr48-hLuStHyhL--KI9L6vesTJnbBfzF190f-ymA0ymR/exec",   // 👉 your Apps Script Web App link (ends with /exec)
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyuTWEH1Tjy6AxIz6GUQGmIcL-hc8PlLR7aYuV9xTkCEAcMuSRKHH7OKIM7JotrtJsj/exec",   // 👉 your Apps Script Web App link (ends with /exec)
   CARD_URL: "",     // optional: link to the invitation card
   COUPLE: "Syazwan & Nazura",
   STRIP_DATE: "29 · 08 · 2027",
@@ -356,6 +577,106 @@ const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { retu
 const sess = { get(k) { try { return sessionStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { sessionStorage.setItem(k, v) } catch (e) {} } };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- BM / EN ---------- */
+const L = {
+ bm: {
+  gallery: "GALERI KENANGAN", introDate: "WALIMATULURUS · AHAD, 29 OGOS 2027", tap: "Sentuh sampul untuk membuka", walima: "WALIMATULURUS",
+  namePh: "Masukkan nama anda", cont: "TERUSKAN", anon: "TERUSKAN TANPA NAMA", anonNote: 'Tanpa nama, gambar &amp; ucapan anda dipaparkan sebagai <b>"Tetamu"</b>.',
+  majlis: "MAJLIS PERKAHWINAN", kdate: "29 OGOS 2027", sPhotos: "GAMBAR", sGuests: "TETAMU", sWishes: "UCAPAN",
+  tAll: "Semua", tGuests: "Tetamu", tWishes: "Ucapan", nGal: "Galeri",
+  admTxt: "<b>Mod Pengantin</b> aktif: anda boleh padam &amp; edit semua gambar dan ucapan.", logout: "Keluar",
+  cfgTxt: "Belum disambungkan ke Google Drive: isi <b>SCRIPT_URL</b> dalam fail ini.",
+  hi: n => `Hai, ${n}!`, welcome: "Selamat datang!", hiSub: "Jom kongsi gambar & kenangan bersama pengantin.",
+  notMe: n => `Bukan ${n}? Tukar nama`, addName: "Mahu letak nama? Tambah nama", chg: "tukar", chgAdd: "tambah nama", guest: "Tetamu",
+  bUp: "GAMBAR & VIDEO", sendAs: "Menghantar sebagai", sentAs: "Dihantar sebagai", wishPh: "Tulis ucapan untuk pengantin…", sendWish: "HANTAR UCAPAN", sending: "MENGHANTAR…",
+  share: "Kongsi kenangan", capPh: "Tulis ucapan untuk pengantin (pilihan)", cancel: "BATAL", close: "TUTUP", ssSub: "GALERI KENANGAN · 29 OGOS 2027",
+  cAll: "SEMUA", cFav: "PILIHAN", cWish: "ADA UCAPAN",
+  eAll: "Belum ada gambar. Jadilah yang pertama berkongsi kenangan.", eFav: "Belum ada gambar pilihan. Tekan ♥ pada gambar kegemaran anda.", eWish: "Belum ada gambar yang disertakan ucapan.", eStrip: "Belum ada photo strip. Cuba Photobooth!",
+  eNone: "Belum ada gambar.", eWishes: "Belum ada ucapan. Tinggalkan doa & ucapan anda.", nPhotos: n => `${n} GAMBAR`, processing: "Sedang diproses…",
+  edit: "Edit", del: "Padam", editCap: "Edit ucapan", addCap: "Tambah ucapan", delWhat: w => `Padam ${w}`,
+  wPhoto: "gambar", wVideo: "video", wStrip: "photo strip", wWish: "ucapan",
+  delQ: w => `Padam ${w}?`, editWish: "Edit ucapan", capFor: w => `Ucapan untuk ${w} ini`,
+  delWishQ: "Ucapan ini akan dibuang dari senarai.", delPostQ: (w, c) => `${w[0].toUpperCase() + w.slice(1)} ini akan dibuang dari galeri${c ? " bersama ucapannya" : ""}.`,
+  capPh2: "Tulis ucapan (boleh dibiarkan kosong)", yesDel: "YA, PADAM", save: "SIMPAN", deleting: "MEMADAM…", saving: "MENYIMPAN…",
+  sendN: n => `HANTAR ${n} FAIL`, thanksBtn: "✓ TERIMA KASIH!", nOk: (a, b) => `${a}/${b} BERJAYA`, failRetry: "Gagal · sentuh untuk cuba lagi", stillUp: "Upload masih berjalan. Tutup juga?",
+  tThanks: "Terima kasih! Kenangan anda telah dikongsi.", tWishThanks: "Terima kasih atas ucapan anda 💛", tSendFail: "Gagal menghantar. Semak internet dan cuba lagi.",
+  tNoUrl: "SCRIPT_URL belum diisi", tNet: "Tidak dapat disambung. Cuba lagi.", tSaved: "Disimpan ✓", tWishDel: "Ucapan dipadam", tPostDel: "Telah dipadam dari galeri",
+  tNoPerm: "Tiada kebenaran. Gambar ini dihantar dari telefon/browser lain.", tFail: "Gagal. Semak internet dan cuba lagi.",
+  tDlHint: "Buka gambar, kemudian tekan ⬇ untuk muat turun", tFolder: "Tidak dapat membuka folder. Pastikan Code.gs terbaru sudah di-deploy.",
+  pinAsk: "Mod Pengantin\nMasukkan PIN:", tAdmOn: "Mod Pengantin aktif 👑", tAdmOff: "Keluar dari Mod Pengantin", tPinBad: "PIN salah",
+  justNow: "baru", ago: (v, u) => `${v} ${{ m: "minit", h: "jam", d: "hari" }[u]} lalu`, agoS: (v, u) => v + { m: "m", h: "j", d: "h" }[u],
+  rec: "RAKAM UCAPAN SUARA", recStop: "SIAP", recRedo: "Rakam semula", recDel: "Buang", micNo: "Mikrofon tidak dapat dibuka. Benarkan akses mikrofon di tetapan browser.",
+  recNo: "Telefon/browser ini tidak menyokong rakaman suara.", voiceFail: "Suara tidak dapat dimainkan di sini. Membuka di Google Drive…", voice: "Ucapan suara",
+  pbTheme: "PILIH TEMA", pbStep1: "Langkah 1 / 3 · Pilih tema strip", pbPick: "PILIH TEMA INI ›", pbNPhotos: n => `${n} gambar`,
+  pbCamErr: "Kamera tidak dapat dibuka di sini.<br>Buka pautan ini dalam <b>Safari / Chrome</b>, atau", pbAlt: "GUNA KAMERA TELEFON",
+  pbRestart: "Mula semula", pbRestartC: "MULA SEMULA", pbChange: "‹ Tukar tema", pbPrint: "🖨 CETAK",
+  pbRetake: "Sentuh gambar untuk ambil semula", pbNextSnap: "Tekan butang untuk snap seterusnya", pbPose: (t, n) => `${t} · ${{ 3: "Tiga", 4: "Empat" }[n] || n} snap — pose sikit!`,
+  pbN: (a, b) => `GAMBAR ${a} / ${b}`, pbTaking: (a, b) => `MENGAMBIL ${a} / ${b}`, pbPrinting: "MENCETAK…", pbPrintingS: "Mencetak…", pbDone: "SIAP",
+  pbOk: "Strip siap dicetak & dimasukkan ke galeri", pbBad: "Strip siap, tetapi gagal dihantar ke galeri", pbShare: "KONGSI / SIMPAN", pbSeeGal: "LIHAT DI GALERI", pbRetry: "CUBA HANTAR SEMULA",
+  tSentGal: "Berjaya dihantar ke galeri", admQr: "Kad QR", qrTitle: "Kad QR untuk meja tetamu", qrSub: "PDF saiz A4. Cetak pada saiz sebenar (100%), kemudian lipat ikut tanda. Tetamu imbas QR untuk terus ke galeri.", qrLink: "Link galeri (QR akan buka link ini)", qrDl: "MUAT TURUN PDF", qrC1: "Snap it, Share it · A4, lipat 2 & gunting (2 keping A5)", qrC2: "Scan the QR · A4, lipat 3 jadi kad berdiri", qrCut: "✂ gunting / lipat di sini", qrFold: "lipat di sini", admPin: "Tukar PIN", pinLogin: "Mod Pengantin", pinLoginS: "Masukkan PIN pengantin.", pinCreate: "Cipta PIN Mod Pengantin", pinCreateS: "Belum ada PIN. Cipta PIN 4 hingga 8 nombor. Jangan kongsi dengan tetamu.",
+  pinChange: "Tukar PIN", pinChangeS: "Masukkan PIN baharu 4 hingga 8 nombor.", pinPh: "PIN", pinNew: "PIN baharu", pinAgain: "Ulang PIN", pinEnter: "MASUK",
+  pinShort: "PIN mesti 4 hingga 8 nombor.", pinMismatch: "PIN tidak sama. Taip semula.", pinSaved: "PIN baharu disimpan ✓", pinMade: "PIN dicipta. Mod Pengantin aktif 👑", pinLocked: "Terlalu banyak cubaan. Cuba lagi selepas 10 minit.", admLook: "Tetapan nama", lkTitle: "Tetapan nama pengantin", lkEnv: "Sampul", lkHero: "Galeri", lkFile: "TUKAR GAMBAR", lkReset: "GUNA ASAL",
+  lkSize: "Saiz", lkX: "Kiri / kanan", lkY: "Atas / bawah", lkTint: "Warnakan ikut tema", lkTip: "Tip: guna gambar PNG berlatar lutsinar (tanpa latar).", lkSaved: "Tetapan nama disimpan ✓", bStory: "IG STORY", stStep1: "Langkah 1 / 3 · Pilih reka bentuk story", stCam: "AMBIL GAMBAR ›", stGal: "PILIH DARI GALERI TELEFON", stNext: "SIAP ›",
+  stHint: "Tekan Kongsi, kemudian pilih Instagram → Story", stShare: "KONGSI KE INSTAGRAM", stSave: "SIMPAN", stToGal: "HANTAR KE GALERI", stAgain: "‹ Buat story lain", stSaved: "Gambar disimpan. Buka Instagram dan pilihnya untuk Story.", tStillFail: "Masih gagal. Semak internet.", tBadImg: "Gambar tidak dapat dibaca"
+ },
+ en: {
+  gallery: "MEMORY GALLERY", introDate: "WEDDING RECEPTION · SUNDAY, 29 AUGUST 2027", tap: "Touch the envelope to open", walima: "WEDDING RECEPTION",
+  namePh: "Enter your name", cont: "CONTINUE", anon: "CONTINUE WITHOUT A NAME", anonNote: 'Without a name, your photos &amp; wishes are shown as <b>"Guest"</b>.',
+  majlis: "THE WEDDING OF", kdate: "29 AUGUST 2027", sPhotos: "PHOTOS", sGuests: "GUESTS", sWishes: "WISHES",
+  tAll: "All", tGuests: "Guests", tWishes: "Wishes", nGal: "Gallery",
+  admTxt: "<b>Couple mode</b> is on: you can delete &amp; edit every photo and wish.", logout: "Log out",
+  cfgTxt: "Not connected to Google Drive yet: fill in <b>SCRIPT_URL</b> in this file.",
+  hi: n => `Hi, ${n}!`, welcome: "Welcome!", hiSub: "Share your photos & memories with the couple.",
+  notMe: n => `Not ${n}? Change name`, addName: "Want to add your name? Add name", chg: "change", chgAdd: "add name", guest: "Guest",
+  bUp: "PHOTOS & VIDEOS", sendAs: "Sending as", sentAs: "Sent as", wishPh: "Write a wish for the couple…", sendWish: "SEND WISH", sending: "SENDING…",
+  share: "Share a memory", capPh: "Write a wish for the couple (optional)", cancel: "CANCEL", close: "CLOSE", ssSub: "MEMORY GALLERY · 29 AUGUST 2027",
+  cAll: "ALL", cFav: "FAVOURITES", cWish: "WITH WISHES",
+  eAll: "No photos yet. Be the first to share a memory.", eFav: "No favourites yet. Tap ♥ on the photos you love.", eWish: "No photos with wishes yet.", eStrip: "No photo strips yet. Try the Photobooth!",
+  eNone: "No photos yet.", eWishes: "No wishes yet. Leave your prayers & wishes.", nPhotos: n => `${n} PHOTO${n === 1 ? "" : "S"}`, processing: "Processing…",
+  edit: "Edit", del: "Delete", editCap: "Edit wish", addCap: "Add a wish", delWhat: w => `Delete ${w}`,
+  wPhoto: "photo", wVideo: "video", wStrip: "photo strip", wWish: "wish",
+  delQ: w => `Delete ${w}?`, editWish: "Edit wish", capFor: w => `Wish for this ${w}`,
+  delWishQ: "This wish will be removed from the list.", delPostQ: (w, c) => `This ${w} will be removed from the gallery${c ? " with its wish" : ""}.`,
+  capPh2: "Write a wish (can be left empty)", yesDel: "YES, DELETE", save: "SAVE", deleting: "DELETING…", saving: "SAVING…",
+  sendN: n => `SEND ${n} FILE${n === 1 ? "" : "S"}`, thanksBtn: "✓ THANK YOU!", nOk: (a, b) => `${a}/${b} SENT`, failRetry: "Failed · touch to try again", stillUp: "Upload still running. Close anyway?",
+  tThanks: "Thank you! Your memories have been shared.", tWishThanks: "Thank you for your wishes 💛", tSendFail: "Could not send. Check your internet and try again.",
+  tNoUrl: "SCRIPT_URL is not filled in", tNet: "Could not connect. Try again.", tSaved: "Saved ✓", tWishDel: "Wish deleted", tPostDel: "Deleted from the gallery",
+  tNoPerm: "Not allowed. This was sent from another phone/browser.", tFail: "Failed. Check your internet and try again.",
+  tDlHint: "Open a photo, then tap ⬇ to download", tFolder: "Could not open the folder. Make sure the latest Code.gs is deployed.",
+  pinAsk: "Couple mode\nEnter PIN:", tAdmOn: "Couple mode on 👑", tAdmOff: "Left couple mode", tPinBad: "Wrong PIN",
+  justNow: "just now", ago: (v, u) => `${v} ${{ m: "min", h: v === 1 ? "hour" : "hours", d: v === 1 ? "day" : "days" }[u]} ago`, agoS: (v, u) => v + u,
+  rec: "RECORD A VOICE WISH", recStop: "DONE", recRedo: "Record again", recDel: "Remove", micNo: "Could not open the microphone. Allow microphone access in your browser settings.",
+  recNo: "This phone/browser cannot record audio.", voiceFail: "Could not play the voice here. Opening in Google Drive…", voice: "Voice wish",
+  pbTheme: "CHOOSE A THEME", pbStep1: "Step 1 / 3 · Choose a strip theme", pbPick: "CHOOSE THIS THEME ›", pbNPhotos: n => `${n} photos`,
+  pbCamErr: "The camera cannot open here.<br>Open this link in <b>Safari / Chrome</b>, or", pbAlt: "USE PHONE CAMERA",
+  pbRestart: "Start over", pbRestartC: "START OVER", pbChange: "‹ Change theme", pbPrint: "🖨 PRINT",
+  pbRetake: "Touch a photo to retake it", pbNextSnap: "Press the button for the next snap", pbPose: (t, n) => `${t} · ${{ 3: "Three", 4: "Four" }[n] || n} snaps — strike a pose!`,
+  pbN: (a, b) => `PHOTO ${a} / ${b}`, pbTaking: (a, b) => `TAKING ${a} / ${b}`, pbPrinting: "PRINTING…", pbPrintingS: "Printing…", pbDone: "DONE",
+  pbOk: "Strip printed & added to the gallery", pbBad: "Strip printed, but it could not be sent to the gallery", pbShare: "SHARE / SAVE", pbSeeGal: "SEE IN GALLERY", pbRetry: "TRY SENDING AGAIN",
+  tSentGal: "Sent to the gallery", admQr: "QR cards", qrTitle: "QR cards for guest tables", qrSub: "A4 PDF. Print at actual size (100%), then fold at the marks. Guests scan the QR to open the gallery.", qrLink: "Gallery link (the QR opens this link)", qrDl: "DOWNLOAD PDF", qrC1: "Snap it, Share it · A4, fold in half & cut (2 × A5)", qrC2: "Scan the QR · A4, fold in three to stand", qrCut: "✂ cut / fold here", qrFold: "fold here", admPin: "Change PIN", pinLogin: "Couple mode", pinLoginS: "Enter the couple's PIN.", pinCreate: "Create a couple mode PIN", pinCreateS: "No PIN yet. Create a 4 to 8 digit PIN. Don't share it with guests.",
+  pinChange: "Change PIN", pinChangeS: "Enter a new 4 to 8 digit PIN.", pinPh: "PIN", pinNew: "New PIN", pinAgain: "Repeat PIN", pinEnter: "ENTER",
+  pinShort: "The PIN must be 4 to 8 digits.", pinMismatch: "The PINs don't match. Type them again.", pinSaved: "New PIN saved ✓", pinMade: "PIN created. Couple mode on 👑", pinLocked: "Too many tries. Try again in 10 minutes.", admLook: "Name settings", lkTitle: "Couple's name settings", lkEnv: "Envelope", lkHero: "Gallery", lkFile: "CHANGE IMAGE", lkReset: "USE ORIGINAL",
+  lkSize: "Size", lkX: "Left / right", lkY: "Up / down", lkTint: "Colour to match theme", lkTip: "Tip: use a PNG with a transparent background.", lkSaved: "Name settings saved ✓", bStory: "IG STORY", stStep1: "Step 1 / 3 · Choose a story design", stCam: "TAKE A PHOTO ›", stGal: "CHOOSE FROM PHONE GALLERY", stNext: "DONE ›",
+  stHint: "Tap Share, then choose Instagram → Story", stShare: "SHARE TO INSTAGRAM", stSave: "SAVE", stToGal: "SEND TO GALLERY", stAgain: "‹ Make another story", stSaved: "Photo saved. Open Instagram and pick it for your Story.", tStillFail: "Still failing. Check your internet.", tBadImg: "Could not read the photo"
+ }
+};
+let LANG = store.get("kk_lang") === "en" ? "en" : "bm";
+function T(k, ...a) { const v = (L[LANG] || L.bm)[k] ?? L.bm[k] ?? k; return typeof v === "function" ? v(...a) : v }
+const GUEST = n => (n && n !== "Tetamu" ? n : T("guest"));
+function applyLang() {
+  document.documentElement.lang = LANG === "en" ? "en" : "ms";
+  $$("[data-t]").forEach(e => e.textContent = T(e.dataset.t));
+  $$("[data-th]").forEach(e => e.innerHTML = T(e.dataset.th));
+  $$("[data-tp]").forEach(e => e.placeholder = T(e.dataset.tp));
+  $$("#langT button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
+}
+function setLang(l) {
+  LANG = l; store.set("kk_lang", l); applyLang();
+  if (!$("#app").hidden) paintMe();
+  REC.forEach(r => r.paint()); renderAll(); if (!$("#viewer").hidden) drawViewer();
+}
+$$("#langT button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
 let ME = store.get("kk_name") || "";
 let FEED = { posts: [], wishes: [] }, TAB = "photo", VIEW = "galeri";
 let liked = new Set(JSON.parse(store.get("kk_liked") || "[]"));
@@ -372,15 +693,97 @@ function toast(m) { $$(".toast").forEach(t => t.remove()); const t = document.cr
 function lock(on) { document.body.classList.toggle("lock", on) }
 function ago(t, long) {
   const s = (Date.now() - t) / 1000; let v;
-  if (s < 60) return "baru";
-  if (s < 3600) v = Math.floor(s / 60) + (long ? " minit" : "m");
-  else if (s < 86400) v = Math.floor(s / 3600) + (long ? " jam" : "j");
-  else v = Math.floor(s / 86400) + (long ? " hari" : "h");
-  return long ? v + " lalu" : v;
+  if (s < 60) return T("justNow");
+  const [n, u] = s < 3600 ? [Math.floor(s / 60), "m"] : s < 86400 ? [Math.floor(s / 3600), "h"] : [Math.floor(s / 86400), "d"];
+  return long ? T("ago", n, u) : T("agoS", n, u);
 }
 const COLORS = ["#eadfca", "#e8cf98", "#f3c9b8", "#d9c49a", "#f1d9a8", "#e6c3c8"];
 function avatar(n) { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `<span class="av" style="background:${COLORS[h % COLORS.length]}">${esc((String(n).trim()[0] || "?").toUpperCase())}</span>` }
 const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+
+/* ---------- Voice wishes: record (≤30 s) & play ---------- */
+const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const MAXREC = 30, localAudio = {};
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function bars(id, n = 30) { let h = 7; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; const r = mkRand(h % 2147483646 + 1); return Array.from({ length: n }, (_, i) => `<i style="height:${Math.round(22 + 78 * Math.abs(Math.sin(i * .5 + h % 9)) * (.5 + .5 * r()))}%"></i>`).join("") }
+function voiceBtn(id, dur) { return `<button type="button" class="vplay" data-voice="${esc(id)}" data-dur="${+dur || 0}" aria-label="${T("voice")}"><span class="pi">${PLAY}</span><span class="wave">${bars(id)}</span><span class="vt">${fmt(+dur || 0)}</span></button>` }
+const VP = { a: null, id: "", raf: 0 };
+const vBtns = id => $$(".vplay").filter(b => b.dataset.voice === id);
+function vpPaint() {
+  const a = VP.a; if (!a) return; const on = !a.paused;
+  vBtns(VP.id).forEach(b => {
+    const d = (isFinite(a.duration) && a.duration) || +b.dataset.dur || 0, f = d ? Math.min(1, a.currentTime / d) : 0, is = b.querySelectorAll(".wave i");
+    b.querySelector(".pi").innerHTML = on ? PAUSE : PLAY; is.forEach((x, i) => x.classList.toggle("p", (i + .5) / is.length <= f));
+    b.querySelector(".vt").textContent = fmt(on || a.currentTime > 0 ? a.currentTime : +b.dataset.dur || 0);
+  });
+}
+function vpLoop() { cancelAnimationFrame(VP.raf); const go = () => { vpPaint(); if (VP.a && !VP.a.paused) VP.raf = requestAnimationFrame(go) }; go() }
+function vpReset() {
+  const old = VP.id; if (VP.a) { VP.a.onerror = VP.a.onended = VP.a.onpause = VP.a.onplaying = null; VP.a.pause(); VP.a.removeAttribute("src") }
+  VP.a = null; VP.id = ""; cancelAnimationFrame(VP.raf);
+  vBtns(old).forEach(b => { b.classList.remove("load"); b.querySelector(".pi").innerHTML = PLAY; b.querySelectorAll(".wave i").forEach(x => x.classList.remove("p")); b.querySelector(".vt").textContent = fmt(+b.dataset.dur || 0) });
+}
+function vpToggle(btn) {
+  const id = btn.dataset.voice;
+  if (btn.dataset.fail) { window.open(`https://drive.google.com/file/d/${id}/view`, "_blank", "noopener"); return }
+  if (VP.id === id && VP.a) { if (VP.a.paused) VP.a.play().catch(() => {}); else VP.a.pause(); return }
+  vpReset(); VP.id = id;
+  const srcs = localAudio[id] ? [localAudio[id]] : [`https://drive.google.com/uc?export=download&id=${id}`, `https://docs.google.com/uc?export=open&id=${id}`];
+  const a = new Audio(); VP.a = a; let k = 0;
+  const next = () => {
+    if (VP.a !== a) return;
+    if (k >= srcs.length) { vBtns(id).forEach(b => b.dataset.fail = "1"); vpReset(); toast(T("voiceFail")); return }
+    a.src = srcs[k++]; a.play().catch(() => {});
+  };
+  a.onerror = next; a.onplaying = () => { vBtns(id).forEach(b => b.classList.remove("load")); vpLoop() };
+  a.onpause = vpPaint; a.onended = vpReset;
+  vBtns(id).forEach(b => b.classList.add("load")); next();
+}
+document.addEventListener("click", e => { const b = e.target.closest(".vplay"); if (!b) return; e.preventDefault(); e.stopPropagation(); vpToggle(b) }, true);
+
+const REC = [];
+function Recorder(box) {
+  const R = { state: "idle", blob: null, mime: "", dur: 0, key: "" };
+  let mr = null, stream = null, t0 = 0, tick = 0, chunks = [], ac = null, an = null, done = null, discard = false;
+  R.paint = () => {
+    if (R.state === "idle") box.innerHTML = `<button type="button" class="recb">${MIC}${T("rec")}</button>`;
+    else if (R.state === "rec") box.innerHTML = `<div class="recon"><span class="dot"></span><span class="tm">0:00 / ${fmt(MAXREC)}</span><span class="lv">${"<i></i>".repeat(14)}</span><button type="button" class="rstop">■ ${T("recStop")}</button></div>`;
+    else box.innerHTML = `<div class="recdone">${voiceBtn(R.key, R.dur)}<button type="button" class="rx">${T("recDel")}</button></div>`;
+  };
+  box.addEventListener("click", e => { if (e.target.closest(".recb")) R.start(); else if (e.target.closest(".rstop")) R.stop(); else if (e.target.closest(".rx")) R.reset() });
+  const cleanup = () => { clearInterval(tick); try { stream && stream.getTracks().forEach(t => t.stop()) } catch (e) {} try { ac && ac.close() } catch (e) {} stream = ac = an = null };
+  R.start = async () => {
+    if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(T("recNo")); return }
+    vpReset();
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }) } catch (e) { toast(T("micNo")); return }
+    const mt = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"].find(m => { try { return MediaRecorder.isTypeSupported(m) } catch (e) { return false } }) || "";
+    try { mr = new MediaRecorder(stream, mt ? { mimeType: mt } : undefined) } catch (e) { mr = new MediaRecorder(stream) }
+    chunks = []; discard = false;
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data) };
+    mr.onstop = () => {
+      cleanup(); const fin = done; done = null;
+      if (discard) { discard = false; fin && fin(); return }
+      const type = (mr.mimeType || mt || "audio/mp4").split(";")[0];
+      R.blob = new Blob(chunks, { type }); R.mime = type; R.dur = Math.max(1, Math.min(MAXREC, Math.round((Date.now() - t0) / 1000)));
+      if (!R.blob.size) { R.blob = null; R.state = "idle"; R.paint(); toast(T("recNo")); fin && fin(); return }
+      R.key = "L" + Date.now().toString(36); localAudio[R.key] = URL.createObjectURL(R.blob); R.state = "done"; R.paint(); fin && fin();
+    };
+    mr.start(250); t0 = Date.now(); R.state = "rec"; R.paint();
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 64; ac.createMediaStreamSource(stream).connect(an) } catch (e) { an = null }
+    const buf = new Uint8Array(32);
+    tick = setInterval(() => {
+      const sec = (Date.now() - t0) / 1000, tm = box.querySelector(".tm"); if (tm) tm.textContent = `${fmt(sec)} / ${fmt(MAXREC)}`;
+      if (an) { an.getByteFrequencyData(buf); box.querySelectorAll(".lv i").forEach((x, i) => x.style.height = Math.max(14, buf[i + 1] / 255 * 100) + "%") }
+      if (sec >= MAXREC) R.stop();
+    }, 120);
+  };
+  R.stop = () => new Promise(res => { if (R.state === "rec" && mr && mr.state !== "inactive") { const prev = done; done = () => { prev && prev(); res() }; try { mr.stop() } catch (e) { cleanup(); res() } } else res() });
+  R.reset = () => { if (R.state === "rec" && mr && mr.state !== "inactive") { discard = true; try { mr.stop() } catch (e) { cleanup() } } if (VP.id === R.key) vpReset(); R.blob = null; R.dur = 0; R.key = ""; R.state = "idle"; R.paint() };
+  R.upload = async () => { const ext = /webm/.test(R.mime) ? "webm" : /ogg/.test(R.mime) ? "ogg" : "m4a"; const id = await upFile(R.blob, `ucapan-suara.${ext}`, R.mime); localAudio[id] = localAudio[R.key]; return { id, dur: R.dur } };
+  REC.push(R); R.paint(); return R;
+}
+const RW = Recorder($("#recW")), RU = Recorder($("#recU"));
 
 /* ---------- Drive images ---------- */
 const imgUrl = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
@@ -388,7 +791,7 @@ const imgUrl2 = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}
 window.imgErr = el => {
   const s = +(el.dataset.s || 0); el.dataset.s = s + 1;
   if (s === 0) el.src = imgUrl2(el.dataset.id, el.dataset.w || 640);
-  else { const p = el.parentElement; el.remove(); if (p) { p.classList.add("bad"); if (!p.querySelector(".bmsg")) p.insertAdjacentHTML("afterbegin", '<span class="bmsg">Sedang diproses…</span>') } }
+  else { const p = el.parentElement; el.remove(); if (p) { p.classList.add("bad"); if (!p.querySelector(".bmsg")) p.insertAdjacentHTML("afterbegin", `<span class="bmsg">${T("processing")}</span>`) } }
 };
 const imgTag = (p, w, cls = "") => `<img class="${cls}" ${localThumb[p.f] ? `src="${localThumb[p.f]}"` : `src="${imgUrl(p.f, w)}" data-id="${p.f}" data-w="${w}" onerror="imgErr(this)"`} alt="" loading="lazy" referrerpolicy="no-referrer">`;
 
@@ -400,7 +803,7 @@ async function api(action, data) {
 }
 async function loadFeed() {
   if (!CFG.SCRIPT_URL) return;
-  try { const r = await fetch(CFG.SCRIPT_URL + "?action=feed&_=" + Date.now()); const j = await r.json(); if (j.ok) { FEED = { posts: j.posts || [], wishes: j.wishes || [] }; renderAll() } } catch (e) { console.log(e) }
+  try { const r = await fetch(CFG.SCRIPT_URL + "?action=feed&_=" + Date.now()); const j = await r.json(); if (j.ok) { FEED = { posts: j.posts || [], wishes: j.wishes || [] }; setLook(j.look); renderAll() } } catch (e) { console.log(e) }
 }
 function putFile(url, blob, mime, onp) {
   return new Promise((res, rej) => {
@@ -410,12 +813,15 @@ function putFile(url, blob, mime, onp) {
     x.onerror = () => rej("network"); x.send(blob);
   });
 }
-async function uploadOne(blob, name, mime, type, caption, onp) {
+async function upFile(blob, name, mime, onp) {
   if (blob.size > CFG.MAX_MB * 1048576) throw new Error("Fail terlalu besar");
   const { url } = await api("uploadUrl", { guest: ME, fileName: name, mimeType: mime, size: blob.size, origin: location.origin });
-  const id = await putFile(url, blob, mime, onp);
+  return putFile(url, blob, mime, onp);
+}
+async function uploadOne(blob, name, mime, type, caption, onp, voice) {
+  const id = await upFile(blob, name, mime, onp);
   if (/^image\//.test(mime) && !/hei[cf]/.test(mime)) { try { localThumb[id] = URL.createObjectURL(blob) } catch (e) {} }
-  const r = await api("addPost", { guest: ME, fileId: id, type, caption, token: TOK });
+  const r = await api("addPost", { guest: ME, fileId: id, type, caption, token: TOK, ...(voice ? { audio: voice.id, dur: voice.dur } : {}) });
   FEED.posts.unshift(r.post); renderAll(); return r.post;
 }
 function guessType(f) {
@@ -432,14 +838,15 @@ async function loadArt() {
   [A.nama, A.atas, A.bawah, A.mono, A.baris] = await Promise.all([loadImg("nama.png"), loadImg("hiasan-atas.jpg"), loadImg("hiasan-bawah.jpg"), loadImg("initial.png"), loadImg("nama-baris.png")]);
   let barisSrc = A.baris ? "nama-baris.png" : "";
   if (!A.baris && A.nama) { try { A.baris = makeBaris(A.nama); if (A.baris) barisSrc = A.baris.toDataURL("image/png") } catch (e) { A.baris = null } }
-  if (barisSrc) $("#ssNames").outerHTML = `<img class="bimg" src="${barisSrc}" alt="Syazwan &amp; Nazura">`;
+  if (barisSrc) { $("#ssNames").outerHTML = `<img class="bimg" src="${barisSrc}" alt="Syazwan &amp; Nazura">`; let heroSrc = barisSrc; try { const bi = A.baris || await loadImg(barisSrc); if (bi) heroSrc = tint(bi, "#4a0a12").toDataURL("image/png") } catch (e) {} A.heroSrc = heroSrc }
+  $("#letter").innerHTML = `<span class="nslot" id="envSlot"></span><small data-t="gallery">${T("gallery")}</small>`;
+  $("#heroNames").innerHTML = '<span class="nslot" id="heroSlot"></span>'; applyLook();
   if (A.mono) { const s = $("#seal"); s.classList.add("mono"); s.innerHTML = '<span class="seal-m" role="img" aria-label="Monogram"></span>' }
   if (A.atas) { document.documentElement.style.setProperty("--top", 'url("hiasan-atas.jpg")'); document.body.classList.remove("noart") }
   if (A.nama) {
-    $("#introNames").innerHTML = '<img class="names-img" src="nama.png" alt="Syazwan &amp; Nazura">';
-    $("#letter").innerHTML = '<span class="nmask" role="img" aria-label="Syazwan &amp; Nazura"></span><small>GALERI KENANGAN</small>';
-    $("#heroNames").innerHTML = '<img class="names-img" src="nama.png" alt="Syazwan &amp; Nazura">';
-    $("#nameTitle").innerHTML = '<img class="names-img" src="nama.png" alt="Syazwan &amp; Nazura" style="width:min(56vw,210px);margin:6px auto 0">';
+    $("#introNames").innerHTML = '<span class="nmask big" role="img" aria-label="Syazwan &amp; Nazura"></span>';
+
+    $("#nameTitle").innerHTML = '<span class="nmask big" role="img" aria-label="Syazwan &amp; Nazura" style="margin-top:6px"></span>';
   }
 }
 
@@ -461,18 +868,1465 @@ function makeBaris(img) {
   return o;
 }
 
+/* ---------- Couple's names on the envelope & gallery header (Mod Pengantin → Tetapan nama) ---------- */
+const LDEF = () => ({ env: { f: "", s: 100, x: 0, y: 0, t: 1 }, hero: { f: "", s: 100, x: 0, y: 0, t: 1 } });
+const LCOL = { env: "#4a0a12", hero: "#4a0a12" };
+let LOOK = (() => { try { return Object.assign(LDEF(), JSON.parse(store.get("kk_look") || "null") || {}) } catch (e) { return LDEF() } })();
+function setLook(L) { if (!L || typeof L !== "object") return; const n = Object.assign(LDEF(), L); if (JSON.stringify(n) === JSON.stringify(LOOK)) return; LOOK = n; store.set("kk_look", JSON.stringify(n)); applyLook() }
+const lookUrl = f => localThumb[f] || `https://lh3.googleusercontent.com/d/${f}=w1200`;
+async function paintSlot(slot, k, L, src) {
+  if (!slot) return;
+  slot.style.transform = `translate(${L.x}%,${L.y}%) scale(${L.s / 100})`;
+  const url = src || (L.f ? lookUrl(L.f) : ""), key = JSON.stringify([url, L.t]);
+  if (slot.dataset.key === key) return; slot.dataset.key = key;
+  const deflt = () => { slot.innerHTML = k === "env" ? (A.nama ? '<span class="nmask" role="img" aria-label="Syazwan &amp; Nazura"></span>' : '<span class="script">Syazwan<br>&amp; Nazura</span>') : (A.heroSrc ? `<img src="${A.heroSrc}" alt="Syazwan &amp; Nazura">` : '<p class="kfb">Syazwan &amp; Nazura</p>') };
+  if (!url) { deflt(); return }
+  let im = await loadImg(url); if (!im && L.f && !src) im = await loadImg(`https://drive.google.com/thumbnail?id=${L.f}&sz=w1200`);
+  if (slot.dataset.key !== key) return;
+  if (!im) { deflt(); return }
+  if (L.t) { const c = tint(im, LCOL[k]); c.setAttribute("role", "img"); c.setAttribute("aria-label", "Syazwan & Nazura"); slot.replaceChildren(c) } else { im.alt = "Syazwan & Nazura"; slot.replaceChildren(im) }
+}
+function applyLook() { paintSlot($("#envSlot"), "env", LOOK.env); paintSlot($("#heroSlot"), "hero", LOOK.hero) }
+
+const LK = { k: "env", d: null, pend: {} };
+function lkPaint() {
+  const k = LK.k, L = LK.d[k], pv = $("#lPrev");
+  $$(".lseg button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  if (pv.dataset.k !== k) {
+    pv.dataset.k = k; pv.className = "lprev " + k;
+    pv.innerHTML = k === "env" ? `<div class="lp-env"><div class="env-back"></div><div class="letter"><span class="nslot" id="lSlot"></span><small>${esc(T("gallery"))}</small></div></div>` : '<div class="knames" style="width:100%"><span class="nslot" id="lSlot"></span></div>';
+  }
+  $("#lS").value = L.s; $("#lX").value = L.x; $("#lY").value = L.y; $("#lT").checked = !!L.t;
+  $("#lSo").textContent = L.s + "%"; $("#lXo").textContent = L.x; $("#lYo").textContent = L.y;
+  paintSlot($("#lSlot"), k, L, LK.pend[k] && LK.pend[k].url);
+}
+function openLook() { LK.d = JSON.parse(JSON.stringify(LOOK)); LK.pend = {}; LK.k = "env"; $("#lPrev").dataset.k = ""; $("#lGo").disabled = false; $("#lGo").textContent = T("save"); $("#lookOv").hidden = false; lock(true); lkPaint() }
+$("#admLook").onclick = openLook;
+$$(".lseg button").forEach(b => b.onclick = () => { LK.k = b.dataset.k; lkPaint() });
+[["lS", "s"], ["lX", "x"], ["lY", "y"]].forEach(([id, f]) => $("#" + id).oninput = e => { LK.d[LK.k][f] = +e.target.value; lkPaint() });
+$("#lT").onchange = e => { LK.d[LK.k].t = e.target.checked ? 1 : 0; lkPaint() };
+$("#lFile").onclick = () => $("#lIn").click();
+$("#lIn").onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return; if (!/^image\//.test(f.type)) { toast(T("tBadImg")); return } LK.pend[LK.k] = { file: f, url: URL.createObjectURL(f) }; LK.d[LK.k].f = "pending"; lkPaint() };
+$("#lReset").onclick = () => { delete LK.pend[LK.k]; LK.d[LK.k] = LDEF()[LK.k]; lkPaint() };
+$("#lCancel").onclick = () => { $("#lookOv").hidden = true; lock(false) };
+$("#lGo").onclick = async () => {
+  const b = $("#lGo"); b.disabled = true; b.textContent = T("saving");
+  try {
+    for (const k of ["env", "hero"]) { const pd = LK.pend[k]; if (pd) { const id = await upFile(pd.file, `nama-${k}.${(pd.file.name.split(".").pop() || "png").toLowerCase()}`, pd.file.type || "image/png"); localThumb[id] = pd.url; LK.d[k].f = id; delete LK.pend[k] } }
+    const r = await api("setLook", { pin: PIN, look: LK.d }); setLook(r.look || LK.d);
+    $("#lookOv").hidden = true; lock(false); toast(T("lkSaved"));
+  } catch (err) { console.log(err); b.disabled = false; b.textContent = T("save"); toast(/PIN/.test(String(err && err.message)) ? T("tPinBad") : T("tFail")) }
+};
+
+/* ---------- Mod Pengantin: QR table cards → PDF ---------- */
+/* QR code generator: Copyright (c) 2009 Kazuhiko Arase, MIT license (http://www.d-project.com/). Bundled from qrcode-terminal's vendor copy. */
+const QRLIB = (() => { const M = {}; const req = n => M[n.replace('./','')];
+M['QRMode'] = (() => { const module = { exports: {} }; const require = req;
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+return module.exports; })();
+M['QRErrorCorrectLevel'] = (() => { const module = { exports: {} }; const require = req;
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+return module.exports; })();
+M['QRMaskPattern'] = (() => { const module = { exports: {} }; const require = req;
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+return module.exports; })();
+M['QRMath'] = (() => { const module = { exports: {} }; const require = req;
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+return module.exports; })();
+M['QR8bitByte'] = (() => { const module = { exports: {} }; const require = req;
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+return module.exports; })();
+M['QRBitBuffer'] = (() => { const module = { exports: {} }; const require = req;
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+return module.exports; })();
+M['QRPolynomial'] = (() => { const module = { exports: {} }; const require = req;
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+return module.exports; })();
+M['QRRSBlock'] = (() => { const module = { exports: {} }; const require = req;
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+return module.exports; })();
+M['QRUtil'] = (() => { const module = { exports: {} }; const require = req;
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+return module.exports; })();
+M['index'] = (() => { const module = { exports: {} }; const require = req;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+return module.exports; })();
+return { QRCode: M['index'], L: M['QRErrorCorrectLevel'] }; })();
+function qrMatrix(text) { const q = new QRLIB.QRCode(-1, QRLIB.L.H); q.addData(text); q.make(); const n = q.getModuleCount(); return { n, dark: (r, c) => q.isDark(r, c) } }
+function drawQR(x, text, X, Y, S, ink) { const m = qrMatrix(text), u = S / m.n; x.fillStyle = ink; for (let r = 0; r < m.n; r++) for (let c = 0; c < m.n; c++) if (m.dark(r, c)) x.fillRect(Math.floor(X + c * u), Math.floor(Y + r * u), Math.ceil(u), Math.ceil(u)) }
+function rrect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath() }
+function qrLogo(x, cx, cy, s, ink) { x.fillStyle = "#fff"; rrect(x, cx - s / 2, cy - s / 2, s, s, s * .18); x.fill(); if (A.mono) { const c = tint(A.mono, ink), h = s * .78, w = h * c.width / c.height; x.drawImage(c, cx - w / 2, cy - h / 2, w, h) } else { x.fillStyle = ink; x.font = `400 ${s * .5}px 'Pinyon Script'`; x.textAlign = "center"; x.fillText("S&N", cx, cy + s * .15) } }
+function heart(x, cx, cy, s) { x.beginPath(); x.moveTo(cx, cy + s * .35); x.bezierCurveTo(cx - s, cy - s * .3, cx - s * .4, cy - s, cx, cy - s * .35); x.bezierCurveTo(cx + s * .4, cy - s, cx + s, cy - s * .3, cx, cy + s * .35) }
+/* colours of the cards: same as the gallery theme (white & burgundy) */
+const QC = { bg: "#fffcfc", ink: "#4a0a12", acc: "#6b1420", mid: "#a8485a", rose: "#c98f99", blush: "#f3c9cf", soft: "#f5e6e8", line: "#d9b3b9", paper: "#fffafa" };
+/* shared bits of the elegant cards */
+function qcFrame(x, W, H, m) {
+  x.strokeStyle = QC.acc; x.lineWidth = 3; x.strokeRect(m, m, W - 2 * m, H - 2 * m);
+  x.strokeStyle = QC.line; x.lineWidth = 1.5; x.strokeRect(m + 16, m + 16, W - 2 * m - 32, H - 2 * m - 32);
+  [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+    x.save(); x.translate(cx, cy); x.scale(sx, sy); x.strokeStyle = QC.acc; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(30, 0); x.bezierCurveTo(30, 34, 58, 44, 74, 26); x.bezierCurveTo(84, 14, 70, 2, 62, 12); x.stroke();
+    x.beginPath(); x.moveTo(0, 30); x.bezierCurveTo(34, 30, 44, 58, 26, 74); x.bezierCurveTo(14, 84, 2, 70, 12, 62); x.stroke();
+    x.fillStyle = QC.acc; x.beginPath(); x.arc(30, 30, 5, 0, 7); x.fill(); x.restore() });
+}
+function qcDivider(x, cx, y, w) { x.strokeStyle = QC.rose; x.lineWidth = 1.8; x.beginPath(); x.moveTo(cx - w / 2, y); x.lineTo(cx - 18, y); x.moveTo(cx + 18, y); x.lineTo(cx + w / 2, y); x.stroke(); x.fillStyle = QC.acc; x.beginPath(); x.moveTo(cx, y - 10); x.lineTo(cx + 10, y); x.lineTo(cx, y + 10); x.lineTo(cx - 10, y); x.closePath(); x.fill() }
+function qcSprig(x, P, seed, n = 6) { vine(x, P, { stem: QC.rose, slw: 2.2, leaf: 34, leafLine: QC.rose, lw: 2, n, buds: .35, br: 13, top: 18, cols: [{ line: QC.mid, lw: 2, core: QC.mid, n: 6, w: .55 }] }, seed) }
+function qcMono(x, cx, cy, h) { if (A.mono) { const c = tint(A.mono, QC.acc), w = h * c.width / c.height; x.drawImage(c, cx - w / 2, cy - h / 2, w, h) } else { x.fillStyle = QC.acc; x.font = `400 ${h * .7}px 'Pinyon Script'`; x.textAlign = "center"; x.fillText("S & N", cx, cy + h * .2) } }
+function qcQR(x, url, cx, Y, S) {
+  const X = cx - S / 2, p = 30; x.fillStyle = "#fff"; x.fillRect(X - p, Y - p, S + 2 * p, S + 2 * p);
+  x.strokeStyle = QC.line; x.lineWidth = 1.5; x.strokeRect(X - p, Y - p, S + 2 * p, S + 2 * p);
+  x.strokeStyle = QC.acc; x.lineWidth = 3; const L = 46, o = p + 14;
+  [[X - o, Y - o, 1, 1], [X + S + o, Y - o, -1, 1], [X - o, Y + S + o, 1, -1], [X + S + o, Y + S + o, -1, -1]].forEach(([a, b, sx, sy]) => { x.beginPath(); x.moveTo(a, b + sy * L); x.lineTo(a, b); x.lineTo(a + sx * L, b); x.stroke() });
+  drawQR(x, url, X, Y, S, QC.ink); qrLogo(x, cx, Y + S / 2, S * .2, QC.acc);
+}
+/* card 1: "Snap it, Share it" (A6) */
+function qrCard1(url, k = 1) {
+  const W = 1240, H = 1748, c = document.createElement("canvas"); c.width = Math.round(W * k); c.height = Math.round(H * k); const x = c.getContext("2d"); x.scale(k, k);
+  x.fillStyle = QC.bg; x.fillRect(0, 0, W, H); qcFrame(x, W, H, 56);
+  qcSprig(x, [[130, 330], [150, 240], [210, 180], [300, 150]], 71); qcSprig(x, [[W - 130, 330], [W - 150, 240], [W - 210, 180], [W - 300, 150]], 72);
+  qcSprig(x, [[130, H - 330], [150, H - 240], [210, H - 180], [300, H - 150]], 73); qcSprig(x, [[W - 130, H - 330], [W - 150, H - 240], [W - 210, H - 180], [W - 300, H - 150]], 74);
+  qcMono(x, W / 2, 205, 120);
+  x.fillStyle = QC.ink; x.textAlign = "center"; x.font = "italic 500 112px 'Cormorant Garamond'"; x.fillText("Snap it,", W / 2 - 40, 395);
+  x.fillStyle = QC.acc; x.font = "400 150px 'Great Vibes'"; x.fillText("Share it", W / 2 + 40, 520);
+  qcQR(x, url, W / 2, 620, 520);
+  x.fillStyle = QC.ink; sp(x, "SCAN TO UPLOAD YOUR PHOTOS", W / 2, 1255, "400 34px Cinzel", 7, 900);
+  qcDivider(x, W / 2, 1320, 380);
+  namesLineAt(x, W / 2, 1425, 600, QC.ink, "center");
+  x.fillStyle = QC.ink; sp(x, "29 · 08 · 2027", W / 2, 1545, "400 37px Cinzel", 8);
+  x.fillStyle = QC.mid; sp(x, "ARCUM TENT · KUCHING", W / 2, 1600, "400 22px Cinzel", 8);
+  return c;
+}
+/* card 2: "Scan the QR and be our photographer" (99 × 210 mm) */
+function qrCard2(url) {
+  const W = 1169, H = 2480, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  x.fillStyle = QC.bg; x.fillRect(0, 0, W, H); qcFrame(x, W, H, 56);
+  const ax = 150, aw = W - 300, at = 230, ab = H - 230, rr = aw / 2;
+  x.strokeStyle = QC.line; x.lineWidth = 2; x.beginPath(); x.moveTo(ax, ab); x.lineTo(ax, at + rr); x.arc(W / 2, at + rr, rr, Math.PI, 0); x.lineTo(ax + aw, ab); x.closePath(); x.stroke();
+  qcMono(x, W / 2, 400, 150);
+  x.fillStyle = QC.acc; x.textAlign = "center"; x.font = "400 150px 'Great Vibes'"; x.fillText("Scan the QR", W / 2, 690);
+  x.fillStyle = QC.ink; sp(x, "AND BE OUR PHOTOGRAPHER", W / 2, 790, "400 37px Cinzel", 8, 820);
+  qcDivider(x, W / 2, 860, 360);
+  qcQR(x, url, W / 2, 960, 560);
+  x.fillStyle = QC.mid; sp(x, "THE WEDDING OF", W / 2, 1720, "400 29px Cinzel", 10);
+  namesLineAt(x, W / 2, 1840, 720, QC.ink, "center");
+  x.fillStyle = QC.ink; sp(x, "29 · 08 · 2027", W / 2, 1985, "400 40px Cinzel", 8);
+  x.fillStyle = QC.mid; sp(x, "ARCUM TENT · KUCHING", W / 2, 2045, "400 24px Cinzel", 8);
+  qcSprig(x, [[W / 2 - 20, ab - 40], [W / 2 - 120, ab - 90], [W / 2 - 230, ab - 80], [W / 2 - 330, ab - 140]], 75, 7);
+  qcSprig(x, [[W / 2 + 20, ab - 40], [W / 2 + 120, ab - 90], [W / 2 + 230, ab - 80], [W / 2 + 330, ab - 140]], 76, 7);
+  flower(x, W / 2, ab - 46, 22, { line: QC.mid, lw: 2.2, core: QC.mid, n: 6, w: .55 });
+  return c;
+}
+/* a one-page PDF holding a JPEG of the card, page size in mm */
+function jpegPdf(jpeg, iw, ih, mmW, mmH) {
+  const pw = (mmW * 72 / 25.4).toFixed(2), ph = (mmH * 72 / 25.4).toFixed(2), enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = v => { const b = typeof v === "string" ? enc.encode(v) : v; parts.push(b); len += b.length };
+  const obj = (n, ...body) => { offs[n] = len; push(n + " 0 obj\n"); body.forEach(push); push("\nendobj\n") };
+  const cs = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  push("%PDF-1.4\n");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  obj(4, `<< /Type /XObject /Subtype /Image /Width ${iw} /Height ${ih} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`, jpeg, "\nendstream");
+  obj(5, `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  const xr = len; push("xref\n0 6\n0000000000 65535 f \n" + [1, 2, 3, 4, 5].map(i => String(offs[i]).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`);
+  return new Blob(parts, { type: "application/pdf" });
+}
+const QRC = {};
+const qrLinkDefault = () => { try { return location.origin + location.pathname } catch (e) { return "" } };
+async function qrPaint() {
+  const url = $("#qrUrl").value.trim() || qrLinkDefault();
+  try { await Promise.all(["400 60px Cinzel", "400 60px 'Great Vibes'", "italic 500 60px 'Cormorant Garamond'", "400 60px 'Pinyon Script'"].map(f => document.fonts.load(f))) } catch (e) {}
+  QRC[1] = qrCard1(url); QRC[2] = qrCard2(url);
+  [1, 2].forEach(k => { const p = $("#qrP" + k); p.replaceChildren(QRC[k]) });
+}
+/* A4 landscape (297 × 210 mm, 300 dpi). Card 1: two A5 cards, fold in half and cut. Card 2: three panels, fold in three into a standing card. */
+function qrPage(k, url) {
+  const PW = 3508, PH = 2480, c = document.createElement("canvas"); c.width = PW; c.height = PH; const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, PW, PH);
+  const mark = (X, label) => { x.save(); x.strokeStyle = "#c9b8bb"; x.lineWidth = 3; x.setLineDash([18, 14]); x.beginPath(); x.moveTo(X, 0); x.lineTo(X, 90); x.moveTo(X, PH - 90); x.lineTo(X, PH); x.stroke(); x.restore(); x.fillStyle = "#b9a5a9"; x.font = "500 26px Montserrat, sans-serif"; x.textAlign = "center"; x.fillText(label, X, PH - 104) };
+  if (k === 1) { const card = qrCard1(url, (PW / 2) / 1240), y = (PH - card.height) / 2; x.drawImage(card, 0, y); x.drawImage(card, PW / 2, y); mark(PW / 2, T("qrCut")) }
+  else { const card = qrCard2(url), w = PW / 3; for (let i = 0; i < 3; i++) x.drawImage(card, Math.round(i * w), 0, Math.round(w), PH); mark(Math.round(w), T("qrFold")); mark(Math.round(2 * w), T("qrFold")) }
+  return c;
+}
+async function qrDownload(k) {
+  if (!QRC[k]) return;
+  const b = $("#qrD" + k), old = b.textContent; b.disabled = true; b.textContent = "…"; await sleep(30);
+  const c = qrPage(k, $("#qrUrl").value.trim() || qrLinkDefault());
+  const blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92)), jpeg = new Uint8Array(await blob.arrayBuffer());
+  b.disabled = false; b.textContent = old;
+  const pdf = jpegPdf(jpeg, c.width, c.height, 297, 210), u = URL.createObjectURL(pdf);
+  const a = document.createElement("a"); a.href = u; a.download = k === 1 ? "kad-qr-snap-it-share-it.pdf" : "kad-qr-be-our-photographer.pdf"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+$("#admQr").onclick = () => { if (!$("#qrUrl").value) $("#qrUrl").value = qrLinkDefault(); $("#qrOv").hidden = false; lock(true); qrPaint() };
+$("#qrX").onclick = () => { $("#qrOv").hidden = true; lock(false) };
+let qrT = 0; $("#qrUrl").oninput = () => { clearTimeout(qrT); qrT = setTimeout(qrPaint, 400) };
+$("#qrD1").onclick = () => qrDownload(1); $("#qrD2").onclick = () => qrDownload(2);
+
 /* ---------- Mod Pengantin (?admin) ---------- */
 function paintAdmin() { $("#admBanner").hidden = !PIN; renderAll() }
-async function adminLogin() {
-  const p = (prompt("Mod Pengantin\nMasukkan PIN:") || "").trim(); if (!p) return;
-  try { await api("checkPin", { pin: p }); PIN = p; store.set("kk_pin", p); paintAdmin(); toast("Mod Pengantin aktif 👑") }
-  catch (e) { toast(/PIN/.test(e.message) ? "PIN salah" : "Tidak dapat disambung. Cuba lagi.") }
+let PINMODE = "login";
+function openPin(mode) {
+  PINMODE = mode; $("#pinE").textContent = ""; $("#pin1").value = $("#pin2").value = "";
+  $("#pinT").textContent = T({ login: "pinLogin", create: "pinCreate", change: "pinChange" }[mode]);
+  $("#pinS").textContent = T({ login: "pinLoginS", create: "pinCreateS", change: "pinChangeS" }[mode]);
+  $("#pin1").placeholder = T(mode === "login" ? "pinPh" : "pinNew"); $("#pin2").placeholder = T("pinAgain");
+  $("#pin2").hidden = mode === "login"; $("#pinGo").textContent = T(mode === "login" ? "pinEnter" : "save"); $("#pinGo").disabled = false;
+  $("#pinOv").hidden = false; lock(true); setTimeout(() => $("#pin1").focus(), 200);
 }
-$("#admOut").onclick = () => { PIN = ""; store.set("kk_pin", ""); paintAdmin(); toast("Keluar dari Mod Pengantin") };
+const closePin = () => { $("#pinOv").hidden = true; lock(false) };
+async function adminLogin() {
+  if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return }
+  try { const r = await api("pinStatus", {}); openPin(r.set ? "login" : "create") }
+  catch (e) { toast(T("tNet")) }
+}
+$("#pinX").onclick = closePin;
+$("#admPin").onclick = () => openPin("change");
+[$("#pin1"), $("#pin2")].forEach(i => i.oninput = () => { i.value = i.value.replace(/\D/g, "").slice(0, 8); $("#pinE").textContent = "" });
+$("#pinF").onsubmit = async e => {
+  e.preventDefault();
+  const a = $("#pin1").value, b = $("#pin2").value, err = k => { $("#pinE").textContent = T(k) };
+  if (a.length < 4) { err("pinShort"); $("#pin1").focus(); return }
+  if (PINMODE !== "login" && a !== b) { err("pinMismatch"); $("#pin2").focus(); return }
+  const go = $("#pinGo"); go.disabled = true;
+  try {
+    if (PINMODE === "login") await api("checkPin", { pin: a });
+    else await api("setPin", { newPin: a, pin: PIN });
+    PIN = a; store.set("kk_pin", a); closePin(); paintAdmin();
+    toast(T(PINMODE === "change" ? "pinSaved" : PINMODE === "create" ? "pinMade" : "tAdmOn"));
+  } catch (x) { go.disabled = false; const m = String(x && x.message || ""); $("#pinE").textContent = /Terlalu/.test(m) ? T("pinLocked") : /PIN salah/.test(m) ? T("tPinBad") : /4 hingga 8/.test(m) ? T("pinShort") : T("tNet") }
+};
+$("#admOut").onclick = () => { PIN = ""; store.set("kk_pin", ""); paintAdmin(); toast(T("tAdmOff")) };
 
 /* ---------- Flow: envelope → name → app ---------- */
-function show(id) { ["intro", "nameS"].forEach(s => $("#" + s).hidden = s !== id); const app = id === "app"; $("#app").hidden = !app; $("#nav").hidden = !app; lock(!app) }
+function show(id) { const tc = $('meta[name="theme-color"]'); if (tc) tc.content = "#f7e9eb"; ["intro", "nameS"].forEach(s => $("#" + s).hidden = s !== id); const app = id === "app"; $("#app").hidden = !app; $("#nav").hidden = !app; document.body.classList.toggle("gal", app); lock(!app) }
 function boot() {
+  applyLang();
   try { const v = new URLSearchParams(location.search).get("to"); if (v && !ME) { ME = v.replace(/_/g, " ").trim().slice(0, 60); store.set("kk_name", ME) } } catch (e) {}
   if (!CFG.SCRIPT_URL) $("#cfgBanner").hidden = false;
   if (sess.get("kk_intro")) afterIntro(); else show("intro");
@@ -486,42 +2340,69 @@ $("#anonBtn").onclick = () => { ME = ""; store.set("kk_name", ""); store.set("kk
 function openApp() {
   $("#admBanner").hidden = !PIN;
   try { if (new URLSearchParams(location.search).has("admin") && !PIN) setTimeout(adminLogin, 400) } catch (e) {}
-  $$(".meName").forEach(x => x.textContent = ME || "Tetamu");
-  $(".hi h2").innerHTML = ME ? `Hai, ${esc(ME)}!` : "Selamat datang!";
-  $("#chg1").textContent = ME ? `Bukan ${ME}? Tukar nama` : "Mahu letak nama? Tambah nama";
-  $("#chg2").textContent = ME ? "tukar" : "tambah nama";
-  show("app"); renderAll()
+  paintMe(); show("app"); renderAll()
+}
+function paintMe() {
+  $$(".meName").forEach(x => x.textContent = ME || T("guest"));
+  $(".hi h2").innerHTML = ME ? esc(T("hi", ME)) : T("welcome");
+  $("#chg1").textContent = ME ? T("notMe", ME) : T("addName");
+  $("#chg2").textContent = ME ? T("chg") : T("chgAdd");
 }
 $("#chg1").onclick = $("#chg2").onclick = askName;
 
 /* ---------- Render ---------- */
+let FIL = "semua", GROUPS = [];
+const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+function guestCount() { const s = new Set(); FEED.posts.forEach(p => s.add(String(p.g || "").trim().toLowerCase())); FEED.wishes.forEach(w => s.add(String(w.g || "").trim().toLowerCase())); s.delete(""); return s.size }
 function renderAll() {
   const P = FEED.posts, W = FEED.wishes;
-  $("#cnt").textContent = `${P.length} gambar · ${W.length + P.filter(p => p.c).length} ucapan`;
-  $("#memCnt").textContent = P.length + " memori";
-  renderGrid(); renderWishes();
+  $("#sG").textContent = P.length; $("#sT").textContent = guestCount(); $("#sU").textContent = W.length + P.filter(p => p.c || p.a).length;
+  renderChips(); renderGrid(); renderGuests(); renderWishes();
 }
-const shown = () => FEED.posts.filter(p => TAB === "strip" ? p.type === "strip" : p.type !== "strip");
-function card(p, i) {
-  return `<article class="card" data-i="${i}"><div class="ph">${imgTag(p, 640)}${MYH && p.o === MYH ? '<span class="mine">ANDA</span>' : ""}${p.type === "video" ? '<span class="play">▶</span>' : ""}<span class="who">${esc(p.g)} · ${ago(p.t)}</span><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button></div>${p.c ? `<div class="cap"><p>${esc(p.c)}</p>${p.c.length > 110 ? "<b>Baca lagi</b>" : ""}</div>` : ""}</article>`;
+const shown = () => { const P = FEED.posts; if (FIL === "pilihan") return P.filter(p => p.l > 0).sort((a, b) => b.l - a.l || b.t - a.t); if (FIL === "ucapan") return P.filter(p => p.c || p.a); if (FIL === "strip") return P.filter(p => p.type === "strip"); return P };
+function renderChips() {
+  const C = [["semua", T("cAll")], ["pilihan", `${T("cFav")} ♥ ${FEED.posts.filter(p => p.l > 0).length}`], ["ucapan", T("cWish")], ["strip", `PHOTOBOOTH ${FEED.posts.filter(p => p.type === "strip").length}`]];
+  $("#chips").innerHTML = C.map(([k, l]) => `<button class="chip2 ${FIL === k ? "on" : ""}" data-f="${k}">${l}</button>`).join("");
+}
+$("#chips").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; FIL = b.dataset.f; renderChips(); renderGrid() };
+function card(p, i, key) {
+  return `<article class="kcard${p.a ? " v" : ""}" data-i="${i}" data-k="${key}">${imgTag(p, 480)}${p.type === "video" ? '<span class="kplay">▶</span>' : ""}${mine(p) ? `<button class="kdel" data-del="p:${p.id}" aria-label="${T("del")}">${TRASH}</button>` : ""}<button class="kh ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}" aria-label="♥">${HEART}<span class="n">${p.l}</span></button><span class="kname">${esc(GUEST(p.g))}</span>${p.a ? `<span class="kmic" title="${T("voice")}">${MIC}</span>` : ""}</article>`;
 }
 function renderGrid() {
-  const L = shown(), c = [[], []];
-  L.forEach((p, i) => c[i % 2].push(card(p, i)));
-  $("#grid").innerHTML = L.length ? `<div class="gcol">${c[0].join("")}</div><div class="gcol">${c[1].join("")}</div>` :
-    `<p class="empty">${TAB === "strip" ? "Belum ada photo strip. Cuba Photobooth!" : "Belum ada gambar. Jadilah yang pertama berkongsi kenangan."}</p>`;
+  const L = shown();
+  $("#grid").innerHTML = L.length ? L.map((p, i) => card(p, i, "s")).join("") :
+    `<p class="kempty">${T({ semua: "eAll", pilihan: "eFav", ucapan: "eWish", strip: "eStrip" }[FIL])}</p>`;
+}
+function renderGuests() {
+  const m = new Map(); FEED.posts.forEach(p => { const g = String(p.g || "Tetamu").trim(), k = g.toLowerCase(); if (!m.has(k)) m.set(k, { g, P: [] }); m.get(k).P.push(p) });
+  GROUPS = [...m.values()].sort((a, b) => b.P.length - a.P.length || a.g.localeCompare(b.g));
+  $("#glist").innerHTML = GROUPS.length ? GROUPS.map((G, gi) => `<section class="gguest"><div class="gh">${avatar(G.g)}<b>${esc(GUEST(G.g))}</b><span>${T("nPhotos", G.P.length)}</span></div><div class="kgrid">${G.P.map((p, i) => card(p, i, "g" + gi)).join("")}</div></section>`).join("") : `<p class="kempty">${T("eNone")}</p>`;
 }
 function renderWishes() {
-  const items = FEED.wishes.map(w => ({ t: w.t, g: w.g, x: w.x, w })).concat(FEED.posts.filter(p => p.c).map(p => ({ t: p.t, g: p.g, x: p.c, p })));
+  const items = FEED.wishes.map(w => ({ t: w.t, g: w.g, x: w.x, w, a: w.a, ad: w.ad })).concat(FEED.posts.filter(p => p.c || p.a).map(p => ({ t: p.t, g: p.g, x: p.c, p, a: p.a, ad: p.ad })));
   items.sort((a, b) => b.t - a.t);
-  $("#wlist").innerHTML = items.length ? items.map(w => `<div class="wish">${avatar(w.g)}<div class="wb"><span class="wn">${esc(w.g)}<span class="wt">${ago(w.t, true)}</span></span><p>${esc(w.x)}</p>${mine(w.w || w.p) ? `<div class="own"><button data-ed="${w.w ? "w" : "p"}:${(w.w || w.p).id}">Edit</button><button class="del" data-del="${w.w ? "w" : "p"}:${(w.w || w.p).id}">Padam</button></div>` : ""}</div>${w.p && w.p.type !== "video" ? imgTag(w.p, 200) : ""}</div>`).join("") :
-    `<p class="empty">Belum ada ucapan. Tinggalkan doa &amp; ucapan anda.</p>`;
+  $("#wlist").innerHTML = items.length ? items.map(w => `<div class="wish">${avatar(w.g)}<div class="wb"><span class="wn">${esc(GUEST(w.g))}<span class="wt">${ago(w.t, true)}</span></span>${w.x ? `<p>${esc(w.x)}</p>` : ""}${w.a ? voiceBtn(w.a, w.ad) : ""}${mine(w.w || w.p) ? `<div class="own"><button data-ed="${w.w ? "w" : "p"}:${(w.w || w.p).id}">${T("edit")}</button><button class="del" data-del="${w.w ? "w" : "p"}:${(w.w || w.p).id}">${T("del")}</button></div>` : ""}</div>${w.p && w.p.type !== "video" ? imgTag(w.p, 200) : ""}</div>`).join("") :
+    `<p class="empty">${esc(T("eWishes"))}</p>`;
 }
-$$(".tabs button").forEach(b => b.onclick = () => { TAB = b.dataset.tab; $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); renderGrid() });
-$("#grid").addEventListener("click", e => {
+const listFor = k => k === "s" ? shown() : ((GROUPS[+k.slice(1)] || {}).P || []);
+["#grid", "#glist"].forEach(sel => $(sel).addEventListener("click", e => {
   const h = e.target.closest("[data-like]"); if (h) { e.stopPropagation(); toggleLike(h.dataset.like); return }
-  const c = e.target.closest(".card"); if (c) openViewer(shown(), +c.dataset.i);
-});
+  const c = e.target.closest(".kcard"); if (c) openViewer(listFor(c.dataset.k), +c.dataset.i);
+}));
+function setView(v) {
+  $$(".kseg button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("#vSemua").hidden = v !== "semua"; $("#vTetamu").hidden = v !== "tetamu"; $("#vUcapan").hidden = v !== "ucapan";
+  $$("#nav button").forEach(x => x.classList.toggle("on", x.dataset.nav === (v === "ucapan" ? "ucapan" : "galeri")));
+  const bar = $(".kbar"); if (scrollY > bar.offsetTop) scrollTo(0, bar.offsetTop);
+}
+$$(".kseg button").forEach(b => b.onclick = () => setView(b.dataset.v));
+$("#kHome").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+$("#kDl").onclick = async () => {
+  if (!PIN) { toast(T("tDlHint")); return }
+  const w = window.open("", "_blank");
+  try { const r = await api("folder", { pin: PIN }); if (w) w.location = r.url; else location.href = r.url }
+  catch (e) { if (w) w.close(); toast(T("tFolder")) }
+};
 
 /* ---------- Likes ---------- */
 async function toggleLike(id) {
@@ -529,43 +2410,40 @@ async function toggleLike(id) {
   const on = !liked.has(id); on ? liked.add(id) : liked.delete(id); p.l = Math.max(0, p.l + (on ? 1 : -1));
   store.set("kk_liked", JSON.stringify([...liked])); paintHearts(p);
   try { const r = await api("like", { id, delta: on ? 1 : -1 }); p.l = r.likes; paintHearts(p) }
-  catch (e) { on ? liked.delete(id) : liked.add(id); p.l = Math.max(0, p.l + (on ? -1 : 1)); store.set("kk_liked", JSON.stringify([...liked])); paintHearts(p); toast("Tidak dapat disambung. Cuba lagi.") }
+  catch (e) { on ? liked.delete(id) : liked.add(id); p.l = Math.max(0, p.l + (on ? -1 : 1)); store.set("kk_liked", JSON.stringify([...liked])); paintHearts(p); toast(T("tNet")) }
 }
 function paintHearts(p) { $$(`[data-like="${p.id}"]`).forEach(b => { b.classList.toggle("on", liked.has(p.id)); b.querySelector("span").textContent = p.l }) }
 
 /* ---------- Bottom nav ---------- */
-$$("#nav button").forEach(b => b.onclick = () => {
-  const n = b.dataset.nav; if (n === "slides") { openSlides(); return }
-  VIEW = n; $$("#nav button").forEach(x => x.classList.toggle("on", x === b));
-  $("#pGaleri").hidden = n !== "galeri"; $("#pUcapan").hidden = n !== "ucapan"; scrollTo(0, n === "ucapan" ? $(".hero").offsetHeight - 20 : 0);
-});
+$$("#nav button").forEach(b => b.onclick = () => { const n = b.dataset.nav; if (n === "slides") { openSlides(); return } setView(n === "ucapan" ? "ucapan" : "semua") });
 
 /* ---------- Upload photos & videos ---------- */
 let upJobs = [];
-$("#bUp").onclick = () => { if (!CFG.SCRIPT_URL) { toast("SCRIPT_URL belum diisi"); return } $("#fileIn").click() };
+$("#bUp").onclick = () => { if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return } $("#fileIn").click() };
 $("#fileIn").onchange = e => {
   const files = [...(e.target.files || [])]; e.target.value = ""; if (!files.length) return;
   upJobs = files.map(f => ({ f, type: guessType(f), done: false }));
   $("#ulist").innerHTML = upJobs.map((j, i) => `<li data-i="${i}"><span class="th"></span><span class="inf"><span class="fn">${esc(j.f.name)}</span><span class="bar"><i></i></span></span><span class="st"></span></li>`).join("");
   upJobs.forEach((j, i) => { const th = $(`#ulist [data-i="${i}"] .th`); if (/^image\/(jpe?g|png|gif|webp)$/.test(j.type)) th.style.backgroundImage = `url(${URL.createObjectURL(j.f)})`; else th.textContent = /^video/.test(j.type) ? "▶" : "✦" });
-  $("#upCap").value = ""; $("#upGo").disabled = false; $("#upGo").textContent = `HANTAR ${files.length} FAIL`; $("#upX").textContent = "BATAL";
+  $("#upCap").value = ""; RU.reset(); $("#upGo").disabled = false; $("#upGo").textContent = T("sendN", files.length); $("#upX").textContent = T("cancel");
   $("#upOv").hidden = false; lock(true);
 };
-$("#upX").onclick = () => { if (upJobs.some(j => j.busy)) { if (!confirm("Upload masih berjalan. Tutup juga?")) return } $("#upOv").hidden = true; lock(false) };
+$("#upX").onclick = () => { if (upJobs.some(j => j.busy)) { if (!confirm(T("stillUp"))) return } RU.reset(); $("#upOv").hidden = true; lock(false) };
 $("#upGo").onclick = async () => {
-  const go = $("#upGo"); go.disabled = true; go.textContent = "MENGHANTAR…";
-  const cap = $("#upCap").value.trim(); let capUsed = false;
+  const go = $("#upGo"); await RU.stop(); go.disabled = true; go.textContent = T("sending");
+  const cap = $("#upCap").value.trim(); let capUsed = false, voice = null;
+  if (RU.blob) { try { voice = await RU.upload() } catch (err) { console.log(err); go.disabled = false; go.textContent = T("sendN", upJobs.length); toast(T("tSendFail")); return } }
   const run = async (j, i) => {
     const li = $(`#ulist [data-i="${i}"]`), st = li.querySelector(".st"), bar = li.querySelector(".bar i");
     j.busy = true; li.className = ""; st.textContent = "0%";
-    const c = !capUsed && cap ? (capUsed = true, cap) : "";
-    try { await uploadOne(j.f, j.f.name, j.type, "photo", c, p => { bar.style.width = Math.round(p * 100) + "%"; st.textContent = Math.round(p * 100) + "%" }); j.done = true; li.className = "ok"; st.textContent = "✓"; bar.style.width = "100%" }
-    catch (err) { console.log(err); if (c) capUsed = false; li.className = "bad"; st.textContent = "Gagal · sentuh untuk cuba lagi"; li.onclick = () => { li.onclick = null; run(j, i).then(finish) } }
+    const c = !capUsed && (cap || voice) ? (capUsed = true, cap || " ") : "", v = c ? voice : null;
+    try { await uploadOne(j.f, j.f.name, j.type, "photo", c.trim(), p => { bar.style.width = Math.round(p * 100) + "%"; st.textContent = Math.round(p * 100) + "%" }, v); j.done = true; li.className = "ok"; st.textContent = "✓"; bar.style.width = "100%" }
+    catch (err) { console.log(err); if (c) capUsed = false; li.className = "bad"; st.textContent = T("failRetry"); li.onclick = () => { li.onclick = null; run(j, i).then(finish) } }
     j.busy = false;
   };
   const finish = () => { const ok = upJobs.filter(j => j.done).length; if (upJobs.some(j => j.busy)) return;
-    go.textContent = ok === upJobs.length ? "✓ TERIMA KASIH!" : `${ok}/${upJobs.length} BERJAYA`; $("#upX").textContent = "TUTUP";
-    if (ok === upJobs.length) setTimeout(() => { if (!$("#upOv").hidden) { $("#upOv").hidden = true; lock(false); toast("Terima kasih! Kenangan anda telah dikongsi.") } }, 1400) };
+    go.textContent = ok === upJobs.length ? T("thanksBtn") : T("nOk", ok, upJobs.length); $("#upX").textContent = T("close");
+    if (ok === upJobs.length) setTimeout(() => { if (!$("#upOv").hidden) { $("#upOv").hidden = true; lock(false); toast(T("tThanks")) } }, 1400) };
   let k = 0; const worker = async () => { while (k < upJobs.length) { const i = k++; await run(upJobs[i], i) } };
   await Promise.all([worker(), worker()]); finish();
 };
@@ -579,11 +2457,11 @@ function drawViewer() {
   $("#vStage").innerHTML = (p.type === "video"
     ? `<iframe src="https://drive.google.com/file/d/${p.f}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`
     : imgTag(p, 1600)) + (VI > 0 ? '<button class="nav prev" aria-label="Sebelum">‹</button>' : "") + (VI < VL.length - 1 ? '<button class="nav next" aria-label="Seterusnya">›</button>' : "");
-  $("#vInfo").innerHTML = `${avatar(p.g)}<div class="wb"><b>${esc(p.g)}</b><small>${ago(p.t, true)}</small>${p.c ? `<p>${esc(p.c)}</p>` : ""}${mine(p) ? `<div class="own"><button data-ed="p:${p.id}">${p.c ? "Edit ucapan" : "Tambah ucapan"}</button><button class="del" data-del="p:${p.id}">Padam ${p.type === "video" ? "video" : "gambar"}</button></div>` : ""}</div><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button>`;
+  $("#vInfo").innerHTML = `${avatar(p.g)}<div class="wb"><b>${esc(GUEST(p.g))}</b><small>${ago(p.t, true)}</small>${p.c ? `<p>${esc(p.c)}</p>` : ""}${p.a ? voiceBtn(p.a, p.ad) : ""}${mine(p) ? `<div class="own"><button data-ed="p:${p.id}">${p.c ? T("editCap") : T("addCap")}</button><button class="del" data-del="p:${p.id}">${T("delWhat", T(p.type === "video" ? "wVideo" : "wPhoto"))}</button></div>` : ""}</div><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button><a class="dlb" href="https://drive.google.com/uc?export=download&id=${p.f}" target="_blank" rel="noopener" aria-label="Download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>`;
 }
 const vGo = d => { const n = VI + d; if (n < 0 || n >= VL.length) return; VI = n; drawViewer() };
 $("#viewer").addEventListener("click", e => { const h = e.target.closest("[data-like]"); if (h) { toggleLike(h.dataset.like); return } if (e.target.closest(".prev")) vGo(-1); if (e.target.closest(".next")) vGo(1) });
-$("#vX").onclick = () => { $("#viewer").hidden = true; $("#vStage").innerHTML = ""; lock(false) };
+$("#vX").onclick = () => { vpReset(); $("#viewer").hidden = true; $("#vStage").innerHTML = ""; lock(false) };
 let tx = null; $("#vStage").addEventListener("touchstart", e => { tx = e.touches[0].clientX }, { passive: true });
 $("#vStage").addEventListener("touchend", e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) vGo(d < 0 ? 1 : -1); tx = null }, { passive: true });
 addEventListener("keydown", e => { if (!$("#viewer").hidden) { if (e.key === "ArrowLeft") vGo(-1); if (e.key === "ArrowRight") vGo(1); if (e.key === "Escape") $("#vX").click() } else if (!$("#slides").hidden && e.key === "Escape") closeSlides() });
@@ -591,7 +2469,7 @@ addEventListener("keydown", e => { if (!$("#viewer").hidden) { if (e.key === "Ar
 /* ---------- Slideshow (for the projector / TV) ---------- */
 let SS = { i: 0, t: null, poll: null };
 function slideItems() {
-  const P = FEED.posts.filter(p => p.type !== "video"), W = FEED.wishes.concat(FEED.posts.filter(p => p.c && p.type === "video").map(p => ({ g: p.g, x: p.c })));
+  const P = FEED.posts.filter(p => p.type !== "video"), W = FEED.wishes.filter(w => w.x).concat(FEED.posts.filter(p => p.c && p.type === "video").map(p => ({ g: p.g, x: p.c })));
   const out = []; let w = 0; P.forEach((p, i) => { out.push({ p }); if ((i + 1) % 3 === 0 && W.length) out.push({ w: W[w++ % W.length] }) });
   if (!P.length) W.forEach(x => out.push({ w: x })); return out;
 }
@@ -604,8 +2482,8 @@ function nextSlide() {
   const L = slideItems(), wrap = $("#sWrap");
   if (!L.length) { wrap.innerHTML = '<div class="hint">Menunggu gambar pertama…</div>'; return }
   const it = L[SS.i++ % L.length], d = document.createElement("div"); d.className = "sl";
-  if (it.p) { const src = localThumb[it.p.f] || imgUrl(it.p.f, 1600); d.innerHTML = `<div class="bgb" style="background-image:url('${src}')"></div><div class="mw"><img class="m" src="${src}" data-id="${it.p.f}" data-w="1600" onerror="imgErr(this)" referrerpolicy="no-referrer" alt=""></div><div class="lab">📷 <b>${esc(it.p.g)}</b>${it.p.c ? " · " + esc(it.p.c.slice(0, 90)) : ""}</div>` }
-  else d.innerHTML = `<div class="mw"><div class="wcard"><p>“${esc(it.w.x.slice(0, 280))}”</p><b>— ${esc(it.w.g)}</b></div></div>`;
+  if (it.p) { const src = localThumb[it.p.f] || imgUrl(it.p.f, 1600); d.innerHTML = `<div class="bgb" style="background-image:url('${src}')"></div><div class="mw"><img class="m" src="${src}" data-id="${it.p.f}" data-w="1600" onerror="imgErr(this)" referrerpolicy="no-referrer" alt=""></div><div class="lab">📷 <b>${esc(GUEST(it.p.g))}</b>${it.p.c ? " · " + esc(it.p.c.slice(0, 90)) : ""}</div>` }
+  else d.innerHTML = `<div class="mw"><div class="wcard"><p>“${esc(it.w.x.slice(0, 280))}”</p><b>— ${esc(GUEST(it.w.g))}</b></div></div>`;
   wrap.appendChild(d); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("in")));
   const old = [...wrap.children].slice(0, -1); setTimeout(() => old.forEach(o => o.remove()), 1300);
 }
@@ -617,51 +2495,59 @@ let ED = null;
 function findItem(key) { const [k, id] = key.split(":"); const x = (k === "w" ? FEED.wishes : FEED.posts).find(i => i.id === id); return x ? { k, x } : null }
 function openEdit(key, del) {
   const it = findItem(key); if (!it || !mine(it.x)) return; ED = { ...it, del };
-  const isW = it.k === "w", what = isW ? "ucapan" : it.x.type === "video" ? "video" : it.x.type === "strip" ? "photo strip" : "gambar";
-  $("#edT").textContent = del ? `Padam ${what}?` : isW ? "Edit ucapan" : "Ucapan untuk " + what + " ini";
-  $("#edQ").textContent = del ? (isW ? "Ucapan ini akan dibuang dari senarai." : `${what[0].toUpperCase() + what.slice(1)} ini akan dibuang dari galeri${it.x.c ? " bersama ucapannya" : ""}.`) : "";
+  const isW = it.k === "w", what = T(isW ? "wWish" : it.x.type === "video" ? "wVideo" : it.x.type === "strip" ? "wStrip" : "wPhoto");
+  $("#edT").textContent = del ? T("delQ", what) : isW ? T("editWish") : T("capFor", what);
+  $("#edQ").textContent = del ? (isW ? T("delWishQ") : T("delPostQ", what, it.x.c || it.x.a)) : "";
   $("#edQ").hidden = !del; $("#edIn").hidden = !!del;
-  $("#edIn").value = isW ? it.x.x : it.x.c || ""; $("#edIn").placeholder = isW ? "Tulis ucapan untuk pengantin…" : "Tulis ucapan (boleh dibiarkan kosong)";
-  const go = $("#edGo"); go.className = "btn " + (del ? "red" : "gold"); go.textContent = del ? "YA, PADAM" : "SIMPAN"; go.disabled = false;
+  $("#edIn").value = isW ? it.x.x : it.x.c || ""; $("#edIn").placeholder = isW && !it.x.a ? T("wishPh") : T("capPh2");
+  const go = $("#edGo"); go.className = "btn " + (del ? "red" : "gold"); go.textContent = del ? T("yesDel") : T("save"); go.disabled = false;
   $("#edOv").hidden = false; lock(true); if (!del) setTimeout(() => $("#edIn").focus(), 200);
 }
 function closeEdit() { $("#edOv").hidden = true; ED = null; lock(!$("#viewer").hidden) }
 $("#edX").onclick = closeEdit;
 $("#edGo").onclick = async () => {
-  if (!ED) return; const { k, x, del } = ED, go = $("#edGo"); go.disabled = true; go.textContent = del ? "MEMADAM…" : "MENYIMPAN…";
+  if (!ED) return; const { k, x, del } = ED, go = $("#edGo"); go.disabled = true; go.textContent = del ? T("deleting") : T("saving");
   try {
     if (del) {
       await api(k === "w" ? "deleteWish" : "deletePost", { id: x.id, token: TOK, pin: PIN });
       if (k === "w") FEED.wishes = FEED.wishes.filter(i => i !== x);
       else { FEED.posts = FEED.posts.filter(i => i !== x); const vi = VL.indexOf(x); if (vi >= 0) { VL.splice(vi, 1); if (!VL.length) $("#vX").click(); else { VI = Math.min(VI, VL.length - 1); drawViewer() } } }
-      toast(k === "w" ? "Ucapan dipadam" : "Telah dipadam dari galeri");
+      toast(k === "w" ? T("tWishDel") : T("tPostDel"));
     } else {
       const v = $("#edIn").value.trim();
-      if (k === "w") { if (!v) { go.disabled = false; go.textContent = "SIMPAN"; $("#edIn").focus(); return } const r = await api("editWish", { id: x.id, token: TOK, pin: PIN, text: v }); x.x = r.x }
+      if (k === "w") { if (!v && !x.a) { go.disabled = false; go.textContent = T("save"); $("#edIn").focus(); return } const r = await api("editWish", { id: x.id, token: TOK, pin: PIN, text: v }); x.x = r.x }
       else { const r = await api("editPost", { id: x.id, token: TOK, pin: PIN, caption: v }); x.c = r.c; if (!$("#viewer").hidden) drawViewer() }
-      toast("Disimpan ✓");
+      toast(T("tSaved"));
     }
     renderAll(); closeEdit();
-  } catch (err) { go.disabled = false; go.textContent = del ? "YA, PADAM" : "SIMPAN"; if (PIN && /kebenaran/i.test(err.message)) { PIN = ""; store.set("kk_pin", ""); paintAdmin() } toast(/kebenaran/i.test(err.message) ? "Tiada kebenaran. Gambar ini dihantar dari telefon/browser lain." : "Gagal. Semak internet dan cuba lagi.") }
+  } catch (err) { go.disabled = false; go.textContent = del ? T("yesDel") : T("save"); if (PIN && /kebenaran/i.test(err.message)) { PIN = ""; store.set("kk_pin", ""); paintAdmin() } toast(/kebenaran/i.test(err.message) ? T("tNoPerm") : T("tFail")) }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-ed],[data-del]"); if (!b) return; e.stopPropagation(); openEdit(b.dataset.ed || b.dataset.del, !!b.dataset.del) }, true);
 
 /* ---------- Wishes ---------- */
 $("#wF").onsubmit = async e => {
-  e.preventDefault(); const t = $("#wIn").value.trim(); if (!t) { $("#wIn").focus(); return }
-  const b = $("#wBtn"); b.disabled = true; b.textContent = "MENGHANTAR…";
-  try { const r = await api("wish", { guest: ME, text: t, token: TOK }); FEED.wishes.unshift(r.wish); $("#wIn").value = ""; renderAll(); toast("Terima kasih atas ucapan anda 💛") }
-  catch (err) { toast("Gagal menghantar. Semak internet dan cuba lagi.") }
-  b.disabled = false; b.textContent = "HANTAR UCAPAN";
+  e.preventDefault(); await RW.stop();
+  const t = $("#wIn").value.trim(); if (!t && !RW.blob) { $("#wIn").focus(); return }
+  if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return }
+  const b = $("#wBtn"); b.disabled = true; b.textContent = T("sending");
+  try {
+    const v = RW.blob ? await RW.upload() : null;
+    const r = await api("wish", { guest: ME, text: t, token: TOK, ...(v ? { audio: v.id, dur: v.dur } : {}) });
+    FEED.wishes.unshift(r.wish); $("#wIn").value = ""; RW.reset(); renderAll(); toast(T("tWishThanks"))
+  } catch (err) { console.log(err); toast(T("tSendFail")) }
+  b.disabled = false; b.textContent = T("sendWish");
 };
 
 /* =====================================================================
    PHOTOBOOTH — 3 snaps → choose a theme → printed strip → gallery
    ===================================================================== */
-const PB = { stream: null, facing: "user", shots: [null, null, null], cur: 0, busy: false, theme: 0, t: null, strip: null };
-$("#bBooth").onclick = () => { if (!CFG.SCRIPT_URL) { toast("SCRIPT_URL belum diisi"); return } openBooth() };
+const PB = { stream: null, facing: store.get("kk_cam") === "user" ? "user" : "environment", shots: [null, null, null], cur: 0, busy: false, theme: 0, t: null, strip: null };
+$("#bBooth").onclick = () => { if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return } openBooth() };
+$("#bStory").onclick = () => openStory();
+const TOP = () => PB.mode === "story" ? "IG STORY" : "PHOTOBOOTH";
 $("#pbX").onclick = closeBooth;
-function openBooth() { PB.shots = []; PB.cur = 0; PB.strip = null; PB.t = null; $("#booth").hidden = false; lock(true); pbChoose() }
+function openStory() { PB.mode = "story"; PB.shots = []; PB.cur = 0; PB.strip = null; PB.t = null; $("#booth").hidden = false; lock(true); pbChoose() }
+function openBooth() { PB.mode = "booth"; PB.shots = []; PB.cur = 0; PB.strip = null; PB.t = null; $("#booth").hidden = false; lock(true); pbChoose() }
 function closeBooth() { stopCam(); $("#booth").hidden = true; lock(false) }
 function stopCam() { if (PB.stream) { PB.stream.getTracks().forEach(t => t.stop()); PB.stream = null } }
 function pbHead(t, step) { $("#pbTitle").textContent = t; $$("#pbDots i").forEach((d, i) => d.classList.toggle("on", i < step)) }
@@ -677,24 +2563,26 @@ async function startCam() {
   }
 }
 function pbStep1() {
-  pbHead("PHOTOBOOTH", 2);
+  pbHead(TOP(), 2);
   $("#pbBody").innerHTML = `
    <div class="pb-cam"><video id="pbVid" playsinline muted autoplay></video><div class="pb-cd" id="pbCd"></div><div class="pb-flash" id="pbFlash"></div>
     <button class="pb-flip" id="pbFlip" aria-label="Tukar kamera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button>
-    <div class="pb-err" id="pbErr" hidden><div>Kamera tidak dapat dibuka di sini.<br>Buka pautan ini dalam <b>Safari / Chrome</b>, atau<br><button class="btn ghost" id="pbAlt" style="margin-top:12px">GUNA KAMERA TELEFON</button></div></div></div>
+    <div class="pb-err" id="pbErr" hidden><div>${T("pbCamErr")}<br><button class="btn ghost" id="pbAlt" style="margin-top:12px">${T("pbAlt")}</button></div></div></div>
    <p class="pb-msg" id="pbMsg"></p>
    <div class="pb-slots" id="pbSlots"></div>
-   <div class="pb-ctl"><div class="side"><button class="lnk" id="pbReset">Mula semula</button></div><button class="shutter" id="pbShot" aria-label="Ambil gambar"></button><div class="side r"><button class="lnk" id="pbTheme">‹ Tukar tema</button></div></div>
-   <div class="pb-done pb-wide" id="pbNextW" hidden><button class="btn ghost" id="pbReset2">MULA SEMULA</button><button class="btn gold" id="pbNext">🖨 CETAK</button></div>
-   <button class="lnk" id="pbTheme2" style="margin-top:8px" hidden>‹ Tukar tema</button>`;
-  $("#pbFlip").onclick = () => { PB.facing = PB.facing === "user" ? "environment" : "user"; startCam() };
+   <div class="pb-ctl"><div class="side"><button class="lnk" id="pbReset">${T("pbRestart")}</button></div><button class="shutter" id="pbShot" aria-label="Ambil gambar"></button><div class="side r"><button class="lnk" id="pbTheme">${T("pbChange")}</button></div></div>
+   <div class="pb-done pb-wide" id="pbNextW" hidden><button class="btn ghost" id="pbReset2">${T("pbRestartC")}</button><button class="btn gold" id="pbNext">${T("pbPrint")}</button></div>
+   <button class="lnk" id="pbTheme2" style="margin-top:8px" hidden>${T("pbChange")}</button>`;
+  $("#pbFlip").onclick = () => { PB.facing = PB.facing === "user" ? "environment" : "user"; store.set("kk_cam", PB.facing); $("#pbFile").setAttribute("capture", PB.facing); startCam() };
   $("#pbShot").onclick = snap;
   $("#pbReset").onclick = $("#pbReset2").onclick = () => { PB.shots = PB.shots.map(() => null); PB.cur = 0; paintSlots() };
-  $("#pbNext").onclick = () => pbStep3(PB.t);
+  $("#pbNext").onclick = () => PB.mode === "story" ? stDone(PB.t) : pbStep3(PB.t);
+  if (PB.mode === "story") $("#pbNext").textContent = T("stNext");
   $("#pbTheme").onclick = $("#pbTheme2").onclick = () => { stopCam(); pbChoose() };
   $("#pbSlots").style.gridTemplateColumns = `repeat(${PB.shots.length},1fr)`;
-  { const r0 = (PB.t.rects || DEFR)[0]; PB.aspect = r0[2] / r0[3]; const cam = $(".pb-cam"); cam.style.aspectRatio = String(PB.aspect); cam.style.width = PB.aspect < 1.2 ? "min(100%,380px)" : "" }
-  $("#pbAlt").onclick = () => $("#pbFile").click();
+  { const r0 = (PB.t.rects || DEFR)[0]; PB.aspect = r0[2] / r0[3]; const cam = $(".pb-cam"); cam.style.aspectRatio = String(PB.aspect); cam.style.width = PB.mode === "story" ? "min(100%, calc(54vh * 9 / 16))" : PB.aspect < 1.2 ? "min(100%,380px)" : "" }
+  $("#pbSlots").hidden = PB.mode === "story";
+  $("#pbAlt").onclick = () => { $("#pbFile").setAttribute("capture", PB.facing); $("#pbFile").click() };
   paintSlots(); startCam();
 }
 function paintSlots() {
@@ -702,31 +2590,31 @@ function paintSlots() {
   $("#pbSlots").innerHTML = PB.shots.map((s, i) => `<button data-s="${i}" class="${s ? "full" : ""} ${!full && i === PB.cur ? "cur" : ""}" style="${s ? `background-image:url(${s.toDataURL("image/jpeg", .6)})` : ""}">${s ? "" : i + 1}</button>`).join("");
   $$("#pbSlots button").forEach(b => { b.style.aspectRatio = String(PB.aspect || 4 / 3) });
   $$("#pbSlots button").forEach(b => b.onclick = () => { if (PB.busy) return; const i = +b.dataset.s; PB.shots[i] = null; PB.cur = i; paintSlots() });
-  const N = PB.shots.length, word = { 3: "Tiga", 4: "Empat" }[N] || N;
-  $("#pbMsg").textContent = full ? "Sentuh gambar untuk ambil semula" : n ? "Tekan butang untuk snap seterusnya" : `${PB.t.name} · ${word} snap — pose sikit!`;
-  pbHead(full ? "PHOTOBOOTH" : n ? `GAMBAR ${n} / ${N}` : "PHOTOBOOTH", 2);
+  const N = PB.shots.length;
+  $("#pbMsg").textContent = full ? T("pbRetake") : n ? T("pbNextSnap") : T("pbPose", PB.t.name, N);
+  pbHead(full || !n ? TOP() : T("pbN", n, N), 2);
   $("#pbShot").disabled = full; $("#pbNextW").hidden = !full; $(".pb-ctl").hidden = full; $("#pbReset").hidden = !n; $("#pbTheme").hidden = !!n; $("#pbTheme2").hidden = !full;
 }
 async function snap() {
   if (PB.busy) return; const v = $("#pbVid");
   if (!PB.stream || !v.videoWidth) { $("#pbFile").click(); return }
   PB.busy = true; $("#pbShot").disabled = true;
-  for (const n of [3, 2, 1]) { $("#pbTitle").textContent = `MENGAMBIL ${PB.cur + 1} / ${PB.shots.length}`; $("#pbCd").textContent = n; await sleep(800) }
+  for (const n of [3, 2, 1]) { $("#pbTitle").textContent = T("pbTaking", PB.cur + 1, PB.shots.length); $("#pbCd").textContent = n; await sleep(800) }
   $("#pbCd").textContent = ""; const f = $("#pbFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
   PB.shots[PB.cur] = grab(v, v.videoWidth, v.videoHeight, PB.facing === "user", PB.aspect);
   PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0;
-  PB.busy = false; paintSlots();
+  PB.busy = false; paintSlots(); if (PB.mode === "story") setTimeout(() => stDone(PB.t), 450);
 }
 function grab(src, sw, sh, mirror, aspect) {
-  aspect = aspect || 4 / 3; const W = aspect >= 1 ? 1200 : Math.round(1200 * aspect), H = aspect >= 1 ? Math.round(1200 / aspect) : 1200, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  aspect = aspect || 4 / 3; const B = aspect < .7 ? 1600 : 1200, W = aspect >= 1 ? B : Math.round(B * aspect), H = aspect >= 1 ? Math.round(B / aspect) : B, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   const r = Math.max(W / sw, H / sh), dw = sw * r, dh = sh * r;
   if (mirror) { x.translate(W, 0); x.scale(-1, 1) }
   x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh); return c;
 }
 $("#pbFile").onchange = async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
-  const url = URL.createObjectURL(f), im = await loadImg(url); if (!im) { toast("Gambar tidak dapat dibaca"); return }
-  PB.shots[PB.cur] = grab(im, im.naturalWidth, im.naturalHeight, false, PB.aspect); PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0; paintSlots();
+  const url = URL.createObjectURL(f), im = await loadImg(url); if (!im) { toast(T("tBadImg")); return }
+  PB.shots[PB.cur] = grab(im, im.naturalWidth, im.naturalHeight, false, PB.aspect); PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0; paintSlots(); if (PB.mode === "story") stDone(PB.t);
 };
 
 /* ----- Strip themes ----- */
@@ -1133,10 +3021,194 @@ const THEMES = [
     over(x, W, H) { calendarSun(x, 1274, 0, 526, 612); postStamp(x, 1012, 242, 230, 175, -.45); lily(x, 170, 1060, 230, .5, "#f2a6be", "#c2456f"); leafSpray(x, 40, 1200, 300, 980, "#5f7a4a"); lily(x, 1660, 880, 200, -.4, "#f2a6be", "#c2456f"); leafSpray(x, 1760, 1180, 1560, 960, "#5f7a4a") },
     head(x, W) { namesLineAt(x, 560, 960, 470, "#f6efe6", "center"); x.fillStyle = "#e9dccb"; x.font = "500 26px Montserrat"; spaced(x, "29 . 08 . 2027", 560, 1060, 3) } }
 ];
+/* ===== Story themes (9:16, one full-screen photo, Instagram-story style) ===== */
+const SW = 1080, SH = 1920, SR = [[0, 0, SW, SH]];
+function glow(x, a = .45, b = 16) { x.shadowColor = `rgba(0,0,0,${a})`; x.shadowBlur = b; x.shadowOffsetY = 2 }
+function vign(x, top, bot, th = 620, bh = 760) {
+  let g = x.createLinearGradient(0, 0, 0, th); g.addColorStop(0, `rgba(0,0,0,${top})`); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, SW, th);
+  g = x.createLinearGradient(0, SH - bh, 0, SH); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${bot})`); x.fillStyle = g; x.fillRect(0, SH - bh, SW, bh);
+}
+function txt(x, t, cx, y, font, maxW, align = "center") {
+  x.font = font; x.textAlign = align; const m = x.measureText(t), w = Math.max(m.width, (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || 0));
+  if (maxW && w > maxW) { x.save(); x.translate(cx, y); x.scale(maxW / w, 1); x.fillText(t, 0, 0); x.restore() } else x.fillText(t, cx, y);
+}
+function sp(x, t, cx, y, font, gap, maxW) {
+  x.font = font; const ws = [...t].map(c => x.measureText(c).width); let tot = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), k = maxW && tot > maxW ? maxW / tot : 1;
+  x.save(); x.translate(cx, y); x.scale(k, 1); x.textAlign = "left"; let px = -tot / 2; [...t].forEach((c, i) => { x.fillText(c, px, 0); px += ws[i] + gap }); x.restore();
+}
+function arcText(x, t, cx, cy, r, mid, gap, bottom) {
+  const ch = [...t], ws = ch.map(c => x.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0) + gap * (ch.length - 1);
+  let a = bottom ? mid + tot / 2 / r : mid - tot / 2 / r; x.textAlign = "center";
+  ch.forEach((c, i) => { const h = ws[i] / 2 / r; a += bottom ? -h : h; x.save(); x.translate(cx + r * Math.cos(a), cy + r * Math.sin(a)); x.rotate(bottom ? a - Math.PI / 2 : a + Math.PI / 2); x.fillText(c, 0, 0); x.restore(); a += bottom ? -(h + gap / r) : h + gap / r });
+}
+/* flowers drawn in code (no image files) */
+function petalPath(x, r, wd) { x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(-r * wd, -r * .25, -r * wd * .9, -r * .95, 0, -r); x.bezierCurveTo(r * wd * .9, -r * .95, r * wd, -r * .25, 0, 0) }
+function flower(x, cx, cy, r, o) {
+  const n = o.n || 5; x.save(); x.translate(cx, cy); x.rotate(o.rot || 0); x.globalAlpha = o.a ?? 1;
+  for (let i = 0; i < n; i++) {
+    x.save(); x.rotate(i * Math.PI * 2 / n); petalPath(x, r, o.w || .62);
+    if (o.fill) { const g = x.createRadialGradient(0, 0, r * .1, 0, -r * .5, r); g.addColorStop(0, o.fill2 || o.fill); g.addColorStop(1, o.fill); x.fillStyle = g; x.fill() }
+    if (o.line) { x.strokeStyle = o.line; x.lineWidth = o.lw || 2; x.stroke(); if (o.vein) { x.beginPath(); x.moveTo(0, -r * .2); x.quadraticCurveTo(r * .06, -r * .55, 0, -r * .82); x.stroke() } }
+    x.restore();
+  }
+  if (o.core) { x.fillStyle = o.core; x.beginPath(); x.arc(0, 0, r * .2, 0, 7); x.fill(); if (o.line && !o.fill) { x.strokeStyle = o.line; x.stroke() } }
+  if (o.dots) { x.fillStyle = o.dots; for (let i = 0; i < 8; i++) { const a = i * .785; x.beginPath(); x.arc(Math.cos(a) * r * .32, Math.sin(a) * r * .32, r * .045, 0, 7); x.fill() } }
+  x.restore();
+}
+function leaf(x, x0, y0, len, ang, o) {
+  x.save(); x.translate(x0, y0); x.rotate(ang); x.globalAlpha = o.a ?? 1; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(len * .5, -len * .28, len, 0); x.quadraticCurveTo(len * .5, len * .28, 0, 0);
+  if (o.fill) { x.fillStyle = o.fill; x.fill() } if (o.line) { x.strokeStyle = o.line; x.lineWidth = o.lw || 2; x.stroke(); x.beginPath(); x.moveTo(len * .05, 0); x.lineTo(len * .85, 0); x.stroke() } x.restore();
+}
+/* a stem along a curve with leaves and blossoms */
+function vine(x, P, o, seed) {
+  const r = mkRand(seed), pt = t => { const u = 1 - t; return [u * u * u * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t * t * t * P[3][0], u * u * u * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t * t * t * P[3][1]] };
+  x.save(); x.globalAlpha = o.a ?? 1; x.strokeStyle = o.stem; x.lineWidth = o.slw || 3; x.lineCap = "round"; x.beginPath(); x.moveTo(...P[0]); x.bezierCurveTo(...P[1], ...P[2], ...P[3]); x.stroke(); x.restore();
+  const n = o.n || 8;
+  for (let i = 1; i <= n; i++) {
+    const t = i / (n + 1), [px, py] = pt(t), [qx, qy] = pt(t + .01), ang = Math.atan2(qy - py, qx - px), side = i % 2 ? 1 : -1;
+    leaf(x, px, py, (o.leaf || 40) * (.7 + r() * .5), ang + side * (.7 + r() * .4), { fill: o.leafFill, line: o.leafLine, lw: o.lw, a: o.a });
+    if (o.buds && r() < o.buds) { const c = o.cols[Math.floor(r() * o.cols.length)]; flower(x, px + side * 18, py - 10, (o.br || 16) * (.7 + r() * .6), { ...c, rot: r() * 6, a: o.a }) }
+  }
+  if (o.top) { const [ex, ey] = P[3], c = o.cols[0]; flower(x, ex, ey, o.top, { ...c, rot: r() * 6, a: o.a }) }
+}
+const WC = { pink: { fill: "#f6b7c6", fill2: "#e7869f", core: "#f3c45c", a: .9 }, rose: { fill: "#f7c9cf", fill2: "#ef8fa6", core: "#d65b7d", n: 6, w: .7, a: .9 },
+  lilac: { fill: "#d6c8f2", fill2: "#a690de", core: "#f0d58a", a: .9 }, blue: { fill: "#c7d4f4", fill2: "#7f97d8", core: "#f2d36b", n: 6, w: .5, a: .9 },
+  cream: { fill: "#fbf3df", fill2: "#f0dba3", core: "#e8b84a", a: .95 }, white: { fill: "#ffffff", fill2: "#ece9e2", core: "#f1c95a", a: .95 },
+  coral: { fill: "#f4a294", fill2: "#e0604f", core: "#f6d36b", a: .9 }, butter: { fill: "#fbf0b8", fill2: "#eed37a", core: "#e5b545", w: .7, a: .95 } };
+function wcCluster(x, cx, cy, spread, count, cols, seed, size = 1) {
+  const r = mkRand(seed);
+  for (let i = 0; i < count * 1.4; i++) leaf(x, cx + (r() - .5) * spread * 2, cy + (r() - .5) * spread * 2, (40 + r() * 50) * size, r() * 6.3, { fill: r() < .5 ? "rgba(122,163,106,.8)" : "rgba(95,138,98,.75)" });
+  for (let i = 0; i < count; i++) { const c = cols[i % cols.length]; flower(x, cx + (r() - .5) * spread * 2, cy + (r() - .5) * spread * 2, (34 + r() * 46) * size, { ...c, rot: r() * 6.3 }) }
+}
+function goldFlower(x, cx, cy, r, rot) { flower(x, cx, cy, r, { fill: "#fbf8f2", fill2: "#e8e0d2", line: "#c9a24a", lw: Math.max(2, r * .035), vein: 1, core: "#d4ad55", dots: "#fff6dc", rot, n: 5, w: .7 }) }
+function goldLeaf(x, x0, y0, len, ang) { leaf(x, x0, y0, len, ang, { fill: "#f7f3ea", line: "#c9a24a", lw: 2.5 }) }
+function lineFlower(x, cx, cy, r, rot) { flower(x, cx, cy, r, { line: "#fff", lw: 3, core: "#fff", n: 6, w: .55, rot }) }
+function lineVine(x, P, seed, n = 7, top = 22) { vine(x, P, { stem: "#fff", slw: 2.5, leaf: 34, leafLine: "#fff", lw: 2.5, n, buds: .35, br: 15, top, cols: [{ line: "#fff", lw: 2.5, core: "#fff", n: 6, w: .55 }] }, seed) }
+function ribbon(x, cx, cy, s) {
+  x.save(); x.strokeStyle = "#fff"; x.lineWidth = 5; x.lineCap = x.lineJoin = "round"; glow(x, .3, 8); x.beginPath();
+  x.moveTo(cx, cy); x.bezierCurveTo(cx - 40 * s, cy - 140 * s, cx - 190 * s, cy - 120 * s, cx - 150 * s, cy - 30 * s); x.bezierCurveTo(cx - 120 * s, cy + 30 * s, cx - 40 * s, cy + 10 * s, cx, cy);
+  x.moveTo(cx, cy); x.bezierCurveTo(cx + 30 * s, cy - 150 * s, cx + 200 * s, cy - 170 * s, cx + 170 * s, cy - 60 * s); x.bezierCurveTo(cx + 140 * s, cy + 10 * s, cx + 50 * s, cy + 10 * s, cx, cy);
+  x.moveTo(cx - 8 * s, cy + 6 * s); x.bezierCurveTo(cx - 60 * s, cy + 120 * s, cx - 20 * s, cy + 200 * s, cx - 70 * s, cy + 330 * s); x.lineTo(cx - 40 * s, cy + 310 * s); x.lineTo(cx - 45 * s, cy + 345 * s);
+  x.moveTo(cx + 10 * s, cy + 6 * s); x.bezierCurveTo(cx + 70 * s, cy + 110 * s, cx + 40 * s, cy + 220 * s, cx + 100 * s, cy + 300 * s); x.lineTo(cx + 70 * s, cy + 290 * s); x.lineTo(cx + 85 * s, cy + 322 * s);
+  x.stroke(); x.beginPath(); x.ellipse(cx, cy, 16 * s, 12 * s, .3, 0, 7); x.stroke(); x.restore();
+}
+const W8 = "#fff";
+/* the couple's names from the name files (nama-baris.png one line, nama.png stacked), in white */
+function nLine(x, cx, cy, w) { namesLineAt(x, cx, cy, w, "#fff", "center") }
+function nStack(x, cx, top, h) { if (!A.nama) { nLine(x, cx, top + h / 2, h * 2.2); return } const c = tint(A.nama, "#fff"), w = h * c.width / c.height; x.drawImage(c, cx - w / 2, top, w, h) }
+/* the couple's own monogram (initial.png), in white; false if the file is missing */
+function mono(x, cx, cy, h) { if (!A.mono) return false; const c = tint(A.mono, "#fff"), w = h * c.width / c.height; x.drawImage(c, cx - w / 2, cy - h / 2, w, h); return true }
+const STORY = [
+  { name: "Our Love Story", W: SW, H: SH, rects: SR, bg: "#2a2420",
+    over(x) {
+      vign(x, .35, .55);
+      const r = mkRand(3);
+      [[60, 120, 120], [210, 70, 95], [40, 330, 100], [250, 260, 80], [150, 460, 70], [330, 120, 60]].forEach(([a, b, s], i) => { goldLeaf(x, a + 40, b + 30, s * .9, r() * 6); goldFlower(x, a, b, s, r() * 6) });
+      [[960, 1560, 120], [1040, 1760, 110], [820, 1800, 85], [900, 1420, 70], [1050, 1400, 60], [760, 1660, 60]].forEach(([a, b, s]) => { goldLeaf(x, a - 50, b - 20, s * .9, r() * 6); goldFlower(x, a, b, s, r() * 6) });
+      x.fillStyle = W8; glow(x);
+      if (!mono(x, 540, 245, 290)) { txt(x, "S", 500, 330, "400 280px 'Bodoni Moda'"); txt(x, "N", 610, 350, "400 170px 'Bodoni Moda'");
+      x.strokeStyle = W8; x.lineWidth = 4; x.beginPath(); x.moveTo(410, 380); x.bezierCurveTo(520, 430, 680, 420, 700, 340); x.bezierCurveTo(712, 300, 668, 290, 660, 320); x.stroke() }
+      sp(x, "#SyazWantsNazura", 540, 455, "500 46px 'Cormorant Garamond'", 3, 760);
+      x.font = "400 74px 'Bodoni Moda'"; arcText(x, "OUR LOVE STORY", 540, 2330, 790, -Math.PI / 2, 8);
+      nLine(x, 540, 1695, 720);
+      sp(x, "29.08.2027", 540, 1860, "500 54px 'Cormorant Garamond'", 6);
+    } },
+  { name: "Ikatan Cinta", W: SW, H: SH, rects: SR, bg: "#1f2a22",
+    over(x) {
+      vign(x, .4, .45);
+      wcCluster(x, 70, 420, 70, 3, [WC.pink, WC.rose, WC.pink], 11); wcCluster(x, 90, 800, 80, 4, [WC.pink, WC.white, WC.rose], 12); wcCluster(x, 60, 1180, 70, 3, [WC.white, WC.pink, WC.lilac], 13);
+      wcCluster(x, 70, 1560, 80, 4, [WC.lilac, WC.blue, WC.lilac], 14); vine(x, [[30, 1920], [60, 1700], [10, 1500], [60, 1300]], { stem: "#7a9a6a", leaf: 30, leafFill: "rgba(122,163,106,.8)", n: 8, buds: .5, br: 14, cols: [WC.lilac, WC.blue] }, 15);
+      wcCluster(x, 300, 1880, 70, 3, [WC.butter, WC.pink, WC.blue], 16, .9); wcCluster(x, 620, 1890, 80, 4, [WC.pink, WC.blue, WC.rose, WC.white], 17, .9); wcCluster(x, 950, 1900, 70, 3, [WC.white, WC.butter, WC.pink], 18, .9);
+      x.fillStyle = W8; glow(x);
+      x.font = "400 120px Allison"; arcText(x, "Ikatan Cinta", 540, 600, 450, -Math.PI / 2, 22);
+      if (!mono(x, 540, 300, 240)) { txt(x, "S", 488, 335, "600 230px 'Bodoni Moda'"); txt(x, "N", 590, 380, "600 230px 'Bodoni Moda'") }
+      nLine(x, 540, 478, 460);
+      ["29", "08", "27"].forEach((d, i) => txt(x, d, 1050, 1000 + i * 76, "400 80px 'Bodoni Moda'", 0, "right"));
+      sp(x, "#SyazWantsNazura", 540, 1540, "500 38px Montserrat", 2, 720);
+    } },
+  { name: "Ijab & Qabul", W: SW, H: SH, rects: SR, bg: "#1b1b1b",
+    over(x) {
+      vign(x, .3, .4);
+      wcCluster(x, 70, 120, 110, 7, [WC.rose, WC.pink, WC.lilac, WC.rose], 21); wcCluster(x, 1000, 170, 110, 7, [WC.rose, WC.lilac, WC.pink, WC.blue], 22);
+      wcCluster(x, 1030, 560, 60, 3, [WC.rose, WC.pink], 23, .8);
+      wcCluster(x, 120, 1850, 120, 7, [WC.pink, WC.rose, WC.lilac], 24); wcCluster(x, 540, 1890, 120, 6, [WC.rose, WC.pink, WC.coral], 25); wcCluster(x, 960, 1830, 120, 7, [WC.blue, WC.lilac, WC.pink, WC.rose], 26);
+      x.fillStyle = W8; glow(x);
+      x.font = "700 70px 'Playfair Display'"; arcText(x, "IJAB & QABUL", 548, 250, 175, -Math.PI / 2 + .15, 6);
+      if (!mono(x, 548, 275, 220)) { txt(x, "S", 500, 330, "400 210px 'Bodoni Moda'"); txt(x, "N", 600, 330, "400 210px 'Bodoni Moda'") }
+      nStack(x, 540, 1150, 385);
+      sp(x, "#SyazWantsNazura", 540, 1580, "700 38px Quicksand", 7, 860);
+      ["29", "08", "27"].forEach((d, i) => txt(x, d, 1062, 930 + i * 66, "300 76px 'Cormorant Garamond'", 0, "right"));
+    } },
+  { name: "Reben Putih", W: SW, H: SH, rects: SR, bg: "#151210",
+    over(x) {
+      vign(x, .45, .6, 640, 900);
+      x.fillStyle = W8; glow(x);
+      if (!mono(x, 540, 160, 220)) { txt(x, "S", 505, 250, "400 220px 'Bodoni Moda'"); txt(x, "N", 600, 255, "400 230px 'Pinyon Script'");
+      x.strokeStyle = W8; x.lineWidth = 3.5; x.beginPath(); x.ellipse(560, 205, 110, 62, -.25, .3, 5.7); x.stroke() }
+      sp(x, "#SyazWantsNazura", 540, 290, "600 46px 'Cormorant Garamond'", 1, 760);
+      sp(x, "THE WEDDING OF", 470, 1390, "400 56px 'Bodoni Moda'", 1, 560);
+      nStack(x, 470, 1412, 355);
+      ribbon(x, 830, 1460, .9);
+      sp(x, "29.08.2027", 540, 1830, "600 52px 'Cormorant Garamond'", 5);
+    } },
+  { name: "Akad Cinta", W: SW, H: SH, rects: SR, bg: "#1d1712",
+    over(x) {
+      vign(x, .45, .6, 560, 820);
+      x.fillStyle = W8; glow(x);
+      if (!mono(x, 540, 170, 250)) { txt(x, "S", 500, 190, "400 200px 'Pinyon Script'"); txt(x, "N", 600, 280, "400 200px 'Pinyon Script'");
+      x.strokeStyle = W8; x.lineWidth = 3; x.beginPath(); x.moveTo(380, 180); x.bezierCurveTo(470, 165, 640, 175, 760, 200); x.stroke() }
+      nLine(x, 540, 350, 460);
+      txt(x, "Akad Cinta", 540, 1600, "400 150px 'Monsieur La Doulaise'", 760);
+      txt(x, "Sampai Syurga", 540, 1700, "400 124px 'Playfair Display'", 820);
+      sp(x, "29.08.2027", 540, 1830, "400 44px 'Playfair Display'", 18);
+    } },
+  { name: "Ikatan Cinta Garis", W: SW, H: SH, rects: SR, bg: "#2d3b24",
+    over(x) {
+      vign(x, .3, .5);
+      x.save(); glow(x, .3, 6);
+      lineFlower(x, 560, 50, 26, .3); lineVine(x, [[600, 0], [580, 40], [640, 60], [700, 20]], 31, 3, 0);
+      lineVine(x, [[1080, 0], [990, 160], [1080, 380], [1040, 580]], 32, 9, 26); lineVine(x, [[1080, 60], [940, 70], [930, 180], [980, 260]], 33, 5, 24); lineFlower(x, 1000, 90, 30, .5);
+      lineVine(x, [[0, 1920], [90, 1760], [-10, 1600], [60, 1440]], 34, 9, 26); lineVine(x, [[0, 1820], [120, 1860], [180, 1780], [230, 1900]], 35, 5, 24); lineFlower(x, 40, 1470, 26, .2);
+      lineVine(x, [[520, 1920], [540, 1880], [520, 1860], [530, 1830]], 36, 2, 24);
+      x.restore();
+      x.fillStyle = W8; glow(x);
+      if (!mono(x, 540, 180, 210)) { txt(x, "S", 500, 250, "600 190px 'Bodoni Moda'"); txt(x, "N", 590, 290, "600 190px 'Bodoni Moda'") }
+      x.save(); x.translate(540, 318); x.transform(1, 0, -.2, 1, 0, 0); sp(x, "#SyazWantsNazura", 0, 0, "500 44px Caveat", 3, 720); x.restore();
+      x.font = "400 190px Allison"; x.textAlign = "center"; x.lineWidth = 1.5; x.strokeStyle = W8; x.fillText("Ikatan Cinta", 540, 1560); x.shadowBlur = 0; x.strokeText("Ikatan Cinta", 540, 1560); glow(x);
+      nLine(x, 540, 1645, 520);
+      x.save(); x.translate(540, 1755); x.transform(1, 0, -.18, 1, 0, 0); txt(x, "29.08.2027", 0, 0, "400 50px Caveat"); x.restore();
+    } },
+  { name: "The Wedding Of", W: SW, H: SH, rects: SR, bg: "#141c16",
+    over(x) {
+      vign(x, .5, .6, 560, 820);
+      x.fillStyle = W8; glow(x);
+      x.font = "400 300px 'Monsieur La Doulaise'"; x.textAlign = "center";
+      const mT = x.measureText("T"), tc = Math.max(270, 45 + (mT.actualBoundingBoxLeft || 0)), hx = tc + 82;
+      x.fillText("T", tc, 260);
+      txt(x, "HE WEDDING OF", hx, 225, "400 96px 'Bodoni Moda'", 1035 - hx, "left");
+      nLine(x, 540, 1610, 900);
+      sp(x, "29.08.2027", 540, 1810, "300 60px Oswald", 8);
+    } },
+  { name: "Akad Cinta Bunga", W: SW, H: SH, rects: SR, bg: "#2b2e26",
+    over(x) {
+      vign(x, .4, .45);
+      const cols = [WC.butter, WC.coral, WC.lilac, WC.white, WC.butter], st = { stem: "#6f8a5a", slw: 2.5, leaf: 32, leafFill: "rgba(122,163,106,.9)", n: 10, buds: .7, br: 22, cols, a: .95 };
+      vine(x, [[540, 375], [380, 345], [180, 355], [30, 440]], { ...st, n: 7, top: 44 }, 41); vine(x, [[540, 375], [700, 345], [900, 355], [1050, 440]], { ...st, n: 7, top: 44, cols: [WC.white, WC.butter, WC.lilac] }, 42);
+      vine(x, [[20, 430], [-10, 900], [60, 1300], [40, 1760]], { ...st, n: 16, cols: [WC.coral, WC.butter, WC.lilac, WC.white] }, 43); vine(x, [[1060, 430], [1090, 900], [1020, 1300], [1040, 1760]], { ...st, n: 16, cols: [WC.butter, WC.coral, WC.white, WC.lilac] }, 44);
+      wcCluster(x, 60, 600, 40, 2, [WC.white, WC.white], 45, .8); wcCluster(x, 1020, 600, 40, 2, [WC.white, WC.white], 46, .8); wcCluster(x, 90, 1260, 40, 2, [WC.white, WC.lilac], 47, .8); wcCluster(x, 990, 1260, 40, 2, [WC.white, WC.lilac], 48, .8);
+      vine(x, [[60, 1760], [300, 1740], [400, 1700], [540, 1730]], { ...st, n: 8, buds: .5, br: 14, cols: [WC.lilac] }, 49); vine(x, [[1020, 1760], [780, 1740], [680, 1700], [540, 1730]], { ...st, n: 8, buds: .5, br: 14, cols: [WC.lilac] }, 50);
+      x.fillStyle = W8; glow(x);
+      sp(x, "Akad Cinta", 540, 105, "400 104px 'Pinyon Script'", 14);
+      nLine(x, 540, 192, 500);
+      if (!mono(x, 540, 300, 100)) { txt(x, "S", 525, 320, "400 100px 'Pinyon Script'"); txt(x, "N", 556, 340, "400 76px 'Bodoni Moda'") }
+      x.font = "600 50px 'Cormorant Garamond'"; arcText(x, "29 AUGUST 2027", 540, 1000, 690, Math.PI / 2, 5, true);
+      txt(x, "#SyazWantsNazura", 540, 1880, "400 76px Satisfy");
+    } }
+];
 /* order: burgundy and light themes take turns */
-const ORDER = ["Kalendar Sutera", "Kalendar Coklat", "Burgundy Emas", "Minimalis", "Setem Burgundy", "Reben Bunga", "Baldu Bunga", "Reben Klasik", "Tiket Taman", "Tiket Renda", "Setem Strip", "The Wedding Post", "Hati Taman", "Tiket Hijau"];
+const ORDER = ["Kalendar Sutera", "Kalendar Coklat", "Burgundy Emas", "Minimalis", "Setem Burgundy", "Reben Bunga", "Baldu Bunga", "Reben Klasik", "Tiket Taman", "Tiket Renda", "Setem Strip", "The Wedding Post", "Hati Taman", "Tiket Hijau", "Our Love Story", "Ikatan Cinta", "Ijab & Qabul", "Reben Putih", "Akad Cinta", "Ikatan Cinta Garis", "The Wedding Of", "Akad Cinta Bunga"];
 THEMES.sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
-const themes = () => THEMES.filter(t => !t.need || A[t.need]);
+const themes = () => PB.mode === "story" ? STORY : THEMES.filter(t => !t.need || A[t.need]);
 const nShots = t => (t.rects || DEFR).length;
 const PHC = [];
 function phShot(i) {
@@ -1157,36 +3229,40 @@ function renderStrip(t, scale, shots) {
   return c;
 }
 async function pbChoose() {
-  pbHead("PILIH TEMA", 1);
-  try { await Promise.all(["400 90px 'Great Vibes'", "600 26px 'Cormorant Garamond'", "italic 500 24px 'Cormorant Garamond'", "700 36px 'Cormorant Garamond'", "600 24px Montserrat", "500 26px Montserrat", "400 62px 'UnifrakturMaguntia'", "400 78px 'Pinyon Script'", "400 48px 'Courier Prime'"].map(f => document.fonts.load(f))) } catch (e) {}
-  const T = themes(), prev = PB.t ? Math.max(0, T.indexOf(PB.t)) : 0;
-  $("#pbBody").innerHTML = `<p class="pb-msg">Langkah 1 / 3 · Pilih tema strip</p><div class="themes" id="pbThemes"></div><p class="th-name" id="pbTn"></p><p class="pb-msg" id="pbTc" style="margin:0 0 8px"></p><div class="dots" id="pbTd">${T.map(() => "<i></i>").join("")}</div>
-   <div class="pb-wide"><button class="btn gold" id="pbPick" style="width:100%">PILIH TEMA INI ›</button></div>`;
-  const box = $("#pbThemes"); T.forEach((t, i) => { const c = renderStrip(t, .3, []); c.dataset.i = i; c.onclick = () => c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); box.appendChild(c) });
-  const pick = () => { const r = box.getBoundingClientRect(), mid = r.left + r.width / 2; let best = 0, bd = 1e9; $$("canvas", box).forEach((c, i) => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = i } }); PB.theme = best; $$("canvas", box).forEach((c, i) => c.classList.toggle("on", i === best)); $$("#pbTd i").forEach((d, i) => d.classList.toggle("on", i === best)); $("#pbTn").textContent = T[best].name; $("#pbTc").textContent = nShots(T[best]) + " gambar" };
+  pbHead(T("pbTheme"), 1);
+  try { await Promise.all(["400 90px 'Great Vibes'", "600 26px 'Cormorant Garamond'", "italic 500 24px 'Cormorant Garamond'", "700 36px 'Cormorant Garamond'", "600 24px Montserrat", "500 26px Montserrat", "400 62px 'UnifrakturMaguntia'", "400 78px 'Pinyon Script'", "400 48px 'Courier Prime'", "400 60px 'Playfair Display'", "italic 400 60px 'Playfair Display'", "700 60px 'Playfair Display'", "400 60px 'Bodoni Moda'", "italic 400 60px 'Bodoni Moda'", "400 40px Cinzel", "400 60px Allison", "400 60px 'Monsieur La Doulaise'", "700 40px Quicksand", "600 60px 'Bodoni Moda'", "500 40px Montserrat", "400 60px 'Mrs Saint Delafield'", "300 40px Oswald", "700 40px 'Amatic SC'", "400 40px Caveat", "500 40px Caveat", "400 40px Satisfy", "500 40px 'Josefin Sans'", "700 40px 'Josefin Sans'", "300 60px 'Cormorant Garamond'"].map(f => document.fonts.load(f))) } catch (e) {}
+  const TH = themes(), prev = PB.t ? Math.max(0, TH.indexOf(PB.t)) : 0;
+  $("#pbBody").innerHTML = `<p class="pb-msg">${T(PB.mode === "story" ? "stStep1" : "pbStep1")}</p><div class="themes" id="pbThemes"></div><p class="th-name" id="pbTn"></p><p class="pb-msg" id="pbTc" style="margin:0 0 8px"></p><div class="dots" id="pbTd">${TH.map(() => "<i></i>").join("")}</div>
+   <div class="pb-wide"><button class="btn gold" id="pbPick" style="width:100%">${T(PB.mode === "story" ? "stCam" : "pbPick")}</button>${PB.mode === "story" ? `<button class="btn ghost" id="stPick" style="width:100%;margin-top:10px">${T("stGal")}</button>` : ""}</div>`;
+  const box = $("#pbThemes"), BW = box.clientWidth || innerWidth, BH = Math.max(240, (box.clientHeight || innerHeight * .55) - 20), dpr = Math.min(2, devicePixelRatio || 1);
+  const SZ = TH.map(t => { const a = (t.W || 600) / (t.H || 1800), w = Math.min(BW * .74, BH * a, 520); return [w, w / a] });
+  box.style.paddingLeft = (BW - SZ[0][0]) / 2 + "px"; box.style.paddingRight = (BW - SZ[SZ.length - 1][0]) / 2 + "px";
+  TH.forEach((t, i) => { const [w, h] = SZ[i], c = renderStrip(t, Math.min(1, w * dpr / (t.W || 600)), []); c.style.width = w + "px"; c.style.height = h + "px"; c.dataset.i = i; c.onclick = () => c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); box.appendChild(c) });
+  const pick = () => { const r = box.getBoundingClientRect(), mid = r.left + r.width / 2; let best = 0, bd = 1e9; $$("canvas", box).forEach((c, i) => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = i } }); PB.theme = best; $$("canvas", box).forEach((c, i) => c.classList.toggle("on", i === best)); $$("#pbTd i").forEach((d, i) => d.classList.toggle("on", i === best)); $("#pbTn").textContent = TH[best].name; $("#pbTc").textContent = T("pbNPhotos", nShots(TH[best])) };
   box.addEventListener("scroll", () => requestAnimationFrame(pick), { passive: true });
   if (prev) setTimeout(() => { const c = $$("canvas", box)[prev]; if (c) c.scrollIntoView({ inline: "center", block: "nearest" }); pick() }, 30); else pick();
+  if ($("#stPick")) $("#stPick").onclick = () => { PB.t = TH[PB.theme]; PB.shots = [null]; $("#stFile").click() };
   $("#pbPick").onclick = () => {
-    const t = T[PB.theme], n = nShots(t);
+    const t = TH[PB.theme], n = nShots(t);
     if (PB.t !== t || PB.shots.length !== n) { PB.shots = Array.from({ length: n }, (_, i) => PB.shots[i] || null) }
     if (PB.t && PB.t !== t) { const a0 = (PB.t.rects || DEFR)[0], a1 = (t.rects || DEFR)[0]; if (Math.abs(a0[2] / a0[3] - a1[2] / a1[3]) > .05) PB.shots = PB.shots.map(() => null) }
     PB.t = t; PB.cur = Math.max(0, PB.shots.findIndex(s => !s)); pbStep1();
   };
 }
 async function pbStep3(t) {
-  pbHead("MENCETAK…", 3);
+  pbHead(T("pbPrinting"), 3);
   const strip = renderStrip(t, 1); PB.strip = strip;
   const view = renderStrip(t, 1); view.style.cssText = "";
-  $("#pbBody").innerHTML = `<div class="printer top" id="pbPr"></div><p class="pb-msg" id="pbSt">Mencetak…</p>
-   <div class="pb-wide" id="pbAfter" hidden><button class="btn gold" id="pbShare" style="width:100%">KONGSI / SIMPAN</button><button class="btn ghost" id="pbGal" style="width:100%;margin-top:10px">LIHAT DI GALERI</button></div>`;
+  $("#pbBody").innerHTML = `<div class="printer top" id="pbPr"></div><p class="pb-msg" id="pbSt">${T("pbPrintingS")}</p>
+   <div class="pb-wide" id="pbAfter" hidden><button class="btn gold" id="pbShare" style="width:100%">${T("pbShare")}</button><button class="btn ghost" id="pbGal" style="width:100%;margin-top:10px">${T("pbSeeGal")}</button></div>`;
   $("#pbPr").appendChild(view); $("#pbPr").style.height = (200 * view.height / view.width) + "px";
   const blob = await new Promise(r => strip.toBlob(r, "image/jpeg", .92));
   const up = uploadOne(blob, "photobooth.jpg", "image/jpeg", "strip", "").then(() => true).catch(err => { console.log(err); return false });
   const [ok] = await Promise.all([up, sleep(3000)]);
-  pbHead("SIAP", 3); $("#pbPr").classList.remove("top");
-  $("#pbSt").textContent = ok ? "Strip siap dicetak & dimasukkan ke galeri" : "Strip siap, tetapi gagal dihantar ke galeri";
+  pbHead(T("pbDone"), 3); $("#pbPr").classList.remove("top");
+  $("#pbSt").textContent = ok ? T("pbOk") : T("pbBad");
   $("#pbAfter").hidden = false;
-  if (!ok) { $("#pbGal").textContent = "CUBA HANTAR SEMULA"; $("#pbGal").onclick = async () => { $("#pbGal").disabled = true; try { await uploadOne(blob, "photobooth.jpg", "image/jpeg", "strip", ""); toast("Berjaya dihantar ke galeri"); gotoStrips() } catch (e) { toast("Masih gagal. Semak internet.") } $("#pbGal").disabled = false } }
+  if (!ok) { $("#pbGal").textContent = T("pbRetry"); $("#pbGal").onclick = async () => { $("#pbGal").disabled = true; try { await uploadOne(blob, "photobooth.jpg", "image/jpeg", "strip", ""); toast(T("tSentGal")); gotoStrips() } catch (e) { toast(T("tStillFail")) } $("#pbGal").disabled = false } }
   else $("#pbGal").onclick = gotoStrips;
   $("#pbShare").onclick = async () => {
     const file = new File([blob], "photobooth-syazwan-nazura.jpg", { type: "image/jpeg" });
@@ -1194,7 +3270,37 @@ async function pbStep3(t) {
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
   };
 }
-function gotoStrips() { closeBooth(); TAB = "strip"; $$(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === "strip")); $$("#nav button")[0].click(); renderGrid(); setTimeout(() => $(".tabs").scrollIntoView({ behavior: "smooth" }), 100) }
+
+/* ---------- IG Story: one photo → 9:16 story → share to Instagram ---------- */
+$("#stFile").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  const im = await loadImg(URL.createObjectURL(f)); if (!im) { toast(T("tBadImg")); return }
+  PB.shots = [grab(im, im.naturalWidth, im.naturalHeight, false, 1080 / 1920)]; stDone(PB.t);
+};
+async function stDone(t) {
+  stopCam(); pbHead(TOP(), 3);
+  const c = renderStrip(t, 1, PB.shots), blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92));
+  const file = new File([blob], "story-syazwan-nazura.jpg", { type: "image/jpeg" }), url = URL.createObjectURL(blob);
+  $("#pbBody").innerHTML = `<img src="${url}" alt="" style="width:min(62vw,300px);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);margin-top:6px">
+   <p class="pb-msg">${T("stHint")}</p>
+   <div class="pb-wide"><button class="btn gold" id="stShare" style="width:100%">${T("stShare")}</button>
+   <div class="pb-done" style="width:100%"><button class="btn ghost" id="stSave">${T("stSave")}</button><button class="btn ghost" id="stGalUp">${T("stToGal")}</button></div>
+   <button class="lnk" id="stAgain" style="margin-top:12px">${T("stAgain")}</button></div>`;
+  const save = () => { const a = document.createElement("a"); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove() };
+  $("#stShare").onclick = async () => {
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return } } catch (e) { if (e && e.name === "AbortError") return }
+    save(); toast(T("stSaved"));
+  };
+  $("#stSave").onclick = () => { save(); toast(T("stSaved")) };
+  $("#stGalUp").onclick = async () => {
+    if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return }
+    const b = $("#stGalUp"); b.disabled = true; b.textContent = T("sending");
+    try { await uploadOne(blob, "ig-story.jpg", "image/jpeg", "photo", ""); b.textContent = "✓"; toast(T("tSentGal")) }
+    catch (e) { b.disabled = false; b.textContent = T("stToGal"); toast(T("tSendFail")) }
+  };
+  $("#stAgain").onclick = () => { PB.shots = [null]; pbChoose() };
+}
+function gotoStrips() { closeBooth(); FIL = "strip"; setView("semua"); renderChips(); renderGrid(); setTimeout(() => $(".chips").scrollIntoView({ behavior: "smooth" }), 100) }
 
 boot();
 </script>
