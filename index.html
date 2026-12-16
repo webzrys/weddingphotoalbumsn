@@ -2211,14 +2211,14 @@ function qrCard1(url, k = 1) {
   qcSprig(x, [[130, 330], [150, 240], [210, 180], [300, 150]], 71); qcSprig(x, [[W - 130, 330], [W - 150, 240], [W - 210, 180], [W - 300, 150]], 72);
   qcSprig(x, [[130, H - 330], [150, H - 240], [210, H - 180], [300, H - 150]], 73); qcSprig(x, [[W - 130, H - 330], [W - 150, H - 240], [W - 210, H - 180], [W - 300, H - 150]], 74);
   qcMono(x, W / 2, 205, 120);
-  x.fillStyle = QC.ink; x.textAlign = "center"; x.font = "italic 500 112px 'Cormorant Garamond'"; x.fillText("Snap it,", W / 2 - 40, 395);
-  x.fillStyle = QC.acc; x.font = "400 150px 'Great Vibes'"; x.fillText("Share it", W / 2 + 40, 520);
+  x.fillStyle = QC.ink; sp(x, "SNAP IT · SHARE IT", W / 2, 430, "400 92px Italiana", 12, 1000);
+  sp(x, "CAPTURE THE MOMENT", W / 2, 505, "300 36px 'Cormorant Garamond'", 12, 800);
   qcQR(x, url, W / 2, 620, 520);
-  x.fillStyle = QC.ink; sp(x, "SCAN TO UPLOAD YOUR PHOTOS", W / 2, 1255, "400 34px Cinzel", 7, 900);
+  x.fillStyle = QC.ink; sp(x, "SCAN TO UPLOAD YOUR PHOTOS", W / 2, 1255, "400 41px 'Cormorant Garamond'", 7, 900);
   qcDivider(x, W / 2, 1320, 380);
   namesLineAt(x, W / 2, 1425, 600, QC.ink, "center");
-  x.fillStyle = QC.ink; sp(x, "29 · 08 · 2027", W / 2, 1545, "400 37px Cinzel", 8);
-  x.fillStyle = QC.mid; sp(x, "ARCUM TENT · KUCHING", W / 2, 1600, "400 22px Cinzel", 8);
+  x.fillStyle = QC.ink; sp(x, "29 · 08 · 2027", W / 2, 1545, "400 44px 'Cormorant Garamond'", 8);
+  x.fillStyle = QC.mid; sp(x, "ARCUM TENT · KUCHING", W / 2, 1600, "400 26px 'Cormorant Garamond'", 8);
   return c;
 }
 /* card 2: "Scan the QR and be our photographer" (99 × 210 mm) */
@@ -2228,14 +2228,14 @@ function qrCard2(url) {
   const ax = 150, aw = W - 300, at = 230, ab = H - 230, rr = aw / 2;
   x.strokeStyle = QC.line; x.lineWidth = 2; x.beginPath(); x.moveTo(ax, ab); x.lineTo(ax, at + rr); x.arc(W / 2, at + rr, rr, Math.PI, 0); x.lineTo(ax + aw, ab); x.closePath(); x.stroke();
   qcMono(x, W / 2, 400, 150);
-  x.fillStyle = QC.acc; x.textAlign = "center"; x.font = "400 150px 'Great Vibes'"; x.fillText("Scan the QR", W / 2, 690);
-  x.fillStyle = QC.ink; sp(x, "AND BE OUR PHOTOGRAPHER", W / 2, 790, "400 37px Cinzel", 8, 820);
+  x.fillStyle = QC.ink; sp(x, "SCAN THE QR", W / 2, 670, "400 124px Italiana", 14, 840);
+  x.fillStyle = QC.ink; sp(x, "AND BE OUR PHOTOGRAPHER", W / 2, 790, "300 46px 'Cormorant Garamond'", 8, 820);
   qcDivider(x, W / 2, 860, 360);
   qcQR(x, url, W / 2, 960, 560);
-  x.fillStyle = QC.mid; sp(x, "THE WEDDING OF", W / 2, 1720, "400 29px Cinzel", 10);
+  x.fillStyle = QC.mid; sp(x, "THE WEDDING OF", W / 2, 1720, "400 35px 'Cormorant Garamond'", 10);
   namesLineAt(x, W / 2, 1840, 720, QC.ink, "center");
-  x.fillStyle = QC.ink; sp(x, "29 · 08 · 2027", W / 2, 1985, "400 40px Cinzel", 8);
-  x.fillStyle = QC.mid; sp(x, "ARCUM TENT · KUCHING", W / 2, 2045, "400 24px Cinzel", 8);
+  x.fillStyle = QC.ink; sp(x, "29 · 08 · 2027", W / 2, 1985, "400 48px 'Cormorant Garamond'", 8);
+  x.fillStyle = QC.mid; sp(x, "ARCUM TENT · KUCHING", W / 2, 2045, "400 29px 'Cormorant Garamond'", 8);
   qcSprig(x, [[W / 2 - 20, ab - 40], [W / 2 - 120, ab - 90], [W / 2 - 230, ab - 80], [W / 2 - 330, ab - 140]], 75, 7);
   qcSprig(x, [[W / 2 + 20, ab - 40], [W / 2 + 120, ab - 90], [W / 2 + 230, ab - 80], [W / 2 + 330, ab - 140]], 76, 7);
   flower(x, W / 2, ab - 46, 22, { line: QC.mid, lw: 2.2, core: QC.mid, n: 6, w: .55 });
@@ -2260,7 +2260,7 @@ const QRC = {};
 const qrLinkDefault = () => { try { return location.origin + location.pathname } catch (e) { return "" } };
 async function qrPaint() {
   const url = $("#qrUrl").value.trim() || qrLinkDefault();
-  try { await Promise.all(["400 60px Cinzel", "400 60px 'Great Vibes'", "italic 500 60px 'Cormorant Garamond'", "400 60px 'Pinyon Script'"].map(f => document.fonts.load(f))) } catch (e) {}
+  try { await Promise.all(["400 60px Cinzel", "400 60px 'Great Vibes'", "italic 500 60px 'Cormorant Garamond'", "400 60px 'Pinyon Script'", "400 60px Italiana", "400 60px 'Cormorant Garamond'"].map(f => document.fonts.load(f))) } catch (e) {}
   QRC[1] = qrCard1(url); QRC[2] = qrCard2(url);
   [1, 2].forEach(k => { const p = $("#qrP" + k); p.replaceChildren(QRC[k]) });
 }
