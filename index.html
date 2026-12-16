@@ -178,7 +178,8 @@ textarea.inp{resize:vertical;min-height:90px;line-height:1.5}
 .pb-steps{display:flex;gap:6px;justify-content:center;margin-top:6px}.pb-steps i{width:5px;height:5px;border-radius:50%;background:rgba(234,223,202,.3)}.pb-steps i.on{background:var(--gold)}
 .pb-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 16px calc(16px + env(safe-area-inset-bottom));min-height:0;overflow:auto}
 .pb-cam{position:relative;width:min(100%,520px);aspect-ratio:4/3;background:#000;border-radius:6px;overflow:hidden;margin-top:8px;flex:none}
-.pb-cam video{width:100%;height:100%;object-fit:cover}
+.pb-cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.pb-cam canvas#pbLive{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
 .pb-cam.mir video{transform:scaleX(-1)}
 .pb-cd{position:absolute;inset:0;display:grid;place-items:center;font:400 130px 'Great Vibes',cursive;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);pointer-events:none}
 .pb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.pb-flash.go{animation:flash .45s ease}
@@ -344,7 +345,6 @@ html,body:not(.gal){background:#fffcfc}
 .lsl input{width:100%;accent-color:#6b1420}.lsl output{text-align:right;color:#9a6a70;font-variant-numeric:tabular-nums}
 .lck{display:flex;align-items:center;gap:10px;font:500 14px 'Jost',sans-serif;color:#3d0a10;margin:12px 0 4px}.lck input{width:20px;height:20px;accent-color:#6b1420}
 #lookOv .sub{font-size:12px;margin:6px 0 12px}
-.kadm a+a{margin-left:10px}
 #qrOv .sheet{max-width:640px;margin-left:auto;margin-right:auto;width:100%;max-height:92vh;overflow:auto}
 .qrl{display:block;font:500 13px 'Jost',sans-serif;margin:10px 0 12px}.qrl .inp{margin-top:6px;font-size:14px}
 .qrg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.qrg figure{margin:0;display:flex;flex-direction:column;gap:8px}
@@ -353,7 +353,7 @@ html,body:not(.gal){background:#fffcfc}
 #pinOv .sheet{max-width:640px;margin-left:auto;margin-right:auto;width:100%}
 #pinOv .inp{text-align:center;letter-spacing:.4em;font-size:20px}
 .perr{min-height:1.2em;margin:8px 0;font-size:13px;color:#b3261e;text-align:center}
-#viewer .dlb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:#fff;flex:none;text-decoration:none}
+#viewer .dlb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:#fff;flex:none;text-decoration:none;background:none;cursor:pointer;padding:0}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;background:var(--gold);color:var(--bg);font-weight:600;font-size:13px;padding:.6em 1.2em;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.4);max-width:90vw;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.printer canvas{transform:none}}
 
@@ -382,6 +382,80 @@ body.gal .sheet{border-radius:10px 10px 0 0}
 .env-back{background:#5a0f19;box-shadow:0 18px 40px rgba(74,10,18,.25)}
 .letter{background:linear-gradient(180deg,#ffffff,#fbf3f4)}
 .seal.mono{background:radial-gradient(circle at 35% 30%,#a8485a,#4a0a12 75%);border:1.5px solid #fff;box-shadow:0 0 0 3px rgba(107,20,32,.18),0 6px 14px rgba(74,10,18,.35)}
+
+/* IG Story camera */
+#sc{background:#0c0204;color:#fff}
+.sc-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+.sc-top b{font:600 16px 'Jost',sans-serif;letter-spacing:.02em}
+.sc-top .x,.sc-flip{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font-size:16px;cursor:pointer}
+.sc-view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.sc-box{position:relative;border-radius:22px;overflow:hidden;background:#111;flex:none}
+.sc-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.sc-box canvas,.sc-box img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.sc-err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-size:14px;line-height:1.6;background:rgba(0,0,0,.6)}
+.sc-bot{flex:none;padding:6px 0 calc(10px + env(safe-area-inset-bottom))}
+.sc-name{margin:0 0 8px;text-align:center;font:600 13px 'Jost',sans-serif;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.7);min-height:18px}
+.sc-railw{position:relative;height:96px}
+.sc-rail{display:flex;gap:14px;align-items:center;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc(50% - 32px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sc-rail::-webkit-scrollbar{display:none}
+.sc-it{flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;border:0;padding:0;background:#2a0a0f;scroll-snap-align:center;cursor:pointer;transform:scale(.82);transition:transform .2s;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.sc-it canvas{width:100%;height:100%;display:block}
+.sc-it.on{transform:scale(1)}
+.sc-ring{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:4px solid #fff;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.sc-row{display:flex;align-items:center;justify-content:space-between;padding:8px 22px 0}
+.sc-gal{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}
+.sc-mode{font:600 12px 'Jost',sans-serif;letter-spacing:.14em;color:#f3c9cf}
+.sc-after{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));width:min(100%,520px);margin:0 auto}
+.sc-in{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);color:#fff;font:400 15px 'Jost',sans-serif;padding:10px 2px;outline:none}
+.sc-in::placeholder{color:rgba(255,255,255,.5)}
+.sc-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.sc-b{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:14px 12px;font:500 15px 'Jost',sans-serif;cursor:pointer}
+.sc-b.gold{background:#f3c9cf;border-color:#f3c9cf;color:#4a0a12}
+.sc-b.wide{width:100%}
+.sc-lnk{background:none;border:0;color:#fff;font:500 14px 'Jost',sans-serif;padding:6px;cursor:pointer;opacity:.9}.sc-lnk.dim{opacity:.6}
+.sc-prog{width:100%;padding:6px 2px}
+.sc-pt{display:flex;justify-content:space-between;font:400 14px 'Jost',sans-serif;opacity:.9;margin-bottom:8px}
+.sc-bar{height:5px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}.sc-bar i{display:block;height:100%;width:0;background:#f3c9cf;transition:width .2s}
+.sc-ok{display:flex;align-items:center;gap:12px;width:100%;padding:4px 2px 6px}
+.sc-ok i{flex:none;width:32px;height:32px;border-radius:50%;background:#3aa65a;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.sc-ok b{display:block;font:600 15px 'Jost',sans-serif}.sc-ok small{display:block;font:400 12px 'Jost',sans-serif;opacity:.7;margin-top:2px}
+/* frames manager */
+#frOv .sheet{max-width:640px;margin-left:auto;margin-right:auto;width:100%;max-height:92vh}
+.fr-list{max-height:44vh;overflow:auto;border:1px solid #f0dfe2;border-radius:10px;margin:6px 0 10px}
+.fr-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #f3e6e8}.fr-row:last-child{border-bottom:0}
+.fr-th{flex:none;width:56px;height:56px;display:grid;place-items:center;background:#faf3f4;border-radius:6px;overflow:hidden}.fr-th canvas{max-width:56px;max-height:56px;display:block}
+.fr-nm{flex:1;min-width:0;font:500 14px 'Jost',sans-serif;color:#4a0a12;overflow:hidden;text-overflow:ellipsis}.fr-nm small{display:block;font-size:11px;color:#9a6a70;font-weight:400}
+.fr-ic{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid #e8d2d5;background:#fff;color:#6b1420;font-size:16px;cursor:pointer}.fr-ic[disabled]{opacity:.3}.fr-ic.del{color:#b3261e}
+.fr-add{display:flex;flex-direction:column;gap:0}
+.fr-h{font:600 12px 'Jost',sans-serif;letter-spacing:.1em;color:#9a6a70;margin:14px 0 4px;text-transform:uppercase}
+.fr-row.gone .fr-nm{opacity:.6}.fr-res{width:auto!important;margin:0!important;padding:8px 14px!important;font-size:12px!important}
+
+/* gallery closed */
+#shutOv{z-index:95;background:#fffafa;color:#4a0a12;align-items:center;justify-content:center;text-align:center;padding:24px}
+.shut{max-width:420px;display:flex;flex-direction:column;align-items:center}
+.shut-n img{width:min(40vw,150px);display:block;margin:0 auto 18px;filter:brightness(0) saturate(100%) invert(9%) sepia(46%) saturate(4170%) hue-rotate(338deg) brightness(92%)}
+.shut-f{font:400 44px 'Great Vibes',cursive;margin:0 0 12px}
+.shut h2{font:500 30px 'Cormorant Garamond',serif;margin:0 0 10px;letter-spacing:.02em}
+.shut p{font:400 15px/1.6 'Jost',sans-serif;margin:0 0 6px;color:#7a3a44}
+.shut-w{font-size:13px!important;color:#a8485a!important}
+.shut-a{margin-top:28px;background:none;border:0;color:#a8485a;font:500 12px 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;cursor:pointer}
+#clOv .sheet{max-width:640px;margin-left:auto;margin-right:auto;width:100%}
+.cl-now{font:500 14px 'Jost',sans-serif;color:#6b1420;margin:4px 0 10px}
+#clAt{width:100%;font-size:16px}
+.adm-cl{display:block;font-size:11px;opacity:.85;margin-top:4px}
+
+/* Mod Pengantin panel */
+.adm{margin:12px 14px 0;padding:16px;border-radius:14px;background:linear-gradient(150deg,#5a0f1b,#33060c);color:#f6e6e9;box-shadow:0 8px 24px rgba(74,10,18,.18)}
+.adm-h{display:flex;align-items:center;gap:12px}
+.adm-cr{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:21px}
+.adm-t{flex:1;min-width:0}.adm-t b{display:block;font:600 17px 'Jost',sans-serif;letter-spacing:.01em}.adm-t small{display:block;font:400 12.5px/1.4 'Jost',sans-serif;opacity:.75;margin-top:2px}
+.adm-on{flex:none;font:600 10px 'Jost',sans-serif;letter-spacing:.14em;padding:5px 9px;border-radius:999px;background:rgba(243,201,207,.16);color:#f3c9cf}
+.adm-cl{margin:12px 0 0;padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.08);font:500 12.5px 'Jost',sans-serif;color:#f3c9cf}.adm-cl:empty{display:none}
+.adm-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+#admBanner .adm-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:13px 6px 11px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;cursor:pointer;text-align:center;transition:background .15s}
+#admBanner .adm-b:active{background:rgba(255,255,255,.16)}
+#admBanner .adm-b svg{color:#f3c9cf}#admBanner .adm-b span{font:500 12.5px/1.2 'Jost',sans-serif}
+#admBanner .adm-b.out{background:transparent;border-style:dashed;border-color:rgba(255,255,255,.22)}#admBanner .adm-b.out svg{color:#fff;opacity:.75}
 </style>
 </head>
 <body class="noart">
@@ -432,7 +506,11 @@ body.gal .sheet{border-radius:10px 10px 0 0}
   <button class="kic dark" id="kDl" aria-label="Muat turun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
  </div>
 
- <div id="admBanner" class="banner kadm" hidden>👑 <span data-th="admTxt"><b>Mod Pengantin</b> aktif: anda boleh padam &amp; edit semua gambar dan ucapan.</span> <a id="admLook" data-t="admLook">Tetapan nama</a><a id="admQr" data-t="admQr">Kad QR</a><a id="admPin" data-t="admPin">Tukar PIN</a><a id="admOut" data-t="logout">Keluar</a></div>
+ <div id="admBanner" class="adm" hidden>
+  <div class="adm-h"><span class="adm-cr">👑</span><div class="adm-t"><b data-t="admT">Mod Pengantin</b><small data-t="admS">Anda boleh padam &amp; edit semua gambar dan ucapan</small></div><span class="adm-on" data-t="admOn">AKTIF</span></div>
+  <p id="admCl" class="adm-cl"></p>
+  <div class="adm-g"><a id="admLook" class="adm-b" role="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-14 5 14M6 14h6"/><path d="M15 19c0-2 1.5-3 3-3s3 1 3 3v-5"/></svg><span data-t="admLook">Tetapan nama</span></a><a id="admFr" class="adm-b" role="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><rect x="7" y="7" width="10" height="10"/><path d="M7 15l3-3 2 2 2-2 3 3"/></svg><span data-t="admFr">Bingkai</span></a><a id="admQr" class="adm-b" role="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6"/><rect x="14.5" y="3.5" width="6" height="6"/><rect x="3.5" y="14.5" width="6" height="6"/><path d="M14.5 14.5h2.5v2.5M20.5 14.5v6h-3M14.5 20.5v-2"/></svg><span data-t="admQr">Kad QR</span></a><a id="admClose" class="adm-b" role="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><rect x="10" y="13" width="4" height="4" rx=".8"/></svg><span data-t="admClose">Tarikh tutup</span></a><a id="admPin" class="adm-b" role="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><span data-t="admPin">Tukar PIN</span></a><a id="admOut" class="adm-b out" role="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg><span data-t="logout">Keluar</span></a></div>
+ </div>
  <div id="cfgBanner" class="banner kcfg" hidden data-th="cfgTxt">Belum disambungkan ke Google Drive: isi <b>SCRIPT_URL</b> dalam fail ini.</div>
 
  <div class="hi"><h2>Hai, <span class="meName"></span>!</h2><p data-t="hiSub">Jom kongsi gambar &amp; kenangan bersama pengantin.</p><a id="chg1">Bukan <span class="meName"></span>? Tukar nama</a></div>
@@ -504,6 +582,30 @@ body.gal .sheet{border-radius:10px 10px 0 0}
 </div>
 
 <!-- Mod Pengantin: PIN (log in / create / change) -->
+
+<!-- Gallery closed (guests) -->
+<div class="ov" id="shutOv" hidden>
+ <div class="shut">
+  <div class="shut-n"><img src="nama.png" alt="Syazwan &amp; Nazura" onerror="this.outerHTML='<p class=\'shut-f\'>Syazwan &amp; Nazura</p>'"></div>
+  <h2 data-t="shutT">Galeri telah ditutup</h2>
+  <p data-t="shutS">Terima kasih kerana meraikan hari bahagia kami dan berkongsi kenangan bersama.</p>
+  <p class="shut-w" id="shutWhen"></p>
+  <button class="shut-a" id="shutAdm" data-t="shutAdm">Mod Pengantin</button>
+ </div>
+</div>
+
+<!-- Mod Pengantin: closing date -->
+<div class="ov" id="clOv" hidden>
+ <div class="sheet">
+  <h3 data-t="clTitle">Tarikh tutup galeri</h3>
+  <p class="sub" data-t="clSub">Selepas tarikh dan masa ini, tetamu tidak boleh melihat, memuat naik atau menulis ucapan lagi. Hanya Mod Pengantin yang masih boleh melihat semuanya.</p>
+  <p class="cl-now" id="clNow"></p>
+  <input class="inp" type="datetime-local" id="clAt">
+  <button class="btn gold" id="clGo" data-t="save">SIMPAN</button>
+  <button class="btn ghost" id="clOpenBtn" data-t="clOpenBtn">BUKA SEMULA (TIADA TARIKH TUTUP)</button>
+  <button class="btn ghost" id="clCancel" data-t="cancel">BATAL</button>
+ </div>
+</div>
 <div class="ov" id="pinOv" hidden>
  <form class="sheet" id="pinF" novalidate>
   <h3 id="pinT"></h3>
@@ -549,6 +651,35 @@ body.gal .sheet{border-radius:10px 10px 0 0}
 </div>
 
 <!-- Photobooth -->
+
+<!-- IG Story camera -->
+<div class="ov" id="sc" hidden>
+ <div class="sc-top"><button class="x" id="scX" aria-label="Tutup">✕</button><b id="scTitle" data-t="scTitle">Kamera</b><button class="sc-flip" id="scFlip" aria-label="Tukar kamera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button></div>
+ <div class="sc-view" id="scView"><div class="sc-box" id="scBox"><video id="scVid" playsinline muted autoplay></video><canvas id="scCv"></canvas><img id="scPrev" alt="" hidden><div class="pb-flash" id="scFlash"></div>
+  <div class="sc-err" id="scErr" hidden><div><span data-t="scCamErr">Kamera tidak dapat dibuka.</span><br><button class="sc-b" id="scErrBtn" style="margin-top:12px" data-t="scPick">Pilih dari galeri telefon</button></div></div></div></div>
+ <div class="sc-bot" id="scBot">
+  <p class="sc-name" id="scName"></p>
+  <div class="sc-railw"><div class="sc-rail" id="scRail"></div><div class="sc-ring"></div></div>
+  <div class="sc-row"><button class="sc-gal" id="scGal" aria-label="Galeri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg></button><span class="sc-mode" data-t="scPhoto">FOTO</span><span style="width:44px"></span></div>
+ </div>
+ <div class="sc-after" id="scAfter" hidden></div>
+ <input id="scFile" type="file" accept="image/*" hidden>
+</div>
+
+<!-- Mod Pengantin: frames -->
+<div class="ov" id="frOv" hidden>
+ <div class="sheet">
+  <h3 data-t="frTitle">Bingkai IG Story &amp; Photobooth</h3>
+  <div class="lseg" id="frSeg"><button class="on" data-k="s">IG Story</button><button data-k="b">Photobooth</button></div>
+  <p class="sub" id="frTip"></p>
+  <div class="fr-list" id="frList"></div>
+  <div class="fr-add"><input class="inp" id="frName" maxlength="40" data-tp="frName" placeholder="Nama bingkai (pilihan)"><button class="btn ghost" id="frUp" data-t="frAdd">+ TAMBAH BINGKAI (PNG)</button></div>
+  <input type="file" id="frIn" accept="image/png,image/webp" hidden>
+  <div id="frGone"></div>
+  <button class="btn gold" id="frGo" data-t="save">SIMPAN</button>
+  <button class="btn ghost" id="frCancel" data-t="cancel">BATAL</button>
+ </div>
+</div>
 <div class="ov" id="booth" hidden>
  <div class="ov-top"><button class="x" id="pbX" aria-label="Tutup">✕</button><div><div id="pbTitle">PHOTOBOOTH</div><div class="pb-steps" id="pbDots"><i></i><i></i><i></i></div></div><span style="width:38px"></span></div>
  <div class="pb-body" id="pbBody"></div>
@@ -561,7 +692,7 @@ body.gal .sheet{border-radius:10px 10px 0 0}
    CONFIG — edit these
    ===================================================================== */
 const CFG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyuTWEH1Tjy6AxIz6GUQGmIcL-hc8PlLR7aYuV9xTkCEAcMuSRKHH7OKIM7JotrtJsj/exec",   // 👉 your Apps Script Web App link (ends with /exec)
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxFvqX2dvr5OORjOC_Oiz_xZDSp3DiZkctBEIbJvvInBH47lK74p1uUoXWTuWOV10Hy/exec",   // 👉 your Apps Script Web App link (ends with /exec)
   CARD_URL: "",     // optional: link to the invitation card
   COUPLE: "Syazwan & Nazura",
   STRIP_DATE: "29 · 08 · 2027",
@@ -599,7 +730,7 @@ const L = {
   delQ: w => `Padam ${w}?`, editWish: "Edit ucapan", capFor: w => `Ucapan untuk ${w} ini`,
   delWishQ: "Ucapan ini akan dibuang dari senarai.", delPostQ: (w, c) => `${w[0].toUpperCase() + w.slice(1)} ini akan dibuang dari galeri${c ? " bersama ucapannya" : ""}.`,
   capPh2: "Tulis ucapan (boleh dibiarkan kosong)", yesDel: "YA, PADAM", save: "SIMPAN", deleting: "MEMADAM…", saving: "MENYIMPAN…",
-  sendN: n => `HANTAR ${n} FAIL`, thanksBtn: "✓ TERIMA KASIH!", nOk: (a, b) => `${a}/${b} BERJAYA`, failRetry: "Gagal · sentuh untuk cuba lagi", stillUp: "Upload masih berjalan. Tutup juga?",
+  sendN: n => `HANTAR ${n} FAIL`, thanksBtn: "✓ TERIMA KASIH!", nOk: (a, b) => `${a}/${b} BERJAYA`, failRetry: "Gagal · sentuh untuk cuba lagi", tooBig: "Terlalu besar", stillUp: "Upload masih berjalan. Tutup juga?",
   tThanks: "Terima kasih! Kenangan anda telah dikongsi.", tWishThanks: "Terima kasih atas ucapan anda 💛", tSendFail: "Gagal menghantar. Semak internet dan cuba lagi.",
   tNoUrl: "SCRIPT_URL belum diisi", tNet: "Tidak dapat disambung. Cuba lagi.", tSaved: "Disimpan ✓", tWishDel: "Ucapan dipadam", tPostDel: "Telah dipadam dari galeri",
   tNoPerm: "Tiada kebenaran. Gambar ini dihantar dari telefon/browser lain.", tFail: "Gagal. Semak internet dan cuba lagi.",
@@ -613,12 +744,13 @@ const L = {
   pbRestart: "Mula semula", pbRestartC: "MULA SEMULA", pbChange: "‹ Tukar tema", pbPrint: "🖨 CETAK",
   pbRetake: "Sentuh gambar untuk ambil semula", pbNextSnap: "Tekan butang untuk snap seterusnya", pbPose: (t, n) => `${t} · ${{ 3: "Tiga", 4: "Empat" }[n] || n} snap — pose sikit!`,
   pbN: (a, b) => `GAMBAR ${a} / ${b}`, pbTaking: (a, b) => `MENGAMBIL ${a} / ${b}`, pbPrinting: "MENCETAK…", pbPrintingS: "Mencetak…", pbDone: "SIAP",
-  pbOk: "Strip siap dicetak & dimasukkan ke galeri", pbBad: "Strip siap, tetapi gagal dihantar ke galeri", pbShare: "KONGSI / SIMPAN", pbSeeGal: "LIHAT DI GALERI", pbRetry: "CUBA HANTAR SEMULA",
+  pbOk: "Strip siap dicetak & dimasukkan ke galeri", pbBad: "Strip siap, tetapi gagal dihantar ke galeri", pbShare: "SIMPAN KE GALERI", pbSeeGal: "LIHAT DI GALERI", pbRetry: "CUBA HANTAR SEMULA",
   tSentGal: "Berjaya dihantar ke galeri", admQr: "Kad QR", qrTitle: "Kad QR untuk meja tetamu", qrSub: "PDF saiz A4. Cetak pada saiz sebenar (100%), kemudian lipat ikut tanda. Tetamu imbas QR untuk terus ke galeri.", qrLink: "Link galeri (QR akan buka link ini)", qrDl: "MUAT TURUN PDF", qrC1: "Snap it, Share it · A4, lipat 2 & gunting (2 keping A5)", qrC2: "Scan the QR · A4, lipat 3 jadi kad berdiri", qrCut: "✂ gunting / lipat di sini", qrFold: "lipat di sini", admPin: "Tukar PIN", pinLogin: "Mod Pengantin", pinLoginS: "Masukkan PIN pengantin.", pinCreate: "Cipta PIN Mod Pengantin", pinCreateS: "Belum ada PIN. Cipta PIN 4 hingga 8 nombor. Jangan kongsi dengan tetamu.",
   pinChange: "Tukar PIN", pinChangeS: "Masukkan PIN baharu 4 hingga 8 nombor.", pinPh: "PIN", pinNew: "PIN baharu", pinAgain: "Ulang PIN", pinEnter: "MASUK",
   pinShort: "PIN mesti 4 hingga 8 nombor.", pinMismatch: "PIN tidak sama. Taip semula.", pinSaved: "PIN baharu disimpan ✓", pinMade: "PIN dicipta. Mod Pengantin aktif 👑", pinLocked: "Terlalu banyak cubaan. Cuba lagi selepas 10 minit.", admLook: "Tetapan nama", lkTitle: "Tetapan nama pengantin", lkEnv: "Sampul", lkHero: "Galeri", lkFile: "TUKAR GAMBAR", lkReset: "GUNA ASAL",
   lkSize: "Saiz", lkX: "Kiri / kanan", lkY: "Atas / bawah", lkTint: "Warnakan ikut tema", lkTip: "Tip: guna gambar PNG berlatar lutsinar (tanpa latar).", lkSaved: "Tetapan nama disimpan ✓", bStory: "IG STORY", stStep1: "Langkah 1 / 3 · Pilih reka bentuk story", stCam: "AMBIL GAMBAR ›", stGal: "PILIH DARI GALERI TELEFON", stNext: "SIAP ›",
-  stHint: "Tekan Kongsi, kemudian pilih Instagram → Story", stShare: "KONGSI KE INSTAGRAM", stSave: "SIMPAN", stToGal: "HANTAR KE GALERI", stAgain: "‹ Buat story lain", stSaved: "Gambar disimpan. Buka Instagram dan pilihnya untuk Story.", tStillFail: "Masih gagal. Semak internet.", tBadImg: "Gambar tidak dapat dibaca"
+  stHint: "Tekan Kongsi, kemudian pilih Instagram → Story", stShare: "KONGSI KE INSTAGRAM", stSave: "SIMPAN KE GALERI", svBtn: "Simpan ke galeri telefon", svHint: "Pilih “Simpan Imej” untuk simpan ke galeri telefon", svDone: "Gambar dimuat turun", svWait: "Sedang menyediakan gambar… cuba sekali lagi", stToGal: "HANTAR KE GALERI", stAgain: "‹ Buat story lain", stSaved: "Gambar disimpan. Buka Instagram dan pilihnya untuk Story.", tStillFail: "Masih gagal. Semak internet.", tBadImg: "Gambar tidak dapat dibaca", admT: "Mod Pengantin", admS: "Anda boleh padam & edit semua gambar dan ucapan", admOn: "AKTIF", admClose: "Tarikh tutup", clTitle: "Tarikh tutup galeri", clSub: "Selepas tarikh dan masa ini, tetamu tidak boleh melihat, memuat naik atau menulis ucapan lagi. Hanya Mod Pengantin yang masih boleh melihat semuanya.", clOpenBtn: "BUKA SEMULA (TIADA TARIKH TUTUP)", clOpen: "Sekarang: galeri dibuka, tiada tarikh tutup.", clUntil: d => "🔒 Galeri akan ditutup pada " + d, clIsShut: "🔒 Galeri sudah ditutup untuk tetamu", clSaved: d => "Galeri akan ditutup pada " + d, clReopened: "Galeri dibuka semula untuk tetamu ✓", clPick: "Pilih tarikh dan masa dahulu", clNowQ: "Tarikh ini sudah lepas. Tutup galeri untuk tetamu sekarang?", shutT: "Galeri telah ditutup", shutS: "Terima kasih kerana meraikan hari bahagia kami dan berkongsi kenangan bersama.", shutWhen: d => "Ditutup pada " + d, shutAdm: "Mod Pengantin", scTitle: "Kamera", scNone: "Tiada", scPhoto: "FOTO", scCap: "Tambah ucapan…", scRetake: "Ambil semula", scUp: "Muat naik", scAgainUp: "Cuba lagi", scUping: "Memuat naik gambar…", scOk: "1 gambar berjaya dimuat naik", scOkS: "Kini dalam galeri majlis", scSave: "Simpan ke galeri telefon", scIg: "Kongsi ke Instagram Story", scSee: "Lihat di galeri", scMore: "Ambil lagi", scOnly: "Simpan ke telefon sahaja (tanpa muat naik)", scFail: "Gagal dimuat naik. Semak internet dan cuba lagi.", scCamErr: "Kamera tidak dapat dibuka.", scPick: "Pilih dari galeri telefon",
+  admFr: "Bingkai", frTitle: "Bingkai IG Story & Photobooth", frTipS: "Susun dengan ↑ ↓, padam dengan 🗑. Bingkai sendiri: PNG lutsinar 1080 × 1920; gambar tetamu berada di bawah bingkai.", frTipB: "Susun dengan ↑ ↓, padam dengan 🗑. Bingkai sendiri: PNG lutsinar; setiap kawasan lutsinar jadi ruang gambar (maksimum 6).", frName: "Nama bingkai (pilihan)", frAdd: "+ TAMBAH BINGKAI (PNG)", frGone: "Dipadam", frRestore: "PULIHKAN", frMine: "Reka sendiri", frHoles: n => n + " ruang gambar", frNoHole: "Tiada kawasan lutsinar dikesan", frNeedPng: "Guna fail PNG (atau WebP) berlatar lutsinar", frSaved: "Bingkai disimpan ✓", frLoading: "Sedang dimuatkan…", frEmpty: "Semua bingkai telah dipadam.", frDelQ: n => "Padam bingkai “" + n + "” terus? Fail akan dibuang."
  },
  en: {
   gallery: "MEMORY GALLERY", introDate: "WEDDING RECEPTION · SUNDAY, 29 AUGUST 2027", tap: "Touch the envelope to open", walima: "WEDDING RECEPTION",
@@ -639,7 +771,7 @@ const L = {
   delQ: w => `Delete ${w}?`, editWish: "Edit wish", capFor: w => `Wish for this ${w}`,
   delWishQ: "This wish will be removed from the list.", delPostQ: (w, c) => `This ${w} will be removed from the gallery${c ? " with its wish" : ""}.`,
   capPh2: "Write a wish (can be left empty)", yesDel: "YES, DELETE", save: "SAVE", deleting: "DELETING…", saving: "SAVING…",
-  sendN: n => `SEND ${n} FILE${n === 1 ? "" : "S"}`, thanksBtn: "✓ THANK YOU!", nOk: (a, b) => `${a}/${b} SENT`, failRetry: "Failed · touch to try again", stillUp: "Upload still running. Close anyway?",
+  sendN: n => `SEND ${n} FILE${n === 1 ? "" : "S"}`, thanksBtn: "✓ THANK YOU!", nOk: (a, b) => `${a}/${b} SENT`, failRetry: "Failed · touch to try again", tooBig: "Too large", stillUp: "Upload still running. Close anyway?",
   tThanks: "Thank you! Your memories have been shared.", tWishThanks: "Thank you for your wishes 💛", tSendFail: "Could not send. Check your internet and try again.",
   tNoUrl: "SCRIPT_URL is not filled in", tNet: "Could not connect. Try again.", tSaved: "Saved ✓", tWishDel: "Wish deleted", tPostDel: "Deleted from the gallery",
   tNoPerm: "Not allowed. This was sent from another phone/browser.", tFail: "Failed. Check your internet and try again.",
@@ -653,12 +785,13 @@ const L = {
   pbRestart: "Start over", pbRestartC: "START OVER", pbChange: "‹ Change theme", pbPrint: "🖨 PRINT",
   pbRetake: "Touch a photo to retake it", pbNextSnap: "Press the button for the next snap", pbPose: (t, n) => `${t} · ${{ 3: "Three", 4: "Four" }[n] || n} snaps — strike a pose!`,
   pbN: (a, b) => `PHOTO ${a} / ${b}`, pbTaking: (a, b) => `TAKING ${a} / ${b}`, pbPrinting: "PRINTING…", pbPrintingS: "Printing…", pbDone: "DONE",
-  pbOk: "Strip printed & added to the gallery", pbBad: "Strip printed, but it could not be sent to the gallery", pbShare: "SHARE / SAVE", pbSeeGal: "SEE IN GALLERY", pbRetry: "TRY SENDING AGAIN",
+  pbOk: "Strip printed & added to the gallery", pbBad: "Strip printed, but it could not be sent to the gallery", pbShare: "SAVE TO PHOTOS", pbSeeGal: "SEE IN GALLERY", pbRetry: "TRY SENDING AGAIN",
   tSentGal: "Sent to the gallery", admQr: "QR cards", qrTitle: "QR cards for guest tables", qrSub: "A4 PDF. Print at actual size (100%), then fold at the marks. Guests scan the QR to open the gallery.", qrLink: "Gallery link (the QR opens this link)", qrDl: "DOWNLOAD PDF", qrC1: "Snap it, Share it · A4, fold in half & cut (2 × A5)", qrC2: "Scan the QR · A4, fold in three to stand", qrCut: "✂ cut / fold here", qrFold: "fold here", admPin: "Change PIN", pinLogin: "Couple mode", pinLoginS: "Enter the couple's PIN.", pinCreate: "Create a couple mode PIN", pinCreateS: "No PIN yet. Create a 4 to 8 digit PIN. Don't share it with guests.",
   pinChange: "Change PIN", pinChangeS: "Enter a new 4 to 8 digit PIN.", pinPh: "PIN", pinNew: "New PIN", pinAgain: "Repeat PIN", pinEnter: "ENTER",
   pinShort: "The PIN must be 4 to 8 digits.", pinMismatch: "The PINs don't match. Type them again.", pinSaved: "New PIN saved ✓", pinMade: "PIN created. Couple mode on 👑", pinLocked: "Too many tries. Try again in 10 minutes.", admLook: "Name settings", lkTitle: "Couple's name settings", lkEnv: "Envelope", lkHero: "Gallery", lkFile: "CHANGE IMAGE", lkReset: "USE ORIGINAL",
   lkSize: "Size", lkX: "Left / right", lkY: "Up / down", lkTint: "Colour to match theme", lkTip: "Tip: use a PNG with a transparent background.", lkSaved: "Name settings saved ✓", bStory: "IG STORY", stStep1: "Step 1 / 3 · Choose a story design", stCam: "TAKE A PHOTO ›", stGal: "CHOOSE FROM PHONE GALLERY", stNext: "DONE ›",
-  stHint: "Tap Share, then choose Instagram → Story", stShare: "SHARE TO INSTAGRAM", stSave: "SAVE", stToGal: "SEND TO GALLERY", stAgain: "‹ Make another story", stSaved: "Photo saved. Open Instagram and pick it for your Story.", tStillFail: "Still failing. Check your internet.", tBadImg: "Could not read the photo"
+  stHint: "Tap Share, then choose Instagram → Story", stShare: "SHARE TO INSTAGRAM", stSave: "SAVE TO PHOTOS", svBtn: "Save to photos", svHint: "Choose “Save Image” to save it to your photos", svDone: "Photo downloaded", svWait: "Getting the photo ready… try again", stToGal: "SEND TO GALLERY", stAgain: "‹ Make another story", stSaved: "Photo saved. Open Instagram and pick it for your Story.", tStillFail: "Still failing. Check your internet.", tBadImg: "Could not read the photo", admT: "Couple mode", admS: "You can delete & edit every photo and wish", admOn: "ON", admClose: "Closing date", clTitle: "Gallery closing date", clSub: "After this date and time, guests can no longer view, upload or write wishes. Only couple mode can still see everything.", clOpenBtn: "REOPEN (NO CLOSING DATE)", clOpen: "Now: the gallery is open, no closing date.", clUntil: d => "🔒 Gallery closes on " + d, clIsShut: "🔒 Gallery is closed to guests", clSaved: d => "The gallery will close on " + d, clReopened: "Gallery reopened for guests ✓", clPick: "Pick a date and time first", clNowQ: "This date has passed. Close the gallery to guests now?", shutT: "The gallery is closed", shutS: "Thank you for celebrating our special day and sharing your memories with us.", shutWhen: d => "Closed on " + d, shutAdm: "Couple mode", scTitle: "Camera", scNone: "None", scPhoto: "PHOTO", scCap: "Add a message…", scRetake: "Retake", scUp: "Upload", scAgainUp: "Try again", scUping: "Uploading photo…", scOk: "1 photo uploaded", scOkS: "Now in the event gallery", scSave: "Save to phone gallery", scIg: "Share to Instagram Story", scSee: "See in gallery", scMore: "Take another", scOnly: "Just save to my phone (don't upload)", scFail: "Upload failed. Check your internet and try again.", scCamErr: "The camera could not open.", scPick: "Choose from phone gallery",
+  admFr: "Frames", frTitle: "IG Story & Photobooth frames", frTipS: "Reorder with ↑ ↓, delete with 🗑. Your own frame: transparent PNG 1080 × 1920; the guest's photo sits under it.", frTipB: "Reorder with ↑ ↓, delete with 🗑. Your own frame: transparent PNG; each transparent area becomes a photo slot (up to 6).", frName: "Frame name (optional)", frAdd: "+ ADD FRAME (PNG)", frGone: "Deleted", frRestore: "RESTORE", frMine: "Your design", frHoles: n => n + " photo slot" + (n > 1 ? "s" : ""), frNoHole: "No transparent area found", frNeedPng: "Use a PNG (or WebP) with a transparent background", frSaved: "Frames saved ✓", frLoading: "Loading…", frEmpty: "All frames have been deleted.", frDelQ: n => "Delete the frame “" + n + "” for good? The file will be removed."
  }
 };
 let LANG = store.get("kk_lang") === "en" ? "en" : "bm";
@@ -798,12 +931,15 @@ const imgTag = (p, w, cls = "") => `<img class="${cls}" ${localThumb[p.f] ? `src
 /* ---------- API ---------- */
 async function api(action, data) {
   if (!CFG.SCRIPT_URL) throw new Error("SCRIPT_URL kosong");
-  const r = await fetch(CFG.SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...data }) });
-  const j = await r.json(); if (!j.ok) throw new Error(j.error || "server"); return j;
+  const r = await fetch(CFG.SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...(PIN ? { pin: PIN } : {}), ...data }) });
+  const j = await r.json(); if (!j.ok) { if (/ditutup/i.test(j.error || "")) { CL.closed = true; applyClosed() } throw new Error(j.error || "server") } return j;
 }
 async function loadFeed() {
   if (!CFG.SCRIPT_URL) return;
-  try { const r = await fetch(CFG.SCRIPT_URL + "?action=feed&_=" + Date.now()); const j = await r.json(); if (j.ok) { FEED = { posts: j.posts || [], wishes: j.wishes || [] }; setLook(j.look); renderAll() } } catch (e) { console.log(e) }
+  try {
+    let j; if (PIN) { j = await api("feed", {}); if (j.admin === false) { PIN = ""; store.set("kk_pin", ""); $("#admBanner").hidden = true } } else { const r = await fetch(CFG.SCRIPT_URL + "?action=feed&_=" + Date.now()); j = await r.json() }
+    if (j.ok) { CL.at = Number(j.closeAt) || 0; CL.closed = !!j.closed; FEED = { posts: j.posts || [], wishes: j.wishes || [] }; setLook(j.look); setFrames(j.frames); applyClosed(); renderAll() }
+  } catch (e) { console.log(e) }
 }
 function putFile(url, blob, mime, onp) {
   return new Promise((res, rej) => {
@@ -833,9 +969,16 @@ function guessType(f) {
 }
 
 /* ---------- Artwork ---------- */
+/* crop a picture to its visible (non-transparent) part, so it centres on the ink, not on the file */
+function trimImg(im) {
+  try { const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let X = 0; X < w; X++) if (d[(y * w + X) * 4 + 3] > 20) { if (X < x0) x0 = X; if (X > x1) x1 = X; if (y < y0) y0 = y; if (y > y1) y1 = y }
+    if (x1 < 0) return im; const o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext("2d").drawImage(c, -x0, -y0); return o } catch (e) { return im }
+}
 const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src });
 async function loadArt() {
   [A.nama, A.atas, A.bawah, A.mono, A.baris] = await Promise.all([loadImg("nama.png"), loadImg("hiasan-atas.jpg"), loadImg("hiasan-bawah.jpg"), loadImg("initial.png"), loadImg("nama-baris.png")]);
+  if (A.mono) A.mono = trimImg(A.mono);
   let barisSrc = A.baris ? "nama-baris.png" : "";
   if (!A.baris && A.nama) { try { A.baris = makeBaris(A.nama); if (A.baris) barisSrc = A.baris.toDataURL("image/png") } catch (e) { A.baris = null } }
   if (barisSrc) { $("#ssNames").outerHTML = `<img class="bimg" src="${barisSrc}" alt="Syazwan &amp; Nazura">`; let heroSrc = barisSrc; try { const bi = A.baris || await loadImg(barisSrc); if (bi) heroSrc = tint(bi, "#4a0a12").toDataURL("image/png") } catch (e) {} A.heroSrc = heroSrc }
@@ -2204,42 +2347,198 @@ function qcQR(x, url, cx, Y, S) {
   [[X - o, Y - o, 1, 1], [X + S + o, Y - o, -1, 1], [X - o, Y + S + o, 1, -1], [X + S + o, Y + S + o, -1, -1]].forEach(([a, b, sx, sy]) => { x.beginPath(); x.moveTo(a, b + sy * L); x.lineTo(a, b); x.lineTo(a + sx * L, b); x.stroke() });
   drawQR(x, url, X, Y, S, QC.ink); qrLogo(x, cx, Y + S / 2, S * .2, QC.acc);
 }
-/* card 1: "Snap it, Share it" (A6) */
+/* ---- botanical card style (cream paper, sage damask arch, hand-drawn wildflowers) ---- */
+const BQ = { paper: "#f7f4ea", panel: "#fcf8fb", band: "#ecdde9", motif: "rgba(146,96,140,.20)", arch: "#cdb0c6", ink: "#1f1a1b", sub: "#4a4440", ol: "#4b4a3c" };
+function bqTile() {
+  if (BQ.tile) return BQ.tile; const S = 120, c = document.createElement("canvas"); c.width = c.height = S; const x = c.getContext("2d");
+  x.strokeStyle = BQ.motif; x.fillStyle = BQ.motif; x.lineWidth = 2.2; x.lineCap = "round";
+  const scroll = (cx, cy, s) => { for (const m of [1, -1]) { x.save(); x.translate(cx, cy); x.scale(m * s, s); x.beginPath(); x.moveTo(0, -30); x.bezierCurveTo(18, -30, 26, -12, 14, -2); x.bezierCurveTo(6, 4, -2, -4, 4, -10); x.stroke(); x.beginPath(); x.moveTo(0, 30); x.bezierCurveTo(22, 30, 34, 8, 22, -6); x.stroke(); x.beginPath(); x.moveTo(0, -30); x.quadraticCurveTo(4, 0, 0, 30); x.stroke(); x.beginPath(); x.ellipse(24, 16, 6, 3, .6, 0, 7); x.fill(); x.restore() } x.beginPath(); x.arc(cx, cy - 38, 3.5, 0, 7); x.fill(); x.beginPath(); x.moveTo(cx, cy + 30); x.lineTo(cx - 6, cy + 40); x.lineTo(cx, cy + 50); x.lineTo(cx + 6, cy + 40); x.closePath(); x.fill() };
+  scroll(S / 2, S / 2, .8); [[0, 0], [S, 0], [0, S], [S, S]].forEach(([a, b]) => scroll(a, b, .45));
+  return BQ.tile = c;
+}
+function bqPaper(x, W, H, ax, aw, at, ab) {
+  x.fillStyle = BQ.band; x.fillRect(0, 0, W, H);
+  x.save(); x.fillStyle = x.createPattern(bqTile(), "repeat"); x.fillRect(0, 0, W, H); x.restore();
+  const rr = aw / 2, arch = () => { x.beginPath(); x.moveTo(ax, ab); x.lineTo(ax, at + rr); x.arc(ax + rr, at + rr, rr, Math.PI, 0); x.lineTo(ax + aw, ab); x.closePath() };
+  x.save(); arch(); x.fillStyle = BQ.panel; x.fill(); x.restore();
+  x.save(); x.strokeStyle = BQ.arch; x.lineWidth = 3; arch(); x.stroke(); x.restore();
+  x.save(); x.translate(ax - 14, 0); x.strokeStyle = BQ.arch; x.lineWidth = 1.5; x.beginPath(); x.moveTo(0, ab); x.lineTo(0, at + rr); x.arc(rr + 14, at + rr, rr + 14, Math.PI, 0); x.lineTo(aw + 28, ab); x.stroke(); x.restore();
+  const r = mkRand(91); for (let i = 0; i < W * H / 900; i++) { x.fillStyle = `rgba(${r() < .5 ? "120,80,110" : "255,255,255"},${.04 + r() * .06})`; x.fillRect(r() * W, r() * H, 2, 2) }
+}
+/* ---- engraved botanical drawing: soft fills, fine hatching, thin tinted edges ---- */
+const bqStroke = (x, w = 1.2, c) => { x.strokeStyle = c || "rgba(60,55,40,.55)"; x.lineWidth = w; x.lineJoin = "round"; x.lineCap = "round"; x.stroke() };
+const dk = (c, t) => mixC(c, "#1d1410", t), lt = (c, t) => mixC(c, "#ffffff", t);
+/* hatch lines inside the current path (call after building the path) */
+function bqHatch(x, col, n, len, wid, al = .35, lw = .9, curve = .25) {
+  x.save(); x.clip(); x.strokeStyle = col; x.globalAlpha = al; x.lineWidth = lw;
+  for (let i = 0; i <= n; i++) { const u = i / n - .5, X = u * wid * 2; x.beginPath(); x.moveTo(X * .2, 0); x.quadraticCurveTo(X * (1 + curve), -len * .5, X * .9, -len * (1.05 - Math.abs(u) * .5)); x.stroke() }
+  x.restore();
+}
+/* one petal pointing up from (0,0): ruffled tip, gradient, hatching on the shadow side */
+function bqPetal(x, len, wid, col, o = {}) {
+  const r = mkRand(o.seed || 7), tip = o.tip || 0, j = () => (r() - .5) * wid * .18;
+  x.beginPath(); x.moveTo(0, 0);
+  x.bezierCurveTo(-wid * .55, -len * .15, -wid * (1.02 + j() / wid), -len * .62, -wid * .55, -len * .9);
+  if (o.ruff) { const k = 5; for (let i = 1; i <= k; i++) { const t = i / k, ax = -wid * .55 + wid * 1.1 * t, ay = -len * (.9 + .1 * Math.sin(t * Math.PI)) - (i % 2 ? len * .04 : 0); x.quadraticCurveTo(ax - wid * .11, ay - len * .05 + j() * .3, ax, ay) } }
+  else x.quadraticCurveTo(tip * wid, -len * 1.08, wid * .55, -len * .9);
+  x.bezierCurveTo(wid * (1.02 + j() / wid), -len * .62, wid * .55, -len * .15, 0, 0); x.closePath();
+  const g = x.createLinearGradient(0, 0, 0, -len); g.addColorStop(0, o.base || dk(col, .3)); g.addColorStop(.35, col); g.addColorStop(.85, lt(col, o.light ?? .28)); g.addColorStop(1, lt(col, (o.light ?? .28) * .6));
+  x.fillStyle = g; x.fill();
+  const s = x.createLinearGradient(-wid, 0, wid, 0); s.addColorStop(0, "rgba(0,0,0,.18)"); s.addColorStop(.45, "rgba(0,0,0,0)"); s.addColorStop(.6, "rgba(255,255,255,.12)"); s.addColorStop(1, "rgba(0,0,0,.08)"); x.fillStyle = s; x.fill();
+  bqHatch(x, dk(col, .55), o.lines || 9, len, wid * .9, o.hal ?? .32, o.hlw || Math.max(.7, len / 110));
+  bqStroke(x, Math.max(.8, len / 90), dk(col, .55));
+}
+function bqStem(x, P, w = 4, c = "#6f8f4c") {
+  x.save(); x.beginPath(); x.moveTo(...P[0]); if (P.length === 4) x.bezierCurveTo(...P[1], ...P[2], ...P[3]); else P.slice(1).forEach(p => x.lineTo(...p)); x.lineCap = "round";
+  x.strokeStyle = dk(c, .35); x.lineWidth = w + 1.4; x.stroke(); x.strokeStyle = c; x.lineWidth = w; x.stroke(); x.strokeStyle = lt(c, .35); x.lineWidth = w * .3; x.globalAlpha = .7; x.stroke(); x.restore();
+}
+function bqLeaf(x, X, Y, len, ang, wd = .2, col = "#6f9a52") {
+  x.save(); x.translate(X, Y); x.rotate(ang); const w = len * wd, r = mkRand(Math.round(len * 13 + X));
+  const bend = (r() - .5) * w * .8;
+  x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(len * .25, -w * 1.05, len * .7, -w * .9 + bend, len, bend * .6); x.bezierCurveTo(len * .7, w * .75 + bend, len * .28, w * .95, 0, 0); x.closePath();
+  const g = x.createLinearGradient(0, -w, 0, w); g.addColorStop(0, lt(col, .22)); g.addColorStop(.5, col); g.addColorStop(1, dk(col, .28)); x.fillStyle = g; x.fill();
+  x.save(); x.clip(); x.strokeStyle = dk(col, .5); x.globalAlpha = .28; x.lineWidth = Math.max(.6, len / 200);
+  for (let i = 1; i < 14; i++) { const t = i / 14; x.beginPath(); x.moveTo(len * t, bend * t * .5); x.quadraticCurveTo(len * (t + .05), w * .5, len * (t + .09), w); x.stroke() }
+  x.globalAlpha = .45; x.strokeStyle = lt(col, .35); for (let i = 1; i < 8; i++) { const t = i / 8; x.beginPath(); x.moveTo(len * t, bend * t * .5); x.quadraticCurveTo(len * (t + .05), -w * .4, len * (t + .1), -w * .8); x.stroke() }
+  x.restore();
+  x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(len * .5, bend * .2, len * .97, bend * .6); x.strokeStyle = lt(col, .3); x.lineWidth = Math.max(1, len / 120); x.stroke();
+  x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(len * .25, -w * 1.05, len * .7, -w * .9 + bend, len, bend * .6); x.bezierCurveTo(len * .7, w * .75 + bend, len * .28, w * .95, 0, 0); bqStroke(x, Math.max(.7, len / 180), dk(col, .5));
+  x.restore();
+}
+function bqAnemone(x, cx, cy, r, rot, col = "#b8327a") {
+  bqStem(x, [[cx, cy], [cx + r * .1, cy + r * .8], [cx - r * .1, cy + r * 1.5], [cx, cy + r * 2.2]], Math.max(3, r / 22));
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.shadowColor = "rgba(40,30,20,.22)"; x.shadowBlur = r * .12; x.shadowOffsetY = r * .04;
+  const n = 5; for (let i = 0; i < n; i++) { x.save(); x.rotate(i / n * Math.PI * 2 + .3); if (i === 0) {} bqPetal(x, r, r * .62, mixC(col, i % 2 ? "#7a1450" : "#d24a90", .12), { ruff: 1, seed: i + 3, lines: 13, light: .35 }); x.shadowColor = "transparent"; x.restore() }
+  x.shadowColor = "transparent";
+  const g = x.createRadialGradient(-r * .05, -r * .05, 0, 0, 0, r * .25); g.addColorStop(0, "#fff3b0"); g.addColorStop(.6, "#eec23c"); g.addColorStop(1, "#b88a1c"); x.beginPath(); x.arc(0, 0, r * .22, 0, 7); x.fillStyle = g; x.fill();
+  x.fillStyle = "#c79a2c"; for (let i = 0; i < 40; i++) { const a = i * 2.4, d = r * .07 * Math.sqrt(i) / 1.6; x.beginPath(); x.arc(Math.cos(a) * d, Math.sin(a) * d, r * .012, 0, 7); x.fill() }
+  x.strokeStyle = "#4a2f14"; x.lineWidth = Math.max(.7, r / 120); for (let i = 0; i < 26; i++) { const a = i / 26 * 6.28, d = r * (.24 + (i % 3) * .03); x.beginPath(); x.moveTo(Math.cos(a) * r * .2, Math.sin(a) * r * .2); x.lineTo(Math.cos(a) * d, Math.sin(a) * d); x.stroke(); x.fillStyle = "#3b2210"; x.beginPath(); x.arc(Math.cos(a) * d, Math.sin(a) * d, r * .018, 0, 7); x.fill() }
+  x.restore();
+}
+function bqStar(x, cx, cy, r, rot) {
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.shadowColor = "rgba(40,40,20,.2)"; x.shadowBlur = r * .12; x.shadowOffsetY = r * .03;
+  for (let i = 0; i < 6; i++) { x.save(); x.rotate(i / 6 * Math.PI * 2 + (i % 2) * .06); bqPetal(x, r * (i % 2 ? .93 : 1), r * .36, "#f4f3ea", { base: "#d9dcc0", light: .6, seed: i + 11, tip: 0, lines: 7, hal: .22 }); x.shadowColor = "transparent"; x.restore() }
+  x.shadowColor = "transparent";
+  const g = x.createRadialGradient(-r * .04, -r * .04, 0, 0, 0, r * .27); g.addColorStop(0, "#a86a14"); g.addColorStop(.45, "#e9b93c"); g.addColorStop(.85, "#f6d870"); g.addColorStop(1, "#f9e7a0"); x.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * 6.28, d = r * (.25 + .02 * Math.sin(i * 1.57)); x.lineTo(Math.cos(a) * d, Math.sin(a) * d) } x.closePath(); x.fillStyle = g; x.fill(); bqStroke(x, .8, "rgba(150,100,20,.6)");
+  x.beginPath(); x.arc(0, 0, r * .17, 0, 7); x.strokeStyle = "rgba(170,110,20,.35)"; x.lineWidth = Math.max(.6, r / 80); x.stroke();
+  x.beginPath(); x.arc(0, 0, r * .09, 0, 7); x.fillStyle = "#8a5a12"; x.fill(); x.restore();
+}
+function bqLily(x, cx, cy, r, rot) {
+  x.save(); x.translate(cx, cy); x.rotate(rot); x.shadowColor = "rgba(40,40,20,.2)"; x.shadowBlur = r * .1; x.shadowOffsetY = r * .03;
+  for (let i = 0; i < 6; i++) { x.save(); x.rotate(i / 6 * Math.PI * 2 + .26 * (i % 2)); bqPetal(x, r * (i % 2 ? .9 : 1), r * .26, "#f7f6ee", { base: "#d6dbb0", light: .7, seed: i + 21, tip: .5, lines: 6, hal: .2 });
+    x.shadowColor = "transparent"; x.strokeStyle = "rgba(210,180,70,.55)"; x.lineWidth = Math.max(1, r / 60); x.beginPath(); x.moveTo(0, -r * .1); x.quadraticCurveTo(r * .04, -r * .45, 0, -r * .75); x.stroke();
+    x.fillStyle = "rgba(170,120,60,.55)"; for (let k = 0; k < 4; k++) { x.beginPath(); x.arc((k % 2 ? 1 : -1) * r * .05, -r * (.18 + k * .08), r * .012, 0, 7); x.fill() } x.restore() }
+  x.shadowColor = "transparent"; x.strokeStyle = "#8c9a4a"; x.lineWidth = Math.max(1, r / 70);
+  for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * .24, L = r * (.5 + (i % 2) * .08); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(Math.cos(a) * L * .5 + r * .03, Math.sin(a) * L * .5, Math.cos(a) * L, Math.sin(a) * L); x.stroke(); x.fillStyle = "#b8742a"; x.beginPath(); x.ellipse(Math.cos(a) * L, Math.sin(a) * L, r * .055, r * .022, a + 1.57, 0, 7); x.fill() }
+  x.restore();
+}
+function bqTulip(x, cx, cy, h, rot, col = "#5e3592") {
+  x.save(); x.translate(cx, cy); x.rotate(rot);
+  bqStem(x, [[0, 0], [h * .05, h * .5], [-h * .04, h * 1.1], [0, h * 1.7]], Math.max(3, h / 22)); bqLeaf(x, 0, h * 1.5, h * 1.1, -1.35, .17, "#7fa35e");
+  x.shadowColor = "rgba(30,20,40,.25)"; x.shadowBlur = h * .08; x.shadowOffsetY = h * .03;
+  x.save(); x.translate(0, -h * .02); bqPetal(x, h * .98, h * .4, dk(col, .28), { seed: 30, tip: 0, lines: 12, light: .1 }); x.restore(); x.shadowColor = "transparent";
+  x.save(); x.translate(-h * .1, 0); x.rotate(-.16); bqPetal(x, h * .92, h * .34, dk(col, .12), { seed: 31, tip: .3, lines: 12, light: .2 }); x.restore();
+  x.save(); x.translate(h * .1, 0); x.rotate(.16); bqPetal(x, h * .92, h * .34, dk(col, .08), { seed: 32, tip: -.3, lines: 12, light: .22 }); x.restore();
+  x.save(); x.translate(0, h * .03); bqPetal(x, h * .9, h * .3, col, { seed: 33, tip: 0, lines: 13, light: .34 }); x.restore();
+  x.globalAlpha = .28; x.strokeStyle = "#ffffff"; x.lineWidth = Math.max(1, h / 55); x.beginPath(); x.moveTo(h * .04, -h * .15); x.quadraticCurveTo(h * .1, -h * .5, h * .03, -h * .8); x.stroke(); x.restore();
+}
+function bqBells(x, P, n, col = "#6e43a0", sz = 30, seed = 1) {
+  bqStem(x, P, 2.6); const r = mkRand(seed), pt = t => { const [a, b, c, d] = P, u = 1 - t; return [u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]] };
+  for (let i = 0; i < n; i++) { const t = .3 + .7 * i / Math.max(1, n - 1), [px, py] = pt(t), s = sz * (1 - t * .4), side = i % 2 ? 1 : -1, cc = mixC(col, r() < .5 ? "#3a1a6a" : "#9a6ad0", .2);
+    x.save(); x.translate(px, py); x.rotate(side * (.55 + r() * .35) + .15);
+    x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(side * s * .15, s * .2, 0, s * .38); x.strokeStyle = "#5f7f40"; x.lineWidth = Math.max(1, s / 18); x.stroke(); x.translate(0, s * .38);
+    x.beginPath(); x.moveTo(-s * .2, 0); x.bezierCurveTo(-s * .26, s * .55, -s * .34, s * .95, -s * .52, s * 1.18); x.quadraticCurveTo(-s * .38, s * 1.1, -s * .26, s * 1.2); x.quadraticCurveTo(-s * .12, s * 1.08, 0, s * 1.24); x.quadraticCurveTo(s * .12, s * 1.08, s * .26, s * 1.2); x.quadraticCurveTo(s * .38, s * 1.1, s * .52, s * 1.18); x.bezierCurveTo(s * .34, s * .95, s * .26, s * .55, s * .2, 0); x.closePath();
+    const g = x.createLinearGradient(-s * .5, 0, s * .5, 0); g.addColorStop(0, dk(cc, .35)); g.addColorStop(.45, lt(cc, .22)); g.addColorStop(1, dk(cc, .25)); x.fillStyle = g; x.fill();
+    x.save(); x.clip(); x.strokeStyle = dk(cc, .6); x.globalAlpha = .35; x.lineWidth = Math.max(.6, s / 40); for (let k = -3; k <= 3; k++) { x.beginPath(); x.moveTo(k * s * .05, 0); x.quadraticCurveTo(k * s * .08, s * .6, k * s * .13, s * 1.25); x.stroke() } x.restore();
+    x.beginPath(); x.moveTo(-s * .2, 0); x.bezierCurveTo(-s * .26, s * .55, -s * .34, s * .95, -s * .52, s * 1.18); x.moveTo(s * .52, s * 1.18); x.bezierCurveTo(s * .34, s * .95, s * .26, s * .55, s * .2, 0); bqStroke(x, Math.max(.6, s / 45), dk(cc, .5));
+    x.beginPath(); x.moveTo(-s * .24, 0); x.quadraticCurveTo(0, s * .16, s * .24, 0); x.quadraticCurveTo(0, -s * .06, -s * .24, 0); x.fillStyle = "#6f9a4e"; x.fill(); x.restore() }
+}
+function bqMuscari(x, bx, by, h, rot, col = "#d98fc0") {
+  x.save(); x.translate(bx, by); x.rotate(rot); bqStem(x, [[0, 0], [h * .02, -h * .25], [-h * .01, -h * .4], [0, -h * .46]], Math.max(2, h / 60));
+  const R = mkRand(Math.round(h)); for (let i = 0; i < 34; i++) { const t = i / 34, y = -h * .44 - t * h * .56, wv = (1 - t * .8) * h * .1, a = i * 2.4, ox = Math.cos(a) * wv, z = Math.sin(a), s = h * .04 * (1 - t * .5);
+    if (z < -.3) continue; const c = mixC(col, z > .3 ? "#ffffff" : "#5a1a50", z > .3 ? .18 : .25);
+    const g = x.createRadialGradient(ox - s * .3, y - s * .4, 0, ox, y, s * 1.3); g.addColorStop(0, lt(c, .35)); g.addColorStop(1, dk(c, .25)); x.beginPath(); x.ellipse(ox, y, s, s * 1.2, 0, 0, 7); x.fillStyle = g; x.fill(); x.strokeStyle = dk(c, .5); x.lineWidth = Math.max(.5, s / 9); x.stroke();
+    x.fillStyle = "rgba(255,255,255,.6)"; x.beginPath(); x.arc(ox, y + s * .9, s * .22, 0, 7); x.fill() }
+  x.restore();
+}
+function bqForget(x, cx, cy, r, n = 6, seed = 3) {
+  const R = mkRand(seed); for (let i = 0; i < n; i++) { const a = R() * 6.28, d = R() * r, fx = cx + Math.cos(a) * d, fy = cy + Math.sin(a) * d * .7, s = r * (.16 + R() * .08);
+    x.beginPath(); x.moveTo(cx, cy + r * .6); x.quadraticCurveTo(cx + (fx - cx) * .3, cy, fx, fy); x.strokeStyle = "#5f7f40"; x.lineWidth = Math.max(1, r / 50); x.stroke();
+    for (let p = 0; p < 5; p++) { const pa = p / 5 * 6.28 + a, px = fx + Math.cos(pa) * s * .55, py = fy + Math.sin(pa) * s * .55, g = x.createRadialGradient(px, py, 0, px, py, s * .55); g.addColorStop(0, "#a9cdf0"); g.addColorStop(1, "#5f8fc8"); x.beginPath(); x.arc(px, py, s * .5, 0, 7); x.fillStyle = g; x.fill(); x.strokeStyle = "rgba(40,70,110,.5)"; x.lineWidth = Math.max(.5, s / 14); x.stroke() }
+    x.beginPath(); x.arc(fx, fy, s * .22, 0, 7); x.fillStyle = "#f6f0c8"; x.fill(); x.beginPath(); x.arc(fx, fy, s * .1, 0, 7); x.fillStyle = "#e2b33a"; x.fill() }
+}
+/* a climbing side bouquet in a box (X..X+w, Y..Y+h), mirrored for the right side */
+function bqSide(x, X, Y, w, h, mir, seed) {
+  x.save(); x.translate(X, Y); if (mir) { x.translate(w, 0); x.scale(-1, 1) } const s = w / 260, R = mkRand(seed);
+  bqStem(x, [[40 * s, h], [50 * s, h * .7], [15 * s, h * .4], [70 * s, h * .02]], 4);
+  bqBells(x, [[45 * s, h * .5], [55 * s, h * .3], [25 * s, h * .12], [110 * s, -h * .02]], 7, "#7b4aa8", 40 * s, seed);
+  bqBells(x, [[150 * s, h * .42], [170 * s, h * .3], [140 * s, h * .2], [200 * s, h * .1]], 4, "#a44fb0", 32 * s, seed + 5);
+  for (let i = 0; i < 9; i++) bqLeaf(x, (20 + R() * 40) * s, h * (.3 + i * .08), (110 + R() * 70) * s, -.4 - R() * 1.0, .2, i % 2 ? "#79a457" : "#8fb46a");
+  bqForget(x, 140 * s, h * .5, 60 * s, 7, seed + 1); bqForget(x, 60 * s, h * .3, 45 * s, 5, seed + 7);
+  bqMuscari(x, 170 * s, h * .78, 150 * s, .2);
+  bqAnemone(x, 80 * s, h * .6, 80 * s, .3);
+  bqStar(x, 170 * s, h * .66, 48 * s, .2);
+  bqLily(x, 95 * s, h * .82, 88 * s, -.4);
+  bqTulip(x, 55 * s, h * 1.0, 100 * s, .15);
+  bqForget(x, 190 * s, h * .9, 50 * s, 5, seed + 9);
+  x.restore();
+}
+/* the flower bed along the bottom */
+function bqBed(x, W, y, h, seed) {
+  const s = h / 300, R = mkRand(seed);
+  for (let i = 0; i < 26; i++) bqLeaf(x, W * (i / 25), y + h * 1.02, (130 + R() * 110) * s, -Math.PI / 2 + (R() - .5) * 1.3, .2, i % 2 ? "#79a457" : "#8fb46a");
+  bqMuscari(x, W * .3, y + h * .95, 190 * s, -.15); bqMuscari(x, W * .66, y + h * .98, 170 * s, .12, "#c88fd6"); bqMuscari(x, W * .52, y + h * .9, 150 * s, -.05);
+  bqForget(x, W * .2, y + h * .45, 80 * s, 8, seed + 2); bqForget(x, W * .82, y + h * .42, 80 * s, 8, seed + 3); bqForget(x, W * .5, y + h * .55, 60 * s, 6, seed + 4);
+  bqTulip(x, W * .1, y + h * .7, 120 * s, -.2); bqTulip(x, W * .92, y + h * .68, 120 * s, .2); bqTulip(x, W * .62, y + h * .62, 95 * s, .1, "#8a4fc0");
+  bqStar(x, W * .2, y + h * .92, 72 * s, .2); bqStar(x, W * .76, y + h * .8, 66 * s, -.3); bqStar(x, W * .36, y + h * .62, 52 * s, .6);
+  bqAnemone(x, W * .45, y + h * .9, 100 * s, .4); bqAnemone(x, W * .9, y + h * .96, 86 * s, -.2, "#c2407f"); bqAnemone(x, W * .06, y + h * 1.0, 70 * s, .1, "#c2407f");
+  bqStar(x, W * .6, y + h * 1.0, 62 * s, .5); bqLily(x, W * .3, y + h * 1.02, 66 * s, .6);
+}
+/* width that fits inside the arch at height y (keeps every line of text inside the frame) */
+const bqFit = (ax, aw, at, y, mw, pad = 110) => { const r = aw / 2, cy = at + r, dy = Math.max(0, cy - y); return Math.min(mw, 2 * Math.sqrt(Math.max(0, r * r - dy * dy)) - pad) };
+/* card 1: "Snap it, Share it" (A5, two per A4) */
 function qrCard1(url, k = 1) {
   const W = 1240, H = 1748, c = document.createElement("canvas"); c.width = Math.round(W * k); c.height = Math.round(H * k); const x = c.getContext("2d"); x.scale(k, k);
-  x.fillStyle = QC.bg; x.fillRect(0, 0, W, H); qcFrame(x, W, H, 56);
-  qcSprig(x, [[130, 330], [150, 240], [210, 180], [300, 150]], 71); qcSprig(x, [[W - 130, 330], [W - 150, 240], [W - 210, 180], [W - 300, 150]], 72);
-  qcSprig(x, [[130, H - 330], [150, H - 240], [210, H - 180], [300, H - 150]], 73); qcSprig(x, [[W - 130, H - 330], [W - 150, H - 240], [W - 210, H - 180], [W - 300, H - 150]], 74);
-  qcMono(x, W / 2, 205, 120);
-  x.fillStyle = QC.ink; sp(x, "SNAP IT · SHARE IT", W / 2, 430, "400 92px Italiana", 12, 1000);
-  sp(x, "CAPTURE THE MOMENT", W / 2, 505, "300 36px 'Cormorant Garamond'", 12, 800);
-  qcQR(x, url, W / 2, 620, 520);
-  x.fillStyle = QC.ink; sp(x, "SCAN TO UPLOAD YOUR PHOTOS", W / 2, 1255, "400 41px 'Cormorant Garamond'", 7, 900);
-  qcDivider(x, W / 2, 1320, 380);
-  namesLineAt(x, W / 2, 1425, 600, QC.ink, "center");
-  x.fillStyle = QC.ink; sp(x, "29 · 08 · 2027", W / 2, 1545, "400 44px 'Cormorant Garamond'", 8);
-  x.fillStyle = QC.mid; sp(x, "ARCUM TENT · KUCHING", W / 2, 1600, "400 26px 'Cormorant Garamond'", 8);
+  const D = 70, ax = 120, aw = W - 240, at = 90, f = (y, mw) => bqFit(ax, aw, at, y + D, mw);
+  bqPaper(x, W, H, ax, aw, at, H);
+  bqSide(x, 0, 500, 230, 1000, false, 11); bqSide(x, W - 230, 540, 230, 970, true, 12);
+  x.save(); x.translate(0, D);
+  bqMono(x, W / 2, 215, 125);
+  x.fillStyle = BQ.ink; sp(x, "SNAP IT · SHARE IT", W / 2, 360, "400 62px Italiana", 8, f(310, 700));
+  x.fillStyle = BQ.sub; sp(x, "CAPTURE THE MOMENT", W / 2, 418, "500 28px 'Cormorant Garamond'", 9, f(395, 560));
+  bqQR(x, url, W / 2, 490, 400);
+  x.fillStyle = BQ.ink; sp(x, "SCAN TO UPLOAD YOUR PHOTOS", W / 2, 1000, "600 29px 'Cormorant Garamond'", 6, 620);
+  namesLineAt(x, W / 2, 1088, 480, BQ.ink, "center");
+  x.fillStyle = BQ.ink; sp(x, "AHAD | 29.08.27", W / 2, 1190, "700 40px 'Cormorant Garamond'", 6, 560);
+  x.fillStyle = BQ.sub; sp(x, "ARCUM TENT · MAJMA MALL · KUCHING", W / 2, 1242, "500 24px 'Cormorant Garamond'", 5, 600);
+  x.restore();
+  bqBed(x, W, 1345, 405, 21);
   return c;
 }
-/* card 2: "Scan the QR and be our photographer" (99 × 210 mm) */
+/* card 2: "Scan the QR and be our photographer" (one third of A4 landscape, folds to stand) */
 function qrCard2(url) {
   const W = 1169, H = 2480, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-  x.fillStyle = QC.bg; x.fillRect(0, 0, W, H); qcFrame(x, W, H, 56);
-  const ax = 150, aw = W - 300, at = 230, ab = H - 230, rr = aw / 2;
-  x.strokeStyle = QC.line; x.lineWidth = 2; x.beginPath(); x.moveTo(ax, ab); x.lineTo(ax, at + rr); x.arc(W / 2, at + rr, rr, Math.PI, 0); x.lineTo(ax + aw, ab); x.closePath(); x.stroke();
-  qcMono(x, W / 2, 400, 150);
-  x.fillStyle = QC.ink; sp(x, "SCAN THE QR", W / 2, 670, "400 124px Italiana", 14, 840);
-  x.fillStyle = QC.ink; sp(x, "AND BE OUR PHOTOGRAPHER", W / 2, 790, "300 46px 'Cormorant Garamond'", 8, 820);
-  qcDivider(x, W / 2, 860, 360);
-  qcQR(x, url, W / 2, 960, 560);
-  x.fillStyle = QC.mid; sp(x, "THE WEDDING OF", W / 2, 1720, "400 35px 'Cormorant Garamond'", 10);
-  namesLineAt(x, W / 2, 1840, 720, QC.ink, "center");
-  x.fillStyle = QC.ink; sp(x, "29 · 08 · 2027", W / 2, 1985, "400 48px 'Cormorant Garamond'", 8);
-  x.fillStyle = QC.mid; sp(x, "ARCUM TENT · KUCHING", W / 2, 2045, "400 29px 'Cormorant Garamond'", 8);
-  qcSprig(x, [[W / 2 - 20, ab - 40], [W / 2 - 120, ab - 90], [W / 2 - 230, ab - 80], [W / 2 - 330, ab - 140]], 75, 7);
-  qcSprig(x, [[W / 2 + 20, ab - 40], [W / 2 + 120, ab - 90], [W / 2 + 230, ab - 80], [W / 2 + 330, ab - 140]], 76, 7);
-  flower(x, W / 2, ab - 46, 22, { line: QC.mid, lw: 2.2, core: QC.mid, n: 6, w: .55 });
+  const D = 110, ax = 120, aw = W - 240, at = 150, f = (y, mw) => bqFit(ax, aw, at, y + D, mw);
+  bqPaper(x, W, H, ax, aw, at, H);
+  bqSide(x, 0, 900, 225, 1250, false, 13); bqSide(x, W - 225, 950, 225, 1200, true, 14);
+  x.save(); x.translate(0, D);
+  bqMono(x, W / 2, 345, 165);
+  x.fillStyle = BQ.ink; sp(x, "SCAN THE QR", W / 2, 570, "400 92px Italiana", 11, f(500, 720));
+  x.fillStyle = BQ.sub; sp(x, "AND BE OUR PHOTOGRAPHER", W / 2, 648, "500 34px 'Cormorant Garamond'", 7, f(620, 660));
+  bqQR(x, url, W / 2, 735, 470);
+  x.fillStyle = BQ.sub; sp(x, "THE WEDDING OF", W / 2, 1340, "500 30px 'Cormorant Garamond'", 9, 540);
+  namesLineAt(x, W / 2, 1430, 540, BQ.ink, "center");
+  x.fillStyle = BQ.ink; sp(x, "AHAD | 29.08.27", W / 2, 1545, "700 44px 'Cormorant Garamond'", 6, 560);
+  x.fillStyle = BQ.sub; sp(x, "ARCUM TENT · MAJMA MALL · KUCHING", W / 2, 1600, "500 25px 'Cormorant Garamond'", 5, 600);
+  x.restore();
+  bqBed(x, W, 1720, 720, 22);
   return c;
+}
+function bqMono(x, cx, cy, h) { if (A.mono) { const c = tint(A.mono, BQ.ink), w = h * c.width / c.height; x.drawImage(c, cx - w / 2, cy - h / 2, w, h) } else qcMono(x, cx, cy, h) }
+function bqQR(x, url, cx, Y, S) {
+  const X = cx - S / 2, p = 26; x.save(); x.shadowColor = "rgba(60,60,40,.18)"; x.shadowBlur = 14; x.shadowOffsetY = 4; x.fillStyle = "#fff"; x.fillRect(X - p, Y - p, S + 2 * p, S + 2 * p); x.restore();
+  x.strokeStyle = BQ.arch; x.lineWidth = 2; x.strokeRect(X - p - 10, Y - p - 10, S + 2 * p + 20, S + 2 * p + 20);
+  drawQR(x, url, X, Y, S, BQ.ink); qrLogo(x, cx, Y + S / 2, S * .2, BQ.ink);
 }
 /* a one-page PDF holding a JPEG of the card, page size in mm */
 function jpegPdf(jpeg, iw, ih, mmW, mmH) {
@@ -2289,7 +2588,31 @@ let qrT = 0; $("#qrUrl").oninput = () => { clearTimeout(qrT); qrT = setTimeout(q
 $("#qrD1").onclick = () => qrDownload(1); $("#qrD2").onclick = () => qrDownload(2);
 
 /* ---------- Mod Pengantin (?admin) ---------- */
-function paintAdmin() { $("#admBanner").hidden = !PIN; renderAll() }
+function paintAdmin() { $("#admBanner").hidden = !PIN; renderAll(); applyClosed(); if (PIN && CL.closed && !FEED.posts.length) loadFeed() }
+/* ---------- Mod Pengantin: closing date ---------- */
+const CL = { at: 0, closed: false };
+const clFmt = at => new Date(at).toLocaleString(LANG === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" });
+function applyClosed() {
+  if (CL.at && Date.now() >= CL.at) CL.closed = true;
+  const shut = CL.closed && !PIN; $("#shutOv").hidden = !shut;
+  if (shut) { $("#shutWhen").textContent = CL.at ? T("shutWhen", clFmt(CL.at)) : ""; closeStory && !$("#sc").hidden && closeStory(); if (!$("#booth").hidden) closeBooth(); FEED = { posts: [], wishes: [] } }
+  const st = $("#admCl"); if (st) st.textContent = CL.at ? (CL.closed ? T("clIsShut") : T("clUntil", clFmt(CL.at))) : "";
+}
+$("#shutAdm").onclick = () => adminLogin();
+function openClose() {
+  const v = $("#clAt"); if (CL.at) { const d = new Date(CL.at - new Date(CL.at).getTimezoneOffset() * 60000); v.value = d.toISOString().slice(0, 16) } else v.value = "";
+  $("#clNow").textContent = CL.at ? (CL.closed ? T("clIsShut") + " · " + clFmt(CL.at) : T("clUntil", clFmt(CL.at))) : T("clOpen");
+  $("#clGo").disabled = false; $("#clOv").hidden = false; lock(true);
+}
+$("#admClose").onclick = openClose;
+$("#clCancel").onclick = () => { $("#clOv").hidden = true; lock(false) };
+async function saveClose(at) {
+  const b = $("#clGo"); b.disabled = true;
+  try { const r = await api("setClose", { pin: PIN, at }); CL.at = Number(r.closeAt) || 0; CL.closed = !!r.closed || (!!CL.at && Date.now() >= CL.at); applyClosed(); $("#clOv").hidden = true; lock(false); toast(CL.at ? (CL.closed ? T("clIsShut") : T("clSaved", clFmt(CL.at))) : T("clReopened")) }
+  catch (err) { console.log(err); b.disabled = false; toast(/PIN/.test(String(err && err.message)) ? T("tPinBad") : T("tFail")) }
+}
+$("#clGo").onclick = () => { const v = $("#clAt").value; if (!v) { toast(T("clPick")); return } const at = new Date(v).getTime(); if (!at) { toast(T("clPick")); return } if (at <= Date.now() && !confirm(T("clNowQ"))) return; saveClose(at) };
+$("#clOpenBtn").onclick = () => saveClose(0);
 let PINMODE = "login";
 function openPin(mode) {
   PINMODE = mode; $("#pinE").textContent = ""; $("#pin1").value = $("#pin2").value = "";
@@ -2417,47 +2740,85 @@ function paintHearts(p) { $$(`[data-like="${p.id}"]`).forEach(b => { b.classList
 /* ---------- Bottom nav ---------- */
 $$("#nav button").forEach(b => b.onclick = () => { const n = b.dataset.nav; if (n === "slides") { openSlides(); return } setView(n === "ucapan" ? "ucapan" : "semua") });
 
-/* ---------- Upload photos & videos ---------- */
-let upJobs = [];
+/* ---------- Upload photos & videos ----------
+   Files start going up the moment they are chosen (original size, nothing resized), three at a time,
+   while the guest writes a message. HANTAR then only waits for what is left and posts everything in one call. */
+let upJobs = [], UPS = null;
+function upRow(j) { const li = $(`#ulist [data-i="${j.i}"]`); return li ? { li, st: li.querySelector(".st"), bar: li.querySelector(".bar i") } : null }
+function upProg(j, p) { const r = upRow(j); if (!r) return; const n = Math.round(p * 100); r.bar.style.width = n + "%"; r.st.textContent = n + "%" }
+function upStart(jobs) {
+  const S = { cancelled: false }, q = jobs.filter(j => !j.big);
+  S.ready = (async () => {
+    let urls = [];
+    try { for (let a = 0; a < q.length; a += 25) { const part = q.slice(a, a + 25), r = await api("uploadUrls", { guest: ME, origin: location.origin, files: part.map(j => ({ name: j.f.name, mime: j.type, size: j.f.size })) }); urls.push(...(r.urls || [])) } } catch (e) { console.log(e); urls = [] }
+    let k = 0; const worker = async () => { while (k < q.length && !S.cancelled) { const n = k++, j = q[n], url = urls[n]; j.busy = true;
+      try { j.id = url ? await putFile(url, j.f, j.type, p => upProg(j, p)) : await upFile(j.f, j.f.name, j.type, p => upProg(j, p)); upProg(j, 1) } catch (e) { console.log(e); j.err = 1 } j.busy = false } };
+    await Promise.all([worker(), worker(), worker()]);
+  })();
+  return S;
+}
 $("#bUp").onclick = () => { if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return } $("#fileIn").click() };
 $("#fileIn").onchange = e => {
   const files = [...(e.target.files || [])]; e.target.value = ""; if (!files.length) return;
-  upJobs = files.map(f => ({ f, type: guessType(f), done: false }));
+  upJobs = files.map((f, i) => ({ f, i, type: guessType(f), done: false, big: f.size > CFG.MAX_MB * 1048576 }));
   $("#ulist").innerHTML = upJobs.map((j, i) => `<li data-i="${i}"><span class="th"></span><span class="inf"><span class="fn">${esc(j.f.name)}</span><span class="bar"><i></i></span></span><span class="st"></span></li>`).join("");
-  upJobs.forEach((j, i) => { const th = $(`#ulist [data-i="${i}"] .th`); if (/^image\/(jpe?g|png|gif|webp)$/.test(j.type)) th.style.backgroundImage = `url(${URL.createObjectURL(j.f)})`; else th.textContent = /^video/.test(j.type) ? "▶" : "✦" });
+  upJobs.forEach((j, i) => { const th = $(`#ulist [data-i="${i}"] .th`); if (/^image\/(jpe?g|png|gif|webp)$/.test(j.type)) th.style.backgroundImage = `url(${URL.createObjectURL(j.f)})`; else th.textContent = /^video/.test(j.type) ? "▶" : "✦"; if (j.big) { const r = upRow(j); r.li.className = "bad"; r.st.textContent = T("tooBig") } });
   $("#upCap").value = ""; RU.reset(); $("#upGo").disabled = false; $("#upGo").textContent = T("sendN", files.length); $("#upX").textContent = T("cancel");
   $("#upOv").hidden = false; lock(true);
+  UPS = upStart(upJobs);
 };
-$("#upX").onclick = () => { if (upJobs.some(j => j.busy)) { if (!confirm(T("stillUp"))) return } RU.reset(); $("#upOv").hidden = true; lock(false) };
+$("#upX").onclick = () => {
+  const posting = upJobs.some(j => j.posting);
+  if (posting && !confirm(T("stillUp"))) return;
+  if (UPS) UPS.cancelled = true;
+  const left = upJobs.filter(j => j.id && !j.done).map(j => j.id); if (left.length && !posting) api("discard", { ids: left }).catch(() => {});
+  RU.reset(); $("#upOv").hidden = true; lock(false);
+};
 $("#upGo").onclick = async () => {
   const go = $("#upGo"); await RU.stop(); go.disabled = true; go.textContent = T("sending");
-  const cap = $("#upCap").value.trim(); let capUsed = false, voice = null;
+  const cap = $("#upCap").value.trim(); let voice = null;
   if (RU.blob) { try { voice = await RU.upload() } catch (err) { console.log(err); go.disabled = false; go.textContent = T("sendN", upJobs.length); toast(T("tSendFail")); return } }
-  const run = async (j, i) => {
-    const li = $(`#ulist [data-i="${i}"]`), st = li.querySelector(".st"), bar = li.querySelector(".bar i");
-    j.busy = true; li.className = ""; st.textContent = "0%";
-    const c = !capUsed && (cap || voice) ? (capUsed = true, cap || " ") : "", v = c ? voice : null;
-    try { await uploadOne(j.f, j.f.name, j.type, "photo", c.trim(), p => { bar.style.width = Math.round(p * 100) + "%"; st.textContent = Math.round(p * 100) + "%" }, v); j.done = true; li.className = "ok"; st.textContent = "✓"; bar.style.width = "100%" }
-    catch (err) { console.log(err); if (c) capUsed = false; li.className = "bad"; st.textContent = T("failRetry"); li.onclick = () => { li.onclick = null; run(j, i).then(finish) } }
-    j.busy = false;
-  };
-  const finish = () => { const ok = upJobs.filter(j => j.done).length; if (upJobs.some(j => j.busy)) return;
+  upJobs.forEach(j => j.posting = true);
+  if (UPS) await UPS.ready;
+  for (const j of upJobs) if (!j.id && !j.big) { try { j.id = await upFile(j.f, j.f.name, j.type, p => upProg(j, p)); j.err = 0 } catch (e) { console.log(e) } }
+  const ready = upJobs.filter(j => j.id && !j.done);
+  const items = ready.map((j, n) => ({ fileId: j.id, type: "photo", caption: n === 0 ? cap : "", ...(n === 0 && voice ? { audio: voice.id, dur: voice.dur } : {}) }));
+  const mark = (j, ok) => { const r = upRow(j); if (!r) return; if (ok) { r.li.className = "ok"; r.st.textContent = "✓"; r.bar.style.width = "100%" } else if (!j.big) { r.li.className = "bad"; r.st.textContent = T("failRetry"); r.li.onclick = () => { r.li.onclick = null; retry(j) } } };
+  const posted = (j, post) => { j.done = true; if (/^image\//.test(j.type) && !/hei[cf]/.test(j.type)) { try { localThumb[post.f] = URL.createObjectURL(j.f) } catch (e) {} } FEED.posts.unshift(post) };
+  if (items.length) {
+    try { const r = await api("addPosts", { guest: ME, token: TOK, items }); (r.posts || []).forEach((post, n) => posted(ready[n], post)) }
+    catch (err) { console.log(err); for (let n = 0; n < ready.length; n++) { const it = items[n]; try { const r = await api("addPost", { guest: ME, token: TOK, fileId: it.fileId, type: "photo", caption: it.caption, ...(it.audio ? { audio: it.audio, dur: it.dur } : {}) }); posted(ready[n], r.post) } catch (e) { console.log(e) } } }
+    renderAll();
+  }
+  upJobs.forEach(j => { j.posting = false; mark(j, j.done) });
+  finish();
+  async function retry(j) { const r = upRow(j); r.li.className = ""; r.st.textContent = "0%"; try { await uploadOne(j.f, j.f.name, j.type, "photo", "", p => upProg(j, p)); j.done = true; mark(j, true) } catch (e) { mark(j, false) } finish() }
+  function finish() { const ok = upJobs.filter(j => j.done).length;
     go.textContent = ok === upJobs.length ? T("thanksBtn") : T("nOk", ok, upJobs.length); $("#upX").textContent = T("close");
-    if (ok === upJobs.length) setTimeout(() => { if (!$("#upOv").hidden) { $("#upOv").hidden = true; lock(false); toast(T("tThanks")) } }, 1400) };
-  let k = 0; const worker = async () => { while (k < upJobs.length) { const i = k++; await run(upJobs[i], i) } };
-  await Promise.all([worker(), worker()]); finish();
+    if (ok === upJobs.length) setTimeout(() => { if (!$("#upOv").hidden) { $("#upOv").hidden = true; lock(false); toast(T("tThanks")) } }, 1400) }
 };
 
 /* ---------- Viewer ---------- */
 let VL = [], VI = 0;
 function openViewer(list, i) { VL = list; VI = i; $("#viewer").hidden = false; lock(true); drawViewer() }
+/* viewer: fetch the picture ahead, so the save button can open the share sheet straight away */
+const VB = {};
+function vSrc(p) { return localThumb[p.f] || `https://lh3.googleusercontent.com/d/${p.f}=w2400` }
+function vPrefetch(p) { if (p.type === "video" || VB[p.id]) return; VB[p.id] = fetch(vSrc(p), { mode: "cors" }).then(r => r.ok ? r.blob() : null).then(b => (VB[p.id] = b && b.size ? b : null)).catch(() => (VB[p.id] = null)) }
+async function vSave(p) {
+  const b = VB[p.id];
+  if (b instanceof Blob) { saveToPhotos(b, `syazwan-nazura-${p.id}.jpg`); return }
+  if (b && b.then) { toast(T("svWait")); return }
+  window.open(`https://drive.google.com/uc?export=download&id=${p.f}`, "_blank", "noopener");
+}
 function drawViewer() {
   const p = VL[VI]; if (!p) return;
   $("#vCount").textContent = `${VI + 1} / ${VL.length}`;
   $("#vStage").innerHTML = (p.type === "video"
     ? `<iframe src="https://drive.google.com/file/d/${p.f}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`
     : imgTag(p, 1600)) + (VI > 0 ? '<button class="nav prev" aria-label="Sebelum">‹</button>' : "") + (VI < VL.length - 1 ? '<button class="nav next" aria-label="Seterusnya">›</button>' : "");
-  $("#vInfo").innerHTML = `${avatar(p.g)}<div class="wb"><b>${esc(GUEST(p.g))}</b><small>${ago(p.t, true)}</small>${p.c ? `<p>${esc(p.c)}</p>` : ""}${p.a ? voiceBtn(p.a, p.ad) : ""}${mine(p) ? `<div class="own"><button data-ed="p:${p.id}">${p.c ? T("editCap") : T("addCap")}</button><button class="del" data-del="p:${p.id}">${T("delWhat", T(p.type === "video" ? "wVideo" : "wPhoto"))}</button></div>` : ""}</div><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button><a class="dlb" href="https://drive.google.com/uc?export=download&id=${p.f}" target="_blank" rel="noopener" aria-label="Download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>`;
+  $("#vInfo").innerHTML = `${avatar(p.g)}<div class="wb"><b>${esc(GUEST(p.g))}</b><small>${ago(p.t, true)}</small>${p.c ? `<p>${esc(p.c)}</p>` : ""}${p.a ? voiceBtn(p.a, p.ad) : ""}${mine(p) ? `<div class="own"><button data-ed="p:${p.id}">${p.c ? T("editCap") : T("addCap")}</button><button class="del" data-del="p:${p.id}">${T("delWhat", T(p.type === "video" ? "wVideo" : "wPhoto"))}</button></div>` : ""}</div><button class="heart ${liked.has(p.id) ? "on" : ""}" data-like="${p.id}">${HEART}<span>${p.l}</span></button><button class="dlb" id="vSave" aria-label="${T("svBtn")}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>`;
+  vPrefetch(p); $("#vSave").onclick = () => vSave(p);
 }
 const vGo = d => { const n = VI + d; if (n < 0 || n >= VL.length) return; VI = n; drawViewer() };
 $("#viewer").addEventListener("click", e => { const h = e.target.closest("[data-like]"); if (h) { toggleLike(h.dataset.like); return } if (e.target.closest(".prev")) vGo(-1); if (e.target.closest(".next")) vGo(1) });
@@ -2546,7 +2907,6 @@ $("#bBooth").onclick = () => { if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return
 $("#bStory").onclick = () => openStory();
 const TOP = () => PB.mode === "story" ? "IG STORY" : "PHOTOBOOTH";
 $("#pbX").onclick = closeBooth;
-function openStory() { PB.mode = "story"; PB.shots = []; PB.cur = 0; PB.strip = null; PB.t = null; $("#booth").hidden = false; lock(true); pbChoose() }
 function openBooth() { PB.mode = "booth"; PB.shots = []; PB.cur = 0; PB.strip = null; PB.t = null; $("#booth").hidden = false; lock(true); pbChoose() }
 function closeBooth() { stopCam(); $("#booth").hidden = true; lock(false) }
 function stopCam() { if (PB.stream) { PB.stream.getTracks().forEach(t => t.stop()); PB.stream = null } }
@@ -2565,7 +2925,7 @@ async function startCam() {
 function pbStep1() {
   pbHead(TOP(), 2);
   $("#pbBody").innerHTML = `
-   <div class="pb-cam"><video id="pbVid" playsinline muted autoplay></video><div class="pb-cd" id="pbCd"></div><div class="pb-flash" id="pbFlash"></div>
+   <div class="pb-cam"><video id="pbVid" playsinline muted autoplay></video><canvas id="pbLive" aria-label="Pratonton"></canvas><div class="pb-cd" id="pbCd"></div><div class="pb-flash" id="pbFlash"></div>
     <button class="pb-flip" id="pbFlip" aria-label="Tukar kamera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button>
     <div class="pb-err" id="pbErr" hidden><div>${T("pbCamErr")}<br><button class="btn ghost" id="pbAlt" style="margin-top:12px">${T("pbAlt")}</button></div></div></div>
    <p class="pb-msg" id="pbMsg"></p>
@@ -2580,8 +2940,10 @@ function pbStep1() {
   if (PB.mode === "story") $("#pbNext").textContent = T("stNext");
   $("#pbTheme").onclick = $("#pbTheme2").onclick = () => { stopCam(); pbChoose() };
   $("#pbSlots").style.gridTemplateColumns = `repeat(${PB.shots.length},1fr)`;
-  { const r0 = (PB.t.rects || DEFR)[0]; PB.aspect = r0[2] / r0[3]; const cam = $(".pb-cam"); cam.style.aspectRatio = String(PB.aspect); cam.style.width = PB.mode === "story" ? "min(100%, calc(54vh * 9 / 16))" : PB.aspect < 1.2 ? "min(100%,380px)" : "" }
-  $("#pbSlots").hidden = PB.mode === "story";
+  { const r0 = (PB.t.rects || DEFR)[0]; PB.aspect = r0[2] / r0[3]; const ta = (PB.t.W || 600) / (PB.t.H || 1800), cam = $(".pb-cam"); cam.style.aspectRatio = String(ta); cam.style.width = `min(100%, 520px, calc(56vh * ${ta.toFixed(4)}))` }
+  $("#pbSlots").hidden = true;
+  $("#pbLive").onclick = e => { if (PB.busy || !PB.L) return; const b = e.currentTarget.getBoundingClientRect(), W = PB.t.W || 600, px = (e.clientX - b.left) / b.width * W, py = (e.clientY - b.top) / b.height * (PB.t.H || 1800); const i = (PB.t.rects || DEFR).findIndex(r => px >= r[0] && px <= r[0] + r[2] && py >= r[1] && py <= r[1] + r[3]); if (i >= 0 && PB.shots[i]) { PB.shots[i] = null; PB.cur = i; paintSlots() } };
+  requestAnimationFrame(pbLive);
   $("#pbAlt").onclick = () => { $("#pbFile").setAttribute("capture", PB.facing); $("#pbFile").click() };
   paintSlots(); startCam();
 }
@@ -2599,11 +2961,41 @@ async function snap() {
   if (PB.busy) return; const v = $("#pbVid");
   if (!PB.stream || !v.videoWidth) { $("#pbFile").click(); return }
   PB.busy = true; $("#pbShot").disabled = true;
-  for (const n of [3, 2, 1]) { $("#pbTitle").textContent = T("pbTaking", PB.cur + 1, PB.shots.length); $("#pbCd").textContent = n; await sleep(800) }
-  $("#pbCd").textContent = ""; const f = $("#pbFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+  const f = $("#pbFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
   PB.shots[PB.cur] = grab(v, v.videoWidth, v.videoHeight, PB.facing === "user", PB.aspect);
   PB.cur = PB.shots.findIndex(s => !s); if (PB.cur < 0) PB.cur = 0;
   PB.busy = false; paintSlots(); if (PB.mode === "story") setTimeout(() => stDone(PB.t), 450);
+}
+/* live view: the whole template with the camera inside the slot being shot */
+function pbLayers(t, sc) {
+  const W = t.W || 600, H = t.H || 1800, mk = () => { const c = document.createElement("canvas"); c.width = Math.round(W * sc); c.height = Math.round(H * sc); const x = c.getContext("2d"); x.scale(sc, sc); x.textBaseline = "alphabetic"; return [c, x] };
+  const [u, ux] = mk(); ux.fillStyle = t.bg || "#fff"; ux.fillRect(0, 0, W, H); if (t.back) t.back(ux, W, H, sc);
+  const [o, ox] = mk(), R = t.rects || DEFR; if (t.over) t.over(ox, W, H, R); ox.save(); if (t.head) t.head(ox, W, H); ox.restore(); ox.save(); if (t.foot) t.foot(ox, W, H); ox.restore();
+  return { t, sc, under: u, over: o };
+}
+function pbLive() {
+  const c = $("#pbLive"); if (!c || !PB.t) return;
+  const t = PB.t, W = t.W || 600, H = t.H || 1800, cw = c.clientWidth || 300, dpr = Math.min(2, devicePixelRatio || 1), sc = Math.min(1, cw * dpr / W);
+  c.width = Math.round(W * sc); c.height = Math.round(H * sc);
+  PB.L = pbLayers(t, sc); const L = PB.L, x = c.getContext("2d"), R = t.rects || DEFR, fr = document.createElement("canvas"), fx = fr.getContext("2d");
+  cancelAnimationFrame(PB.raf);
+  const tick = () => {
+    if (!c.isConnected || PB.L !== L) return;
+    const v = $("#pbVid"), live = PB.shots.findIndex(s => !s);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(L.under, 0, 0); x.setTransform(sc, 0, 0, sc, 0, 0);
+    R.forEach((r, i) => {
+      let src;
+      if (i === live && v && v.videoWidth) {
+        const fw = Math.max(2, Math.round(r[2] * sc)), fh = Math.max(2, Math.round(r[3] * sc)); if (fr.width !== fw || fr.height !== fh) { fr.width = fw; fr.height = fh }
+        const k = Math.max(fw / v.videoWidth, fh / v.videoHeight), dw = v.videoWidth * k, dh = v.videoHeight * k;
+        fx.setTransform(1, 0, 0, 1, 0, 0); if (PB.facing === "user") { fx.translate(fw, 0); fx.scale(-1, 1) } fx.filter = t.gray ? "grayscale(1) contrast(1.1)" : "none"; fx.drawImage(v, (fw - dw) / 2, (fh - dh) / 2, dw, dh); fx.filter = "none"; src = fr;
+      } else { const s0 = PB.shots[i] || phShot(i); src = t.gray && PB.shots[i] ? grayOf(s0) : s0 }
+      x.save(); if (t.photo) t.photo(x, src, r, i); else { if (t.frame) { x.fillStyle = t.frame; x.fillRect(r[0] - 5, r[1] - 5, r[2] + 10, r[3] + 10) } drawCover(x, src, ...r) } x.restore();
+    });
+    x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(L.over, 0, 0);
+    PB.raf = requestAnimationFrame(tick);
+  };
+  tick();
 }
 function grab(src, sw, sh, mirror, aspect) {
   aspect = aspect || 4 / 3; const B = aspect < .7 ? 1600 : 1200, W = aspect >= 1 ? B : Math.round(B * aspect), H = aspect >= 1 ? Math.round(B / aspect) : B, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
@@ -2952,70 +3344,83 @@ const THEMES = [
   { name: "Tiket Renda", W: 1200, H: 1800, rects: [[146, 545, 908, 908]],
     back(x, W, H) { x.drawImage(paintBg(W, H, "rose", "#b25a73", ["#a84d68", "#bd6a83", "#9b4560", "#c47b92", "#b35b74", "#8f3c57"], { blobs: 300, bs: 4, strokes: 500, sa: .12, sw: 8 }), 0, 0); grain(x, W, H, 1);
       lily(x, 70, 420, 120, .4, "#f2a6be", "#c2456f"); leafSpray(x, 10, 560, 170, 900, "#6f8a5a"); lily(x, 1140, 600, 95, -.3, "#f2a6be", "#c2456f"); leafSpray(x, 1190, 650, 1080, 1050, "#6f8a5a");
-      stampCard(x, 800, 140, 170, 230, .05, "#d9cbb6", "#8f7ad1", "#5a4a9a"); stampCard(x, 1060, 150, 230, 200, .25, "#8d8fb0", "#f3e6c4", "#c9a36a");
+      stampCard(x, 825, 245, 225, 300, -.06, "#d9cbb6", "#8f7ad1", "#5a4a9a"); stampCard(x, 1065, 255, 225, 300, .12, "#8d8fb0", "#f3e6c4", "#c9a36a");
       laceFrame(x, 146, 545, 908, 908) },
-    over(x, W, H) { fan(x, 190, 1720, 230, -.35, "#f3c3cf", "#7ea08c", "#c99aa5"); sparkle(x, 70, 1730, 18); sparkle(x, 960, 1650, 22); sparkle(x, 1120, 1560, 12); sparkle(x, 600, 1700, 14) },
-    head(x, W) { ticket(x, 0, 60, 715, 300, 534, "#f6ece2", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 270, 150, 4); namesLineAt(x, 270, 250, 440, "#8a2a4a", "center");
+    over(x, W, H) { fan(x, 190, 1720, 230, -.35, "#f3c3cf", "#7ea08c", "#c99aa5"); lily(x, 1075, 1480, 120, .9, "#f6ecd2", "#d9c08a"); sparkle(x, 70, 1730, 18); sparkle(x, 960, 1650, 22); sparkle(x, 1150, 1700, 12); sparkle(x, 600, 1700, 14) },
+    head(x, W) { ticket(x, 0, 60, 715, 300, 534, "#f6ece2", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 262, 145, 4); nStackC(x, 262, 162, 190, "#8a2a4a");
       x.fillStyle = "#8e2a4a"; x.font = "600 64px 'Cormorant Garamond'"; x.textAlign = "center"; x.fillText("29", 622, 142); x.font = "600 52px 'Cormorant Garamond'"; x.fillText("OGOS", 622, 218); x.font = "600 64px 'Cormorant Garamond'"; x.fillText("2027", 622, 300) } },
 
   { name: "Tiket Taman", W: 1200, H: 1800, rects: [[146, 545, 908, 908]],
     back(x, W, H) { x.drawImage(paintBg(W, H, "garden", "#2e3127", ["#2a2f22", "#3b4030", "#4c4a35", "#5b5a44", "#6e5f4e", "#2f3a2c", "#8a7a68", "#b49a9a", "#7d8a6a"], { blobs: 320, bs: 4, strokes: 700, sa: .16, sw: 10 }), 0, 0);
       const v = x.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1100); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.45)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
       lily(x, 70, 420, 120, .4, "#f2a6be", "#c2456f"); leafSpray(x, 10, 560, 170, 900, "#7d9a6a"); lily(x, 1140, 600, 95, -.3, "#f2a6be", "#c2456f"); leafSpray(x, 1190, 650, 1080, 1050, "#7d9a6a");
-      stampCard(x, 800, 140, 170, 230, .05, "#d9cbb6", "#8f7ad1", "#5a4a9a"); stampCard(x, 1060, 150, 230, 200, .25, "#8d8fb0", "#f3e6c4", "#c9a36a");
+      stampCard(x, 825, 245, 225, 300, -.06, "#d9cbb6", "#8f7ad1", "#5a4a9a"); stampCard(x, 1065, 255, 225, 300, .12, "#8d8fb0", "#f3e6c4", "#c9a36a");
       laceFrame(x, 146, 545, 908, 908) },
-    over(x, W, H) { fan(x, 190, 1720, 230, -.35, "#e8dcef", "#b9a3cf", "#cbb7d9"); sparkle(x, 70, 1730, 18); sparkle(x, 960, 1650, 22); sparkle(x, 1120, 1560, 12); sparkle(x, 600, 1700, 14) },
-    head(x, W) { ticket(x, 0, 60, 715, 300, 534, "#f3ece6", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 270, 150, 4); namesLineAt(x, 270, 250, 440, "#8a2a4a", "center");
+    over(x, W, H) { fan(x, 190, 1720, 230, -.35, "#e8dcef", "#b9a3cf", "#cbb7d9"); lily(x, 1075, 1480, 120, .9, "#f6ecd2", "#d9c08a"); sparkle(x, 70, 1730, 18); sparkle(x, 960, 1650, 22); sparkle(x, 1150, 1700, 12); sparkle(x, 600, 1700, 14) },
+    head(x, W) { ticket(x, 0, 60, 715, 300, 534, "#f3ece6", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 262, 145, 4); nStackC(x, 262, 162, 190, "#8a2a4a");
       x.fillStyle = "#8e2a4a"; x.font = "600 64px 'Cormorant Garamond'"; x.textAlign = "center"; x.fillText("29", 622, 142); x.font = "600 52px 'Cormorant Garamond'"; x.fillText("OGOS", 622, 218); x.font = "600 64px 'Cormorant Garamond'"; x.fillText("2027", 622, 300) } },
 
-  { name: "Hati Taman", W: 1200, H: 1800, rects: [[100, 200, 680, 540], [100, 915, 680, 540]],
+  { name: "Hati Taman", W: 1200, H: 1800, rects: [[110, 180, 680, 530], [110, 905, 680, 540]],
     back(x, W, H, s) { x.drawImage(paintBg(W, H, "garden", "#2e3127", ["#2a2f22", "#3b4030", "#4c4a35", "#5b5a44", "#6e5f4e", "#2f3a2c", "#8a7a68", "#b49a9a", "#7d8a6a"], { blobs: 320, bs: 4, strokes: 700, sa: .16, sw: 10 }), 0, 0);
       const v = x.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1100); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.45)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
       lily(x, 720, 60, 90, .2, "#f2a6be", "#c2456f"); lily(x, 30, 760, 80, 1, "#f2a6be", "#c2456f");
-      x.__h = [heartFrame(x, 440, 470, 800, 650, "#f2c4d2", s), heartFrame(x, 440, 1185, 800, 650, "#f2c4d2", s)] },
+      x.__h = [heartFrame(x, 450, 445, 790, 650, "#f2c4d2", s), heartFrame(x, 450, 1175, 790, 660, "#f2c4d2", s)] },
     photo(x, s, r, i) { const P = x.__h[i]; x.save(); pathPts(x, P); x.clip(); const xs = P.map(p => p[0]), ys = P.map(p => p[1]), X = Math.min(...xs), Y = Math.min(...ys); drawCover(x, s, X, Y, Math.max(...xs) - X, Math.max(...ys) - Y); x.restore() },
-    over(x, W, H) { stampCard(x, 1010, 1180, 260, 300, -.1, "#8d8fb0", "#f3e6c4", "#c9a36a"); stampCard(x, 960, 1560, 230, 280, .12, "#d9cbb6", "#8f7ad1", "#5a4a9a"); lily(x, 1100, 1390, 80, .8, "#f2a6be", "#c2456f");
+    over(x, W, H) { leafSpray(x, 1190, 1420, 940, 760, "#7d9a6a"); leafSpray(x, 860, 1400, 1100, 820, "#6f8a5a"); lily(x, 1010, 930, 125, .3, "#f6ecd2", "#d9c08a"); lily(x, 1110, 1150, 105, 1.2, "#f2a6be", "#c2456f"); lily(x, 960, 1170, 80, 2.2, "#f6ecd2", "#d9c08a"); lily(x, 875, 1320, 85, .6, "#f2a6be", "#c2456f");
+      stampCard(x, 1060, 1490, 250, 200, .32, "#8d8fb0", "#f3e6c4", "#c9a36a"); stampCard(x, 850, 1640, 185, 250, -.08, "#d9cbb6", "#8f7ad1", "#5a4a9a");
       fan(x, 190, 1720, 230, -.35, "#e8dcef", "#b9a3cf", "#cbb7d9"); sparkle(x, 70, 1730, 18); sparkle(x, 600, 1700, 20); sparkle(x, 1150, 1730, 14) },
-    head(x, W) { vTicket(x, 885, 0, 285, 800, 560, "#f6efe9", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 52px 'Cormorant Garamond'"; spaced(x, "WEDDING", 1027, 110, 3);
-      x.save(); x.translate(1027, 330); if (A.nama) { const c = tint(A.nama, "#8a2a4a"), h = 300, w = h * c.width / c.height; x.drawImage(c, -w / 2, -h / 2, w, h) } x.restore();
-      x.fillStyle = "#8e2a4a"; x.font = "600 60px 'Cormorant Garamond'"; x.fillText("29", 1027, 640); x.font = "600 46px 'Cormorant Garamond'"; x.fillText("OGOS", 1027, 702); x.font = "600 56px 'Cormorant Garamond'"; x.fillText("2027", 1027, 770) } },
+    head(x, W) { vTicket(x, 905, 0, 295, 700, 500, "#f6efe9", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 46px 'Cormorant Garamond'"; spaced(x, "WEDDING", 1052, 100, 3);
+      nStackC(x, 1052, 145, 190, "#8a2a4a");
+      x.fillStyle = "#8e2a4a"; x.font = "600 56px 'Cormorant Garamond'"; x.fillText("29", 1052, 470); x.font = "600 50px 'Cormorant Garamond'"; x.fillText("OGOS", 1052, 558); x.font = "600 56px 'Cormorant Garamond'"; x.fillText("2027", 1052, 640) } },
 
-  { name: "Reben Bunga", W: 1200, H: 1800, rects: [[186, 520, 828, 828]],
+  { name: "Reben Bunga", W: 1200, H: 1800, rects: [[190, 505, 826, 830]],
     back(x, W, H) { x.drawImage(paintBg(W, H, "petal", "#d97a8a", ["#e8879f", "#f2a0a8", "#d9537a", "#f6c38a", "#e4b55a", "#8aa36a", "#f7d6c9", "#c94a6a", "#b23a5a"], { small: 22, blobs: 120, bs: 5, bs2: 3, strokes: 900, sa: .14, sw: 14, sl: 50 }), 0, 0);
-      stampEdge(x, 96, 432, 1008, 1100, "#f3c2cd", 14, 34, (o, R) => { o.fillStyle = "#f6cfd8"; o.fillRect(R + 30, R + 30, 1008 - 60, 1100 - 60); o.globalCompositeOperation = "destination-out"; for (let i = 40; i < 1008 - 20; i += 34) { [[R + i, R + 22], [R + i, R + 1100 - 22]].forEach(([a, b]) => { o.beginPath(); o.arc(a, b, 5, 0, 7); o.fill() }) } for (let j = 40; j < 1100 - 20; j += 34) { [[R + 22, R + j], [R + 1008 - 22, R + j]].forEach(([a, b]) => { o.beginPath(); o.arc(a, b, 5, 0, 7); o.fill() }) } }) },
+      const SW2 = 1012, SH2 = 1010; stampEdge(x, 100, 432, SW2, SH2, "#f3c2cd", 14, 34, (o, R) => { o.fillStyle = "#f6cfd8"; o.fillRect(R + 30, R + 30, SW2 - 60, SH2 - 60); o.globalCompositeOperation = "destination-out"; for (let i = 40; i < SW2 - 20; i += 34) { [[R + i, R + 22], [R + i, R + SH2 - 22]].forEach(([a, b]) => { o.beginPath(); o.arc(a, b, 5, 0, 7); o.fill() }) } for (let j = 40; j < SH2 - 20; j += 34) { [[R + 22, R + j], [R + SW2 - 22, R + j]].forEach(([a, b]) => { o.beginPath(); o.arc(a, b, 5, 0, 7); o.fill() }) } }) },
     photo(x, s, r) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(...r, 22) : x.rect(...r); x.clip(); drawCover(x, s, ...r); x.restore() },
-    over(x, W, H) { fan(x, 260, 330, 180, -.5, "#a9d9b6", "#f2a6be", "#5a3a2a"); fan(x, 1000, 300, 180, .45, "#a9d9b6", "#f2a6be", "#5a3a2a") },
+    over(x, W, H) { fan(x, 260, 330, 180, -.5, "#a9d9b6", "#f2a6be", "#5a3a2a"); fan(x, 985, 300, 180, .45, "#a9d9b6", "#f2a6be", "#5a3a2a") },
     head(x, W) {
       x.save(); x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 12; x.shadowOffsetY = 6;
       x.fillStyle = "#b02a5c"; x.beginPath(); x.moveTo(200, 210); x.lineTo(290, 200); x.lineTo(290, 420); x.lineTo(200, 440); x.quadraticCurveTo(170, 330, 200, 210); x.fill(); x.beginPath(); x.moveTo(1000, 230); x.lineTo(1080, 250); x.quadraticCurveTo(1060, 360, 1100, 470); x.lineTo(1000, 440); x.fill();
       const g = x.createLinearGradient(0, 180, 0, 440); g.addColorStop(0, "#f04f8a"); g.addColorStop(1, "#c93468"); x.fillStyle = g; x.beginPath(); x.moveTo(260, 185); x.quadraticCurveTo(620, 150, 1030, 215); x.lineTo(1030, 440); x.quadraticCurveTo(620, 380, 260, 420); x.closePath(); x.fill(); x.restore();
       x.fillStyle = "#ffffff"; x.textAlign = "center"; x.font = "600 54px 'Cormorant Garamond'"; spaced(x, "WEDDING", W / 2, 120, 3); x.font = "600 40px 'Cormorant Garamond'"; x.fillText("OF", W / 2, 170);
       x.save(); x.shadowColor = "rgba(240,255,150,.8)"; x.shadowBlur = 18; namesLineAt(x, W / 2 + 10, 305, 720, "#f4f9b0", "center"); x.restore() },
-    foot(x, W, H) { x.fillStyle = "#8a1f3a"; x.textAlign = "center"; x.font = "700 60px 'Cormorant Garamond'"; x.fillText("29 . 08 . 2027", W / 2, 1450); sparkle(x, 120, 1680, 20); sparkle(x, 1080, 1640, 16) } },
+    foot(x, W, H) { x.fillStyle = "#8a1f3a"; x.textAlign = "center"; x.font = "700 56px 'Cormorant Garamond'"; x.fillText("29 . 08 . 2027", 585, 1395); sparkle(x, 120, 1680, 20); sparkle(x, 1080, 1640, 16) } },
 
-  { name: "Tiket Hijau", W: 1200, H: 1800, rects: [[150, 460, 900, 900]],
+  { name: "Tiket Hijau", W: 1200, H: 1800, rects: [[150, 456, 926, 924]],
     back(x, W, H) { x.drawImage(paintBg(W, H, "moss", "#5c7a44", ["#4f6b3a", "#5f7a45", "#6e8a50", "#3f5a30", "#7d9a5c", "#a9bb8a"], { blobs: 280, bs: 5, strokes: 900, sa: .16, sw: 7, sl: 26, ang: 0 }), 0, 0);
       const r = mkRand(12); x.strokeStyle = "rgba(255,255,255,.55)"; x.lineCap = "round"; for (let i = 0; i < 140; i++) { x.lineWidth = 2 + r() * 4; const X = r() * W, Y = r() * H; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + 10 + r() * 22, Y + r() * 4); x.stroke() }
-      x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = "#58542f"; x.fillRect(120, 428, 960, 1080); x.restore() },
-    over(x, W, H) { lacePeonyBand(x, W, H, 1440); paperclip(x, 110, 380, 230, .45, "#b9a37a"); flowerDahlia(x, 1010, 1600, 210, .3, "#c23a46", "#5c0a16"); flowerDahlia(x, 1150, 1470, 120, 1.1, "#b02a3a", "#4a0610"); lily(x, 140, 1640, 110, .5, "#f3eee4", "#c9b99a"); stampCard(x, 1030, 210, 220, 270, .18, "#d9cbb6", "#c23a46", "#5c0a16") },
-    head(x, W) { ticket(x, 0, 55, 715, 300, 534, "#f4ece2", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 262, 145, 4); namesLineAt(x, 262, 245, 440, "#7a1424", "center");
+      x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = "#58542f"; x.fillRect(120, 420, 986, 985); x.restore() },
+    over(x, W, H) { lacePeonyBand(x, W, H, 1440); paperclip(x, 110, 380, 230, .45, "#b9a37a"); flowerDahlia(x, 1010, 1600, 210, .3, "#c23a46", "#5c0a16"); flowerDahlia(x, 1150, 1470, 120, 1.1, "#b02a3a", "#4a0610"); lily(x, 175, 1610, 155, .5, "#f3eee4", "#c9b99a"); stampCard(x, 910, 315, 190, 230, .12, "#d9cbb6", "#c23a46", "#5c0a16") },
+    head(x, W) { ticket(x, 0, 55, 715, 300, 534, "#f4ece2", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 70px 'Cormorant Garamond'"; spaced(x, "WEDDING", 255, 140, 4); nStackC(x, 255, 160, 185, "#7a1424");
       x.fillStyle = "#7a1424"; x.font = "600 64px 'Cormorant Garamond'"; x.fillText("29", 622, 137); x.font = "600 52px 'Cormorant Garamond'"; x.fillText("OGOS", 622, 213); x.font = "600 64px 'Cormorant Garamond'"; x.fillText("2027", 622, 295) } },
 
-  { name: "Setem Burgundy", W: 1200, H: 1800, rects: [[140, 600, 920, 920]],
+  { name: "Setem Burgundy", W: 1200, H: 1600, rects: [[130, 464, 944, 940]],
     back(x, W, H) { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#8a2a36"); g.addColorStop(.5, "#6e1a27"); g.addColorStop(1, "#4a0d16"); x.fillStyle = g; x.fillRect(0, 0, W, H); grain(x, W, H, 1);
-      stampEdge(x, 70, 300, 1060, 1320, "#efe4cf", 18, 46, (o, R) => dotsInside(o, R, 1060, 1320, "rgba(255,255,255,.85)", 26)) },
+      stampEdge(x, 30, 170, 1120, 1300, "#efe4cf", 18, 46, (o, R) => dotsInside(o, R, 1120, 1300, "rgba(255,255,255,.85)", 26)) },
     photo(x, s, r) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(...r, 24) : x.rect(...r); x.clip(); drawCover(x, s, ...r); x.restore() },
-    over(x, W, H) { paperclip(x, 120, 230, 260, .55, "#9c8e74"); kraftTag(x, 1110, 360, 115); sparkle(x, 180, 120, 18); sparkle(x, 1040, 90, 24); sparkle(x, 140, 1700, 26); sparkle(x, 1060, 1690, 20) },
-    head(x, W) { x.fillStyle = "#f3e9da"; x.textAlign = "center"; x.font = "400 76px 'Pinyon Script'"; x.fillText("The Beginning of Forever", W / 2, 140); x.font = "400 48px 'Courier Prime'"; spaced(x, "WEDDING OF", W / 2, 225, 6);
-      namesLineAt(x, W / 2, 430, 720, "#5a0f19", "center"); x.fillStyle = "#5a0f19"; x.font = "600 58px 'Cormorant Garamond'"; x.textAlign = "center"; x.fillText("29 .08. 2027", W / 2, 550) } },
+    over(x, W, H) { paperclip(x, 110, 225, 250, .55, "#9c8e74"); kraftTag(x, 1100, 205, 100); sparkle(x, 185, 60, 18); sparkle(x, 960, 70, 20); sparkle(x, 140, 1545, 26); sparkle(x, 960, 1550, 20) },
+    head(x, W) { x.fillStyle = "#f3e9da"; x.textAlign = "center"; fit(x, "The Beginning of Forever", 600, 40, "400 76px 'Pinyon Script'", 700, 0, "center", 70); x.font = "400 40px 'Courier Prime'"; spaced(x, "WEDDING OF", 615, 118, 5);
+      namesLineAt(x, 590, 295, 700, "#5a0f19", "center"); x.fillStyle = "#5a0f19"; x.font = "600 46px 'Cormorant Garamond'"; x.textAlign = "center"; x.fillText("29 .08. 2027", 578, 412) } },
 
-  { name: "Setem Strip", rects: [[70, 470, 460, 440], [70, 1010, 460, 440]],
+  { name: "Setem Strip", rects: [[70, 480, 460, 482], [70, 1037, 460, 482]],
     back(x, W, H) { for (let X = 0; X < W; X += 12) { x.fillStyle = (X / 12) % 2 ? "#5c1520" : "#4a0f19"; x.fillRect(X, 0, 12, H) } grain(x, W, H, 1);
-      stampEdge(x, 30, 430, 540, 1060, "#f3e8da", 16, 40) },
-    over(x, W, H) { x.fillStyle = "#4a0f19"; for (let X = 20; X <= 580; X += 40) { x.beginPath(); x.arc(X, 960, 11, 0, 7); x.fill() } x.fillRect(20, 958, 560, 4); kraftTag(x, 70, 420, 46) },
-    head(x, W) { x.fillStyle = "#f3e9da"; x.textAlign = "center"; x.font = "400 50px 'Pinyon Script'"; x.fillText("The Beginning of Forever", W / 2, 120); x.font = "400 30px 'Courier Prime'"; spaced(x, "WEDDING OF", W / 2, 180, 5); namesLineAt(x, W / 2, 285, 440, "#f3e9da", "center") },
-    foot(x, W, H) { x.fillStyle = "#f3e9da"; x.font = "400 34px 'Courier Prime'"; spaced(x, "29.08.2027", W / 2, 1650, 4); sparkle(x, 90, 1730, 14); sparkle(x, 510, 1720, 18) } },
+      stampEdge(x, 30, 440, 540, 1110, "#f3e8da", 16, 40) },
+    over(x, W, H) { x.fillStyle = "#4a0f19"; for (let X = 20; X <= 580; X += 40) { x.beginPath(); x.arc(X, 995, 11, 0, 7); x.fill() } x.fillRect(20, 993, 560, 4); kraftTag(x, 120, 405, 46) },
+    head(x, W) { x.fillStyle = "#f3e9da"; x.textAlign = "center"; x.font = "400 50px 'Pinyon Script'"; x.fillText("The Beginning of Forever", W / 2, 140); x.font = "400 30px 'Courier Prime'"; spaced(x, "WEDDING OF", W / 2, 205, 5); namesLineAt(x, W / 2, 300, 440, "#f3e9da", "center") },
+    foot(x, W, H) { x.fillStyle = "#f3e9da"; x.font = "400 34px 'Courier Prime'"; spaced(x, "29.08.2027", W / 2, 1625, 4); sparkle(x, 90, 1730, 14); sparkle(x, 510, 1720, 18) } },
 
+  { name: "Setem Taman", W: 1800, H: 1200, rects: [[184, 110, 560, 560], [860, 536, 560, 544]],
+    back(x, W, H) { x.drawImage(paintBg(W, H, "garden", "#2e3127", ["#2a2f22", "#3b4030", "#4c4a35", "#5b5a44", "#6e5f4e", "#2f3a2c", "#8a7a68", "#b49a9a", "#7d8a6a"], { blobs: 320, bs: 4, strokes: 700, sa: .16, sw: 10 }), 0, 0);
+      const v = x.createRadialGradient(650, 600, 250, 650, 600, 1000); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.45)"); x.fillStyle = v; x.fillRect(0, 0, W, H);
+      linen(x, 1300, 0, 500, H, "#6e4a3c"); { const r = mkRand(31); for (let X = 1300; X < W; X += 6) { x.fillStyle = `rgba(${r() < .5 ? "255,235,220" : "40,20,10"},${.05 + r() * .12})`; x.fillRect(X, 0, 3 + r() * 5, H) } }
+      stampEdge(x, 150, 78, 628, 624, "#f2cfc6", 16, 40); stampEdge(x, 828, 502, 624, 612, "#f2cfc6", 16, 40) },
+    photo(x, s, r) { x.save(); x.beginPath(); x.roundRect ? x.roundRect(...r, 14) : x.rect(...r); x.clip(); drawCover(x, s, ...r); x.restore() },
+    over(x, W, H) { stampCard(x, 850, 395, 170, 200, .32, "#d9cbb6", "#e58fb0", "#a0456a"); stampCard(x, 1220, 190, 185, 225, .35, "#d9cbb6", "#8f7ad1", "#5a4a9a");
+      lily(x, 990, 45, 55, .3, "#f2a6be", "#c2456f"); lily(x, 1245, 390, 62, 1, "#f2a6be", "#c2456f");
+      fan(x, 175, 1235, 470, .22, "#e8dcef", "#b9a3cf", "#cbb7d9"); sparkle(x, 560, 1150, 16); sparkle(x, 1440, 1150, 14) },
+    head(x, W) { vTicket(x, 1480, 40, 240, 560, 370, "#f6efe9", "#7a2a40"); x.fillStyle = "#1a1a1a"; x.textAlign = "center"; x.font = "600 40px 'Cormorant Garamond'"; spaced(x, "WEDDING", 1600, 100, 3);
+      nStackC(x, 1600, 118, 150, "#8a2a4a");
+      x.fillStyle = "#8e2a4a"; x.font = "600 50px 'Cormorant Garamond'"; x.fillText("29", 1600, 390); x.font = "600 44px 'Cormorant Garamond'"; x.fillText("OGOS", 1600, 470); x.font = "600 50px 'Cormorant Garamond'"; x.fillText("2027", 1600, 535) } },
   { name: "Kalendar Sutera", W: 1800, H: 1200, rects: [[677, 106, 441, 438], [151, 642, 438, 438]],
     back(x, W, H) { silkBg(x, W, H, 0, 1270, "#1d3a66", "#0d1d38", "#9cc0ef", 3); glitter(x, 0, 0, 1270, H, 600, 4); silkBg(x, W, H, 1270, 530, "#dfe6f1", "#9fb0c8", "#ffffff", 7);
       [[677, 106], [151, 642]].forEach(([X, Y]) => stampEdge(x, X - 40, Y - 40, 521, 518, "#ffffff", 9, 20)) },
@@ -3190,128 +3595,165 @@ function goldTendril(x, P, curl) {
 const W8 = "#fff";
 /* the couple's names from the name files (nama-baris.png one line, nama.png stacked), in white */
 function nLine(x, cx, cy, w) { namesLineAt(x, cx, cy, w, "#fff", "center") }
+function nStackC(x, cx, top, h, color) { if (!A.nama) { namesLineAt(x, cx, top + h / 2, h * 2.2, color, "center"); return } const c = tint(A.nama, color), w = h * c.width / c.height; x.drawImage(c, cx - w / 2, top, w, h) }
 function nStack(x, cx, top, h) { if (!A.nama) { nLine(x, cx, top + h / 2, h * 2.2); return } const c = tint(A.nama, "#fff"), w = h * c.width / c.height; x.drawImage(c, cx - w / 2, top, w, h) }
 /* the couple's own monogram (initial.png), in white; false if the file is missing */
 function mono(x, cx, cy, h) { if (!A.mono) return false; const c = tint(A.mono, "#fff"), w = h * c.width / c.height; x.drawImage(c, cx - w / 2, cy - h / 2, w, h); return true }
+/* text fitted to a measured box: the ink width becomes exactly w (size follows the reference, whatever font loads) */
+function fit(x, t, cx, y, font, w, gap = 0, align = "center", h = 0) {
+  x.font = font; const ch = [...t]; let tot, ws; const mm = x.measureText(t), ih = (mm.actualBoundingBoxAscent || 0) + (mm.actualBoundingBoxDescent || 0);
+  if (gap) { ws = ch.map(c => x.measureText(c).width); tot = ws.reduce((a, b) => a + b, 0) + gap * (ch.length - 1) }
+  else tot = Math.max(mm.width, (mm.actualBoundingBoxLeft || 0) + (mm.actualBoundingBoxRight || 0));
+  let k = w / tot; if (h && ih) k = Math.min(k, h / ih); x.save(); x.translate(cx, y); x.scale(k, k); x.textAlign = "left";
+  let px = align === "center" ? -tot / 2 : align === "right" ? -tot : 0;
+  if (gap) ch.forEach((c, i) => { x.fillText(c, px, 0); px += ws[i] + gap }); else { const m = x.measureText(t); x.fillText(t, px + (m.actualBoundingBoxLeft || 0), 0) }
+  x.restore();
+}
+/* text on an arc whose length is fitted to len */
+function arcFit(x, t, cx, cy, r, mid, gap, font, len, bottom) {
+  x.font = font; const ws = [...t].map(c => x.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), k = len / tot;
+  x.font = font.replace(/(\d+(?:\.\d+)?)px/, (m, n) => (n * k).toFixed(1) + "px"); arcText(x, t, cx, cy, r, mid, gap * k, bottom);
+}
+/* hashtag sized like the reference: reference width scaled by length */
+const HT = "#SyazWantsNazura";
+function tag(x, cx, y, font, refW, refLen, gap = 0) { fit(x, HT, cx, y, font, refW * HT.length / refLen, gap) }
+/* names split around the monogram: "Syazwan  [mono]  Nazura" */
+function nSplit(x, cx, cy, gap, h) {
+  if (!A.baris) { nLine(x, cx, cy, gap * 3.2); return }
+  const c = tint(A.baris, "#fff"), k = h / c.height, a = Math.round(c.width * .472), b = Math.round(c.width * .632);
+  x.drawImage(c, 0, 0, a, c.height, cx - gap / 2 - a * k, cy - h / 2, a * k, h);
+  x.drawImage(c, b, 0, c.width - b, c.height, cx + gap / 2, cy - h / 2, (c.width - b) * k, h);
+}
+function rot(x, cx, cy, a, f) { x.save(); x.translate(cx, cy); x.rotate(a); f(); x.restore() }
+function zoom(x, ox, oy, s, f) { x.save(); x.translate(ox, oy); x.scale(s, s); x.translate(-ox, -oy); f(); x.restore() }
 const STORY = [
   { name: "Our Love Story", W: SW, H: SH, rects: SR, bg: "#2a2420",
     over(x) {
       vign(x, .35, .55);
-      const r = mkRand(3);
-      /* top-left cluster */
-      goldTendril(x, [[300, 170], [380, 120], [470, 60], [560, 70]], 1);
-      pearlLeaf(x, 250, 300, 230, .35, .3); pearlLeaf(x, 120, 380, 210, 1.2, .2); pearlLeaf(x, 330, 150, 200, -.25, .25); pearlLeaf(x, 40, 480, 180, 1.45, .3);
-      pearlBud(x, 420, 250, 34, .9); pearlBud(x, 230, 470, 30, 2.2);
-      pearlBloom(x, 60, 330, 120, .5); pearlBloom(x, 300, 110, 125, .2); pearlBloom(x, 90, 70, 150, -.2); pearlBloom(x, 250, 360, 72, 1.1);
-      /* bottom-right cluster */
-      goldTendril(x, [[990, 1400], [940, 1360], [900, 1320], [910, 1260]], -1);
-      pearlLeaf(x, 1000, 1500, 210, -2.2, .3); pearlLeaf(x, 1060, 1430, 200, -1.75, .25); pearlLeaf(x, 900, 1860, 190, -2.75, .2); pearlLeaf(x, 940, 1650, 160, -2.5, .3);
-      pearlBud(x, 860, 1520, 30, -2.0); pearlBud(x, 760, 1890, 26, -1.2);
-      pearlBloom(x, 1050, 1560, 118, .3); pearlBloom(x, 1010, 1415, 62, 1.4); pearlBloom(x, 870, 1890, 105, -.1); pearlBloom(x, 1030, 1810, 150, .6);
+      /* top-left cluster: to x≈490 (tendril), blooms to x≈260, y≈480 */
+      zoom(x, 0, 0, .8, () => {
+        goldTendril(x, [[300, 170], [380, 120], [470, 60], [600, 40]], 1);
+        pearlLeaf(x, 250, 300, 230, .35, .3); pearlLeaf(x, 120, 380, 210, 1.2, .2); pearlLeaf(x, 330, 150, 200, -.25, .25); pearlLeaf(x, 40, 480, 180, 1.45, .3);
+        pearlBud(x, 420, 250, 34, .9); pearlBud(x, 230, 470, 30, 2.2);
+        pearlBloom(x, 60, 330, 120, .5); pearlBloom(x, 300, 110, 125, .2); pearlBloom(x, 90, 70, 150, -.2); pearlBloom(x, 250, 360, 72, 1.1);
+      });
+      /* bottom-right cluster: x≈750→1080, y≈1400→1920 */
+      zoom(x, 1080, 1920, .76, () => {
+        goldTendril(x, [[990, 1400], [940, 1360], [900, 1320], [910, 1260]], -1);
+        pearlLeaf(x, 1000, 1500, 210, -2.2, .3); pearlLeaf(x, 1060, 1430, 200, -1.75, .25); pearlLeaf(x, 900, 1860, 190, -2.75, .2); pearlLeaf(x, 940, 1650, 160, -2.5, .3);
+        pearlBud(x, 860, 1520, 30, -2.0); pearlBud(x, 760, 1890, 26, -1.2);
+        pearlBloom(x, 1050, 1560, 118, .3); pearlBloom(x, 1010, 1415, 62, 1.4); pearlBloom(x, 870, 1890, 105, -.1); pearlBloom(x, 1030, 1810, 150, .6);
+      });
       x.fillStyle = W8; glow(x);
-      if (!mono(x, 540, 245, 290)) { txt(x, "S", 500, 330, "400 280px 'Bodoni Moda'"); txt(x, "N", 610, 350, "400 170px 'Bodoni Moda'");
-      x.strokeStyle = W8; x.lineWidth = 4; x.beginPath(); x.moveTo(410, 380); x.bezierCurveTo(520, 430, 680, 420, 700, 340); x.bezierCurveTo(712, 300, 668, 290, 660, 320); x.stroke() }
-      sp(x, "#SyazWantsNazura", 540, 455, "500 46px 'Cormorant Garamond'", 3, 760);
-      x.font = "400 74px 'Bodoni Moda'"; arcText(x, "OUR LOVE STORY", 540, 2330, 790, -Math.PI / 2, 8);
-      nLine(x, 540, 1695, 720);
-      sp(x, "29.08.2027", 540, 1860, "500 54px 'Cormorant Garamond'", 6);
+      if (!mono(x, 595, 195, 200)) fit(x, "SN", 595, 270, "400 200px 'Bodoni Moda'", 190);
+      tag(x, 590, 360, "500 40px 'Cormorant Garamond'", 330, 13, 2);
+      arcFit(x, "OUR LOVE STORY", 535, 2000, 450, -Math.PI / 2, 4, "400 64px 'Bodoni Moda'", 590);
+      nLine(x, 535, 1697, 450);
+      fit(x, "29.08.2027", 530, 1877, "500 48px 'Cormorant Garamond'", 220, 6);
     } },
   { name: "Ikatan Cinta", W: SW, H: SH, rects: SR, bg: "#1f2a22",
     over(x) {
       vign(x, .4, .45);
-      wcCluster(x, 70, 420, 70, 3, [WC.pink, WC.rose, WC.pink], 11); wcCluster(x, 90, 800, 80, 4, [WC.pink, WC.white, WC.rose], 12); wcCluster(x, 60, 1180, 70, 3, [WC.white, WC.pink, WC.lilac], 13);
-      wcCluster(x, 70, 1560, 80, 4, [WC.lilac, WC.blue, WC.lilac], 14); vine(x, [[30, 1920], [60, 1700], [10, 1500], [60, 1300]], { stem: "#7a9a6a", leaf: 30, leafFill: "rgba(122,163,106,.8)", n: 8, buds: .5, br: 14, cols: [WC.lilac, WC.blue] }, 15);
-      wcCluster(x, 300, 1880, 70, 3, [WC.butter, WC.pink, WC.blue], 16, .9); wcCluster(x, 620, 1890, 80, 4, [WC.pink, WC.blue, WC.rose, WC.white], 17, .9); wcCluster(x, 950, 1900, 70, 3, [WC.white, WC.butter, WC.pink], 18, .9);
+      /* left column x 0→340, y 170→1500; bottom row y 1600→1920 */
+      wcCluster(x, 40, 290, 80, 3, [WC.pink, WC.rose, WC.pink], 11, 1.1); wcCluster(x, 230, 570, 90, 4, [WC.pink, WC.white, WC.rose], 12);
+      wcCluster(x, 90, 820, 70, 3, [WC.white, WC.pink, WC.butter], 13); wcCluster(x, 110, 965, 70, 3, [WC.pink, WC.rose, WC.white], 51);
+      wcCluster(x, 40, 1230, 70, 3, [WC.lilac, WC.blue, WC.white], 14); wcCluster(x, 50, 1400, 70, 3, [WC.lilac, WC.white], 52);
+      vine(x, [[30, 1920], [60, 1700], [10, 1500], [60, 1300]], { stem: "#7a9a6a", leaf: 30, leafFill: "rgba(122,163,106,.8)", n: 8, buds: .5, br: 14, cols: [WC.lilac, WC.blue] }, 15);
+      vine(x, [[300, 1920], [320, 1760], [280, 1680], [330, 1600]], { stem: "#7a9a6a", leaf: 26, leafFill: "rgba(122,163,106,.8)", n: 6, buds: .5, br: 12, cols: [WC.blue, WC.lilac] }, 53);
+      wcCluster(x, 190, 1850, 70, 3, [WC.pink, WC.rose, WC.white], 16, .9); wcCluster(x, 510, 1830, 70, 3, [WC.blue, WC.lilac], 17, .9);
+      wcCluster(x, 640, 1850, 70, 3, [WC.pink, WC.rose], 54, .9); wcCluster(x, 830, 1890, 50, 2, [WC.butter, WC.white], 55, .8); wcCluster(x, 990, 1870, 70, 3, [WC.white, WC.pink], 18, .9);
       x.fillStyle = W8; glow(x);
-      x.font = "400 120px Allison"; arcText(x, "Ikatan Cinta", 540, 600, 450, -Math.PI / 2, 22);
-      if (!mono(x, 540, 300, 240)) { txt(x, "S", 488, 335, "600 230px 'Bodoni Moda'"); txt(x, "N", 590, 380, "600 230px 'Bodoni Moda'") }
-      nLine(x, 540, 478, 460);
-      ["29", "08", "27"].forEach((d, i) => txt(x, d, 1050, 1000 + i * 76, "400 80px 'Bodoni Moda'", 0, "right"));
-      sp(x, "#SyazWantsNazura", 540, 1540, "500 38px Montserrat", 2, 720);
+      arcFit(x, "Ikatan Cinta", 675, 808, 700, -1.74, 10, "400 110px Allison", 560);
+      if (!mono(x, 595, 270, 205)) fit(x, "SN", 595, 350, "600 200px 'Bodoni Moda'", 200);
+      rot(x, 590, 392, -.27, () => nLine(x, 0, 0, 320));
+      ["29", "08", "27"].forEach((d, i) => fit(x, d, 1060, 985 + i * 50, "400 60px 'Bodoni Moda'", 55, 0, "right"));
+      tag(x, 562, 1540, "500 30px Montserrat", 355, 16, 2);
     } },
   { name: "Ijab & Qabul", W: SW, H: SH, rects: SR, bg: "#1b1b1b",
     over(x) {
       vign(x, .3, .4);
-      wcCluster(x, 70, 120, 110, 7, [WC.rose, WC.pink, WC.lilac, WC.rose], 21); wcCluster(x, 1000, 170, 110, 7, [WC.rose, WC.lilac, WC.pink, WC.blue], 22);
-      wcCluster(x, 1030, 560, 60, 3, [WC.rose, WC.pink], 23, .8);
-      wcCluster(x, 120, 1850, 120, 7, [WC.pink, WC.rose, WC.lilac], 24); wcCluster(x, 540, 1890, 120, 6, [WC.rose, WC.pink, WC.coral], 25); wcCluster(x, 960, 1830, 120, 7, [WC.blue, WC.lilac, WC.pink, WC.rose], 26);
+      /* corners: TL x 0→170 y 0→530, TR x 800→1080 y 0→500, bottom band y 1500→1920 */
+      wcCluster(x, 70, 170, 100, 6, [WC.rose, WC.pink, WC.lilac, WC.rose], 21); wcCluster(x, 40, 440, 60, 3, [WC.pink, WC.rose], 56, .8);
+      wcCluster(x, 950, 170, 110, 7, [WC.rose, WC.lilac, WC.pink, WC.blue], 22); wcCluster(x, 1000, 420, 80, 4, [WC.pink, WC.rose], 23, .85); wcCluster(x, 1040, 580, 45, 2, [WC.white, WC.pink], 57, .7);
+      wcCluster(x, 90, 1620, 80, 4, [WC.pink, WC.rose], 58, .9); wcCluster(x, 100, 1820, 110, 6, [WC.pink, WC.rose, WC.lilac], 24);
+      wcCluster(x, 420, 1880, 100, 5, [WC.rose, WC.pink, WC.coral], 25); wcCluster(x, 640, 1860, 90, 4, [WC.pink, WC.white], 59);
+      wcCluster(x, 950, 1700, 90, 4, [WC.blue, WC.lilac], 60, .9); wcCluster(x, 1000, 1880, 100, 6, [WC.blue, WC.lilac, WC.pink, WC.rose], 26);
       x.fillStyle = W8; glow(x);
-      x.font = "700 70px 'Playfair Display'"; arcText(x, "IJAB & QABUL", 548, 250, 175, -Math.PI / 2 + .15, 6);
-      if (!mono(x, 548, 275, 220)) { txt(x, "S", 500, 330, "400 210px 'Bodoni Moda'"); txt(x, "N", 600, 330, "400 210px 'Bodoni Moda'") }
-      nStack(x, 540, 1150, 385);
-      sp(x, "#SyazWantsNazura", 540, 1580, "700 38px Quicksand", 7, 860);
-      ["29", "08", "27"].forEach((d, i) => txt(x, d, 1062, 930 + i * 66, "300 76px 'Cormorant Garamond'", 0, "right"));
+      arcFit(x, "IJAB & QABUL", 559, 282, 165, -2.0, 6, "700 70px 'Playfair Display'", 490);
+      if (!mono(x, 572, 232, 200)) fit(x, "SN", 572, 310, "400 160px 'Bodoni Moda'", 240);
+      nStack(x, 550, 1255, 245);
+      tag(x, 557, 1577, "700 38px Quicksand", 425, 21, 6);
+      ["29", "08", "27"].forEach((d, i) => fit(x, d, 1075, 920 + i * 48, "300 60px 'Cormorant Garamond'", 66, 0, "right"));
     } },
   { name: "Reben Putih", W: SW, H: SH, rects: SR, bg: "#151210",
     over(x) {
       vign(x, .45, .6, 640, 900);
       x.fillStyle = W8; glow(x);
-      if (!mono(x, 540, 160, 220)) { txt(x, "S", 505, 250, "400 220px 'Bodoni Moda'"); txt(x, "N", 600, 255, "400 230px 'Pinyon Script'");
-      x.strokeStyle = W8; x.lineWidth = 3.5; x.beginPath(); x.ellipse(560, 205, 110, 62, -.25, .3, 5.7); x.stroke() }
-      sp(x, "#SyazWantsNazura", 540, 290, "600 46px 'Cormorant Garamond'", 1, 760);
-      sp(x, "THE WEDDING OF", 470, 1390, "400 56px 'Bodoni Moda'", 1, 560);
-      nStack(x, 470, 1412, 355);
-      ribbon(x, 830, 1460, .9);
-      sp(x, "29.08.2027", 540, 1830, "600 52px 'Cormorant Garamond'", 5);
+      if (!mono(x, 563, 135, 215)) fit(x, "SN", 563, 200, "400 180px 'Bodoni Moda'", 200);
+      tag(x, 567, 300, "600 46px 'Cormorant Garamond'", 355, 17, 1);
+      fit(x, "THE WEDDING OF", 567, 1395, "400 56px 'Bodoni Moda'", 425, 1);
+      nStack(x, 572, 1430, 290);
+      ribbon(x, 790, 1455, .58);
+      fit(x, "29.08.2027", 570, 1820, "600 52px 'Cormorant Garamond'", 220, 5);
     } },
   { name: "Akad Cinta", W: SW, H: SH, rects: SR, bg: "#1d1712",
     over(x) {
       vign(x, .45, .6, 560, 820);
       x.fillStyle = W8; glow(x);
-      if (!mono(x, 540, 170, 250)) { txt(x, "S", 500, 190, "400 200px 'Pinyon Script'"); txt(x, "N", 600, 280, "400 200px 'Pinyon Script'");
-      x.strokeStyle = W8; x.lineWidth = 3; x.beginPath(); x.moveTo(380, 180); x.bezierCurveTo(470, 165, 640, 175, 760, 200); x.stroke() }
-      nLine(x, 540, 350, 460);
-      txt(x, "Akad Cinta", 540, 1600, "400 150px 'Monsieur La Doulaise'", 760);
-      txt(x, "Sampai Syurga", 540, 1700, "400 124px 'Playfair Display'", 820);
-      sp(x, "29.08.2027", 540, 1830, "400 44px 'Playfair Display'", 18);
+      if (!mono(x, 565, 165, 240)) fit(x, "SN", 565, 230, "400 200px 'Pinyon Script'", 300);
+      nLine(x, 562, 332, 315);
+      fit(x, "Akad Cinta", 562, 1600, "400 150px 'Monsieur La Doulaise'", 535, 0, "center", 125);
+      fit(x, "Sampai Syurga", 562, 1690, "400 124px 'Playfair Display'", 745);
+      fit(x, "29.08.2027", 565, 1830, "400 44px 'Playfair Display'", 390, 18);
     } },
   { name: "Ikatan Cinta Garis", W: SW, H: SH, rects: SR, bg: "#2d3b24",
     over(x) {
       vign(x, .3, .5);
       x.save(); glow(x, .3, 6);
-      lineFlower(x, 560, 50, 26, .3); lineVine(x, [[600, 0], [580, 40], [640, 60], [700, 20]], 31, 3, 0);
-      lineVine(x, [[1080, 0], [990, 160], [1080, 380], [1040, 580]], 32, 9, 26); lineVine(x, [[1080, 60], [940, 70], [930, 180], [980, 260]], 33, 5, 24); lineFlower(x, 1000, 90, 30, .5);
-      lineVine(x, [[0, 1920], [90, 1760], [-10, 1600], [60, 1440]], 34, 9, 26); lineVine(x, [[0, 1820], [120, 1860], [180, 1780], [230, 1900]], 35, 5, 24); lineFlower(x, 40, 1470, 26, .2);
-      lineVine(x, [[520, 1920], [540, 1880], [520, 1860], [530, 1830]], 36, 2, 24);
+      /* top flower, top-right vines x 820→1080 y 0→540, bottom-left vines x 0→250 y 1300→1920 */
+      lineFlower(x, 575, 55, 36, .3);
+      lineVine(x, [[1080, 0], [990, 160], [1060, 380], [1030, 560]], 32, 9, 26); lineVine(x, [[1080, 40], [900, 30], [880, 140], [930, 230]], 33, 5, 24);
+      lineFlower(x, 925, 80, 36, .5); lineFlower(x, 980, 425, 36, .2); lineFlower(x, 1030, 525, 34, .9);
+      lineVine(x, [[0, 1920], [90, 1760], [-10, 1560], [50, 1340]], 34, 9, 26); lineVine(x, [[0, 1800], [120, 1850], [180, 1780], [250, 1900]], 35, 5, 24);
+      lineFlower(x, 50, 1380, 34, .2); lineFlower(x, 100, 1480, 34, .6); lineFlower(x, 160, 1835, 36, .1); lineFlower(x, 520, 1862, 34, .4);
       x.restore();
       x.fillStyle = W8; glow(x);
-      if (!mono(x, 540, 180, 210)) { txt(x, "S", 500, 250, "600 190px 'Bodoni Moda'"); txt(x, "N", 590, 290, "600 190px 'Bodoni Moda'") }
-      x.save(); x.translate(540, 318); x.transform(1, 0, -.2, 1, 0, 0); sp(x, "#SyazWantsNazura", 0, 0, "500 44px Caveat", 3, 720); x.restore();
-      x.font = "400 190px Allison"; x.textAlign = "center"; x.lineWidth = 1.5; x.strokeStyle = W8; x.fillText("Ikatan Cinta", 540, 1560); x.shadowBlur = 0; x.strokeText("Ikatan Cinta", 540, 1560); glow(x);
-      nLine(x, 540, 1645, 520);
-      x.save(); x.translate(540, 1755); x.transform(1, 0, -.18, 1, 0, 0); txt(x, "29.08.2027", 0, 0, "400 50px Caveat"); x.restore();
+      if (!mono(x, 537, 195, 180)) fit(x, "SN", 535, 260, "600 150px 'Bodoni Moda'", 150);
+      x.save(); x.translate(543, 322); x.transform(1, 0, -.2, 1, 0, 0); tag(x, 0, 0, "500 44px Caveat", 405, 21, 3); x.restore();
+      x.font = "400 190px Allison"; { const m = x.measureText("Ikatan Cinta"), k = Math.min(480 / m.width, 125 / ((m.actualBoundingBoxAscent || 1) + (m.actualBoundingBoxDescent || 0))); x.save(); x.translate(580, 1555); x.scale(k, k); x.textAlign = "center"; x.fillText("Ikatan Cinta", 0, 0); x.shadowBlur = 0; x.lineWidth = 1.5 / k; x.strokeStyle = W8; x.strokeText("Ikatan Cinta", 0, 0); x.restore(); glow(x) }
+      nLine(x, 597, 1638, 405);
+      x.save(); x.translate(610, 1735); x.transform(1, 0, -.18, 1, 0, 0); fit(x, "29.08.2027", 0, 0, "400 50px Caveat", 280, 6); x.restore();
     } },
   { name: "The Wedding Of", W: SW, H: SH, rects: SR, bg: "#141c16",
     over(x) {
       vign(x, .5, .6, 560, 820);
       x.fillStyle = W8; glow(x);
-      x.font = "400 300px 'Monsieur La Doulaise'"; x.textAlign = "center";
-      const mT = x.measureText("T"), tc = Math.max(270, 45 + (mT.actualBoundingBoxLeft || 0)), hx = tc + 82;
-      x.fillText("T", tc, 260);
-      txt(x, "HE WEDDING OF", hx, 225, "400 96px 'Bodoni Moda'", 1035 - hx, "left");
-      nLine(x, 540, 1610, 900);
-      sp(x, "29.08.2027", 540, 1810, "300 60px Oswald", 8);
+      fit(x, "T", 275, 215, "400 300px 'Monsieur La Doulaise'", 230, 0, "center", 175);
+      fit(x, "HE WEDDING OF", 360, 215, "400 96px 'Bodoni Moda'", 600, 0, "left");
+      nLine(x, 535, 1610, 950);
+      fit(x, "29.08.2027", 565, 1790, "300 60px Oswald", 260, 8);
     } },
   { name: "Akad Cinta Bunga", W: SW, H: SH, rects: SR, bg: "#2b2e26",
     over(x) {
       vign(x, .4, .45);
       const cols = [WC.butter, WC.coral, WC.lilac, WC.white, WC.butter], st = { stem: "#6f8a5a", slw: 2.5, leaf: 32, leafFill: "rgba(122,163,106,.9)", n: 10, buds: .7, br: 22, cols, a: .95 };
-      vine(x, [[540, 375], [380, 345], [180, 355], [30, 440]], { ...st, n: 7, top: 44 }, 41); vine(x, [[540, 375], [700, 345], [900, 355], [1050, 440]], { ...st, n: 7, top: 44, cols: [WC.white, WC.butter, WC.lilac] }, 42);
-      vine(x, [[20, 430], [-10, 900], [60, 1300], [40, 1760]], { ...st, n: 16, cols: [WC.coral, WC.butter, WC.lilac, WC.white] }, 43); vine(x, [[1060, 430], [1090, 900], [1020, 1300], [1040, 1760]], { ...st, n: 16, cols: [WC.butter, WC.coral, WC.white, WC.lilac] }, 44);
-      wcCluster(x, 60, 600, 40, 2, [WC.white, WC.white], 45, .8); wcCluster(x, 1020, 600, 40, 2, [WC.white, WC.white], 46, .8); wcCluster(x, 90, 1260, 40, 2, [WC.white, WC.lilac], 47, .8); wcCluster(x, 990, 1260, 40, 2, [WC.white, WC.lilac], 48, .8);
-      vine(x, [[60, 1760], [300, 1740], [400, 1700], [540, 1730]], { ...st, n: 8, buds: .5, br: 14, cols: [WC.lilac] }, 49); vine(x, [[1020, 1760], [780, 1740], [680, 1700], [540, 1730]], { ...st, n: 8, buds: .5, br: 14, cols: [WC.lilac] }, 50);
+      /* top vines y≈220→310 leaving the middle for the names; side vines to y≈1750; bottom vines y≈1700 */
+      vine(x, [[410, 250], [300, 230], [160, 250], [30, 300]], { ...st, n: 6, top: 44, cols: [WC.butter, WC.lilac] }, 41); vine(x, [[670, 250], [780, 230], [920, 250], [1050, 300]], { ...st, n: 6, top: 44, cols: [WC.butter, WC.lilac] }, 42);
+      vine(x, [[30, 300], [-10, 800], [70, 1300], [40, 1750]], { ...st, n: 16, cols: [WC.coral, WC.butter, WC.lilac, WC.white] }, 43); vine(x, [[1050, 300], [1090, 800], [1010, 1300], [1040, 1750]], { ...st, n: 16, cols: [WC.butter, WC.coral, WC.white, WC.lilac] }, 44);
+      wcCluster(x, 50, 270, 40, 2, [WC.white, WC.white], 45, .8); wcCluster(x, 1030, 270, 40, 2, [WC.white, WC.white], 46, .8); wcCluster(x, 100, 1225, 40, 2, [WC.white, WC.white], 47, .85); wcCluster(x, 980, 1220, 40, 2, [WC.white, WC.white], 48, .85);
+      vine(x, [[40, 1740], [250, 1720], [380, 1680], [500, 1700]], { ...st, n: 8, buds: .5, br: 14, cols: [WC.lilac] }, 49); vine(x, [[1040, 1740], [830, 1720], [700, 1680], [580, 1700]], { ...st, n: 8, buds: .5, br: 14, cols: [WC.lilac] }, 50);
       x.fillStyle = W8; glow(x);
-      sp(x, "Akad Cinta", 540, 105, "400 104px 'Pinyon Script'", 14);
-      nLine(x, 540, 192, 500);
-      if (!mono(x, 540, 300, 100)) { txt(x, "S", 525, 320, "400 100px 'Pinyon Script'"); txt(x, "N", 556, 340, "400 76px 'Bodoni Moda'") }
-      x.font = "600 50px 'Cormorant Garamond'"; arcText(x, "29 AUGUST 2027", 540, 1000, 690, Math.PI / 2, 5, true);
-      txt(x, "#SyazWantsNazura", 540, 1880, "400 76px Satisfy");
+      fit(x, "Akad Cinta", 542, 80, "400 104px 'Pinyon Script'", 415, 14, "center", 80);
+      if (!mono(x, 537, 190, 150)) fit(x, "SN", 540, 225, "400 100px 'Pinyon Script'", 150);
+      nSplit(x, 542, 190, 160, 62);
+      arcFit(x, "29 AUGUST 2027", 540, 995, 700, Math.PI / 2, 5, "600 50px 'Cormorant Garamond'", 300, true);
+      tag(x, 540, 1880, "400 76px Satisfy", 260, 13);
     } }
 ];
 /* order: burgundy and light themes take turns */
-const ORDER = ["Kalendar Sutera", "Kalendar Coklat", "Burgundy Emas", "Minimalis", "Setem Burgundy", "Reben Bunga", "Baldu Bunga", "Reben Klasik", "Tiket Taman", "Tiket Renda", "Setem Strip", "The Wedding Post", "Hati Taman", "Tiket Hijau", "Our Love Story", "Ikatan Cinta", "Ijab & Qabul", "Reben Putih", "Akad Cinta", "Ikatan Cinta Garis", "The Wedding Of", "Akad Cinta Bunga"];
+const ORDER = ["Kalendar Sutera", "Kalendar Coklat", "Burgundy Emas", "Minimalis", "Setem Burgundy", "Reben Bunga", "Baldu Bunga", "Reben Klasik", "Tiket Taman", "Setem Taman", "Tiket Renda", "Setem Strip", "The Wedding Post", "Hati Taman", "Tiket Hijau", "Our Love Story", "Ikatan Cinta", "Ijab & Qabul", "Reben Putih", "Akad Cinta", "Ikatan Cinta Garis", "The Wedding Of", "Akad Cinta Bunga"];
 THEMES.sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
-const themes = () => PB.mode === "story" ? STORY : THEMES.filter(t => !t.need || A[t.need]);
+const themes = () => PB.mode === "story" ? (storyList().length ? storyList() : STORY) : boothList();
 const nShots = t => (t.rects || DEFR).length;
 const PHC = [];
 function phShot(i) {
@@ -3367,13 +3809,15 @@ async function pbStep3(t) {
   $("#pbAfter").hidden = false;
   if (!ok) { $("#pbGal").textContent = T("pbRetry"); $("#pbGal").onclick = async () => { $("#pbGal").disabled = true; try { await uploadOne(blob, "photobooth.jpg", "image/jpeg", "strip", ""); toast(T("tSentGal")); gotoStrips() } catch (e) { toast(T("tStillFail")) } $("#pbGal").disabled = false } }
   else $("#pbGal").onclick = gotoStrips;
-  $("#pbShare").onclick = async () => {
-    const file = new File([blob], "photobooth-syazwan-nazura.jpg", { type: "image/jpeg" });
-    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Syazwan & Nazura" }); return } } catch (e) { if (e && e.name === "AbortError") return }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-  };
+  $("#pbShare").onclick = () => saveToPhotos(blob, "photobooth-syazwan-nazura.jpg");
 }
 
+/* save a picture to the phone's photo gallery (share sheet → "Save Image"), not to Files */
+async function saveToPhotos(blob, name) {
+  const file = new File([blob], name, { type: blob.type || "image/jpeg" });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { toast(T("svHint")); await navigator.share({ files: [file] }); return true } } catch (e) { if (e && e.name === "AbortError") return false }
+  const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); toast(T("svDone")); return true;
+}
 /* ---------- IG Story: one photo → 9:16 story → share to Instagram ---------- */
 $("#stFile").onchange = async e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
@@ -3389,12 +3833,12 @@ async function stDone(t) {
    <div class="pb-wide"><button class="btn gold" id="stShare" style="width:100%">${T("stShare")}</button>
    <div class="pb-done" style="width:100%"><button class="btn ghost" id="stSave">${T("stSave")}</button><button class="btn ghost" id="stGalUp">${T("stToGal")}</button></div>
    <button class="lnk" id="stAgain" style="margin-top:12px">${T("stAgain")}</button></div>`;
-  const save = () => { const a = document.createElement("a"); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove() };
+  const save = () => saveToPhotos(blob, file.name);
   $("#stShare").onclick = async () => {
     try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return } } catch (e) { if (e && e.name === "AbortError") return }
-    save(); toast(T("stSaved"));
+    save();
   };
-  $("#stSave").onclick = () => { save(); toast(T("stSaved")) };
+  $("#stSave").onclick = save;
   $("#stGalUp").onclick = async () => {
     if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return }
     const b = $("#stGalUp"); b.disabled = true; b.textContent = T("sending");
@@ -3403,6 +3847,239 @@ async function stDone(t) {
   };
   $("#stAgain").onclick = () => { PB.shots = [null]; pbChoose() };
 }
+
+/* =====================================================================
+   FRAMES — order, delete, and the couple's own PNG frames (Mod Pengantin)
+   ===================================================================== */
+const FR = { cfg: null, img: {}, src: {}, th: {}, p: {} };
+STORY.forEach(t => t.key = t.name); THEMES.forEach(t => t.key = t.name);
+function frNorm(v) { v = v && typeof v === "object" ? v : {}; const k = a => Array.isArray(a) ? a.map(String) : []; return { s: { o: k((v.s || {}).o), h: k((v.s || {}).h) }, b: { o: k((v.b || {}).o), h: k((v.b || {}).h) }, c: Array.isArray(v.c) ? v.c.filter(c => c && c.f && c.id).map(c => ({ id: String(c.id), k: c.k === "b" ? "b" : "s", n: String(c.n || "Bingkai"), f: String(c.f) })) : [] } }
+try { FR.cfg = frNorm(JSON.parse(store.get("kk_fr") || "null")) } catch (e) { FR.cfg = frNorm() }
+function setFrames(v) { if (v === undefined) return; FR.cfg = frNorm(v); store.set("kk_fr", JSON.stringify(FR.cfg)); FR.cfg.c.forEach(frLoad) }
+function frLoad(c) {
+  if (FR.img[c.f]) return Promise.resolve(FR.img[c.f]); if (FR.p[c.f]) return FR.p[c.f];
+  return FR.p[c.f] = (async () => {
+    let src = FR.src[c.f] || localThumb[c.f];
+    if (!src) { if (!CFG.SCRIPT_URL || CFG.SCRIPT_URL === "demo") throw 0; const r = await fetch(CFG.SCRIPT_URL + "?action=frame&id=" + encodeURIComponent(c.f)); const j = await r.json(); if (!j.ok) throw 0; src = `data:${j.mime || "image/png"};base64,${j.data}` }
+    const im = await loadImg(src); if (!im) throw 0; FR.img[c.f] = im; frChanged(); return im;
+  })().catch(() => { delete FR.p[c.f]; return null });
+}
+/* transparent areas of a photobooth PNG become the photo slots (top → bottom, left → right) */
+function frHoles(im, W, H) {
+  const s = Math.min(1, 240 / Math.max(W, H)), w = Math.max(8, Math.round(W * s)), h = Math.max(8, Math.round(H * s)), c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d"); x.drawImage(im, 0, 0, w, h); const a = x.getImageData(0, 0, w, h).data, seen = new Uint8Array(w * h), out = [], k = W / w;
+  for (let i = 0; i < w * h; i++) {
+    if (seen[i] || a[i * 4 + 3] > 60) continue;
+    const q = [i]; seen[i] = 1; let n = 0, x0 = w, y0 = h, x1 = 0, y1 = 0;
+    while (q.length) { const j = q.pop(), px = j % w, py = (j / w) | 0; n++; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+      if (px > 0 && !seen[j - 1] && a[(j - 1) * 4 + 3] <= 60) { seen[j - 1] = 1; q.push(j - 1) } if (px < w - 1 && !seen[j + 1] && a[(j + 1) * 4 + 3] <= 60) { seen[j + 1] = 1; q.push(j + 1) }
+      if (py > 0 && !seen[j - w] && a[(j - w) * 4 + 3] <= 60) { seen[j - w] = 1; q.push(j - w) } if (py < h - 1 && !seen[j + w] && a[(j + w) * 4 + 3] <= 60) { seen[j + w] = 1; q.push(j + w) } }
+    if (n > w * h * .012) out.push([Math.max(0, (x0 - 1) * k), Math.max(0, (y0 - 1) * k), Math.min(W, (x1 + 2) * k) - Math.max(0, (x0 - 1) * k), Math.min(H, (y1 + 2) * k) - Math.max(0, (y0 - 1) * k)].map(Math.round));
+  }
+  out.sort((p, q) => Math.abs(p[1] - q[1]) > H * .04 ? p[1] - q[1] : p[0] - q[0]);
+  return out.slice(0, 6);
+}
+function frTheme(c) {
+  const im = FR.img[c.f]; if (!im) return null; const key = "c:" + c.id; let t = FR.th[key]; if (t && t.im === im) { t.name = c.n; return t }
+  if (c.k === "s") t = { name: c.n, key, mine: 1, im, W: SW, H: SH, rects: SR, bg: "#000", over(x) { drawCover(x, im, 0, 0, SW, SH) } };
+  else { const iw = im.naturalWidth, ih = im.naturalHeight, z = Math.min(1, 1800 / Math.max(iw, ih)), W = Math.round(iw * z), H = Math.round(ih * z), hs = frHoles(im, W, H); t = { name: c.n, key, mine: 1, im, W, H, holes: hs.length, rects: hs.length ? hs : [[0, 0, W, H]], bg: "#fff", over(x) { x.drawImage(im, 0, 0, W, H) } } }
+  return FR.th[key] = t;
+}
+function frArrange(list, conf) { const by = new Map(list.map(t => [t.key, t])), out = []; (conf.o || []).forEach(k => { if (by.has(k)) { out.push(by.get(k)); by.delete(k) } }); by.forEach(t => out.push(t)); return out.filter(t => !(conf.h || []).includes(t.key)) }
+const frCustom = (cfg, k) => cfg.c.filter(c => c.k === k).map(frTheme).filter(Boolean);
+function storyAll(cfg = FR.cfg) { return [...STORY, ...frCustom(cfg, "s")] }
+function boothAll(cfg = FR.cfg) { return [...THEMES.filter(t => !t.need || A[t.need]), ...frCustom(cfg, "b")] }
+function storyList() { const l = frArrange(storyAll(), FR.cfg.s); return l }
+function boothList() { const l = frArrange(boothAll(), FR.cfg.b); return l.length ? l : THEMES.filter(t => !t.need || A[t.need]) }
+function frChanged() { if (!$("#sc").hidden && SC.state === "cam") scRail(true); if (!$("#frOv").hidden) frPaint() }
+
+/* =====================================================================
+   IG STORY CAMERA — live camera with the frame on top, swipe the circles
+   to change frame, tap the middle circle to snap, then upload / save
+   ===================================================================== */
+const SC = { i: 1, list: [], raf: 0, stream: null, shot: null, blob: null, over: null, overKey: "", state: "cam" };
+const SC_NONE = { name: "", key: "none", W: SW, H: SH, rects: SR, bg: "#000" };
+function openStory() { PB.mode = "story"; $("#sc").hidden = false; lock(true); stopCam(); scFonts(); scCam() }
+function closeStory() { if (SC.state === "prev") scDrop(); scStop(); $("#sc").hidden = true; lock(false) }
+$("#scX").onclick = closeStory;
+async function scFonts() { if (SC.fontsOk) return; try { await Promise.all(["400 60px 'Bodoni Moda'", "600 60px 'Bodoni Moda'", "400 60px 'Cormorant Garamond'", "500 40px 'Cormorant Garamond'", "600 40px 'Cormorant Garamond'", "300 60px 'Cormorant Garamond'", "400 60px Allison", "700 60px 'Playfair Display'", "400 60px 'Playfair Display'", "400 60px 'Monsieur La Doulaise'", "400 60px 'Pinyon Script'", "700 40px Quicksand", "500 40px Montserrat", "300 40px Oswald", "400 40px Caveat", "500 40px Caveat", "400 40px Satisfy"].map(f => document.fonts.load(f))); SC.fontsOk = 1; if (SC.state === "cam") scRail(true) } catch (e) {} }
+function scStop() { cancelAnimationFrame(SC.raf); if (SC.stream) { SC.stream.getTracks().forEach(t => t.stop()); SC.stream = null } }
+function scSize() {
+  const v = $("#scView"), r = v.getBoundingClientRect(); let h = r.height, w = h * 9 / 16; if (w > r.width) { w = r.width; h = w * 16 / 9 }
+  const b = $("#scBox"); b.style.width = w + "px"; b.style.height = h + "px";
+  const cv = $("#scCv"), dpr = Math.min(2, devicePixelRatio || 1), cw = Math.min(720, Math.round(w * dpr)); if (cv.width !== cw) { cv.width = cw; cv.height = Math.round(cw * 16 / 9); SC.overKey = "" }
+}
+addEventListener("resize", () => { if (!$("#sc").hidden) scSize() });
+function scCam() {
+  SC.state = "cam"; $("#scTitle").textContent = T("scTitle"); $("#scFlip").style.visibility = "";
+  $("#scPrev").hidden = true; $("#scCv").hidden = false; $("#scBot").hidden = false; $("#scAfter").hidden = true;
+  scSize(); scRail(); scStart();
+}
+async function scStart() {
+  scStop(); const v = $("#scVid");
+  try {
+    SC.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: PB.facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    v.srcObject = SC.stream; await v.play().catch(() => {}); $("#scErr").hidden = true;
+  } catch (e) { $("#scErr").hidden = false }
+  scLoop();
+}
+function scLoop() {
+  cancelAnimationFrame(SC.raf); const cv = $("#scCv"), x = cv.getContext("2d"), v = $("#scVid");
+  const tick = () => {
+    if ($("#sc").hidden || SC.state !== "cam") return;
+    const W = cv.width, H = cv.height, t = SC.list[SC.i] || SC_NONE;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#111"; x.fillRect(0, 0, W, H);
+    if (v.videoWidth) { const k = Math.max(W / v.videoWidth, H / v.videoHeight), dw = v.videoWidth * k, dh = v.videoHeight * k; x.save(); if (PB.facing === "user") { x.translate(W, 0); x.scale(-1, 1) } x.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh); x.restore() }
+    const key = t.key + "|" + W; if (SC.overKey !== key) { SC.overKey = key; SC.over = t.over || t.head || t.foot ? pbLayers(t, W / SW).over : null }
+    if (SC.over) x.drawImage(SC.over, 0, 0, W, H);
+    SC.raf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function scThumb(t) {
+  const c = document.createElement("canvas"), S = 132; c.width = c.height = S; const x = c.getContext("2d");
+  x.fillStyle = "#2a0a0f"; x.fillRect(0, 0, S, S);
+  if (t.key === "none") { x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 5; x.beginPath(); x.arc(S / 2, S / 2, 24, 0, 7); x.moveTo(S / 2 - 30, S / 2 + 30); x.lineTo(S / 2 + 30, S / 2 - 30); x.stroke(); return c }
+  if (!SC.ph) { const p = document.createElement("canvas"); p.width = 90; p.height = 160; const g = p.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 160); gr.addColorStop(0, "#8a4a55"); gr.addColorStop(1, "#3a0f17"); g.fillStyle = gr; g.fillRect(0, 0, 90, 160); SC.ph = p }
+  const st = renderStrip(t, 300 / SH, [SC.ph]), h = S * 1.25, w = h * 9 / 16; x.drawImage(st, (S - w) / 2, (S - h) / 2, w, h); return c;
+}
+function scRail(keep) {
+  const prevKey = (SC.list[SC.i] || {}).key, saved = store.get("kk_scf");
+  SC.list = [SC_NONE, ...storyList()];
+  let i = SC.list.findIndex(t => t.key === (keep ? prevKey : saved)); if (i < 0) i = Math.min(1, SC.list.length - 1); SC.i = i;
+  const rail = $("#scRail");
+  rail.innerHTML = SC.list.map((t, j) => `<button class="sc-it" data-i="${j}" aria-label="${esc(t.name || T("scNone"))}"></button>`).join("");
+  $$(".sc-it", rail).forEach((b, j) => { b.appendChild(scThumb(SC.list[j])); b.onclick = () => { if (j === SC.i) scSnap(); else b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }) } });
+  scPick(); requestAnimationFrame(() => { const b = $$(".sc-it", rail)[SC.i]; if (b) rail.scrollLeft = b.offsetLeft - (rail.clientWidth - b.offsetWidth) / 2 });
+}
+function scPick() {
+  $$(".sc-it", $("#scRail")).forEach((b, j) => b.classList.toggle("on", j === SC.i));
+  const t = SC.list[SC.i] || SC_NONE; $("#scName").textContent = t.key === "none" ? T("scNone") : t.name; store.set("kk_scf", t.key);
+}
+$("#scRail").addEventListener("scroll", () => requestAnimationFrame(() => {
+  const rail = $("#scRail"), r = rail.getBoundingClientRect(), mid = r.left + r.width / 2; let best = SC.i, bd = 1e9;
+  $$(".sc-it", rail).forEach((b, j) => { const q = b.getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - mid); if (d < bd) { bd = d; best = j } });
+  if (best !== SC.i) { SC.i = best; scPick() }
+}), { passive: true });
+$("#scFlip").onclick = () => { PB.facing = PB.facing === "user" ? "environment" : "user"; store.set("kk_cam", PB.facing); scStart() };
+$("#scGal").onclick = () => $("#scFile").click();
+$("#scErrBtn").onclick = () => $("#scFile").click();
+$("#scFile").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  const im = await loadImg(URL.createObjectURL(f)); if (!im) { toast(T("tBadImg")); return }
+  scPreview(grab(im, im.naturalWidth, im.naturalHeight, false, SW / SH));
+};
+function scSnap() {
+  const v = $("#scVid"); if (!SC.stream || !v.videoWidth) { $("#scFile").click(); return }
+  const f = $("#scFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+  scPreview(grab(v, v.videoWidth, v.videoHeight, PB.facing === "user", SW / SH));
+}
+async function scPreview(shot) {
+  SC.state = "prev"; cancelAnimationFrame(SC.raf); scStop(); SC.shot = shot;
+  const t = SC.list[SC.i] || SC_NONE, c = renderStrip(t, 1, [shot]);
+  SC.blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92));
+  scPre();
+  const img = $("#scPrev"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(SC.blob);
+  img.hidden = false; $("#scCv").hidden = true; $("#scBot").hidden = true; $("#scFlip").style.visibility = "hidden"; $("#scErr").hidden = true;
+  const a = $("#scAfter"); a.hidden = false;
+  setTimeout(scSize, 0);
+  a.innerHTML = `<input class="sc-in" id="scCap" maxlength="300" placeholder="${esc(T("scCap"))}">
+   <div class="sc-act"><button class="sc-b" id="scRe">↺ ${T("scRetake")}</button><button class="sc-b gold" id="scUp">✓ ${T("scUp")}</button></div>
+   <button class="sc-lnk" id="scOnly">${T("scOnly")}</button>`;
+  $("#scRe").onclick = () => { scDrop(); scCam() };
+  $("#scOnly").onclick = () => saveToPhotos(SC.blob, "story-syazwan-nazura.jpg");
+  $("#scUp").onclick = scUpload;
+}
+/* the story starts going up while the guest is still looking at the preview */
+function scPre() {
+  const P = SC.pre = { p: 0, id: null, err: null }, blob = SC.blob;
+  if (!CFG.SCRIPT_URL) return;
+  P.run = upFile(blob, "ig-story.jpg", "image/jpeg", p => { P.p = p; if (P.on) P.on(p) }).then(id => (P.id = id)).catch(e => { P.err = e; return null });
+}
+function scDrop() { const P = SC.pre; SC.pre = null; if (P && P.run) P.run.then(id => { if (id && !P.used) api("discard", { ids: [id] }).catch(() => {}) }) }
+async function scUpload() {
+  if (!CFG.SCRIPT_URL) { toast(T("tNoUrl")); return }
+  const cap = ($("#scCap") && $("#scCap").value || "").trim(), a = $("#scAfter");
+  a.innerHTML = `<div class="sc-prog"><div class="sc-pt"><span>${T("scUping")}</span><b id="scPct">0%</b></div><div class="sc-bar"><i id="scBar"></i></div></div>`;
+  scSize(); const set = p => { const n = Math.round(p * 100); $("#scPct").textContent = n + "%"; $("#scBar").style.width = n + "%" };
+  try {
+    let P = SC.pre; if (!P || P.err) { scPre(); P = SC.pre } set(Math.min(.97, P.p)); P.on = p => set(Math.min(.97, p));
+    const id = await P.run; if (!id) throw P.err || new Error("upload");
+    P.used = true; const r = await api("addPost", { guest: ME, fileId: id, type: "photo", caption: cap, token: TOK });
+    try { localThumb[id] = URL.createObjectURL(SC.blob) } catch (e) {} FEED.posts.unshift(r.post); renderAll();
+    set(1); await sleep(250); scDone();
+  } catch (err) {
+    console.log(err); toast(T("scFail"));
+    a.innerHTML = `<div class="sc-act"><button class="sc-b" id="scRe">↺ ${T("scRetake")}</button><button class="sc-b gold" id="scUp">↻ ${T("scAgainUp")}</button></div>`;
+    $("#scRe").onclick = scCam; $("#scUp").onclick = scUpload;
+  }
+}
+function scDone() {
+  SC.state = "done";
+  const file = new File([SC.blob], "story-syazwan-nazura.jpg", { type: "image/jpeg" });
+  $("#scAfter").innerHTML = `<div class="sc-ok"><i>✓</i><div><b>${T("scOk")}</b><small>${T("scOkS")}</small></div></div>
+   <button class="sc-b gold wide" id="scSave">⬇ ${T("scSave")}</button>
+   <button class="sc-b wide" id="scIg">${T("scIg")}</button>
+   <button class="sc-lnk" id="scSee">▣ ${T("scSee")}</button><button class="sc-lnk dim" id="scMore">${T("scMore")}</button>`;
+  scSize(); $("#scSave").onclick = () => saveToPhotos(SC.blob, file.name);
+  $("#scIg").onclick = async () => { try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return } } catch (e) { if (e && e.name === "AbortError") return } saveToPhotos(SC.blob, file.name) };
+  $("#scSee").onclick = () => { closeStory(); FIL = "semua"; setView("semua"); renderChips(); renderGrid(); setTimeout(() => { const g = $(".chips"); if (g) g.scrollIntoView({ behavior: "smooth" }) }, 100) };
+  $("#scMore").onclick = scCam;
+}
+
+/* ---------- Mod Pengantin: frames manager ---------- */
+const FM = { k: "s", d: null, pend: {} };
+function openFrames() { FM.d = JSON.parse(JSON.stringify(FR.cfg)); FM.pend = {}; FM.k = "s"; $("#frGo").disabled = false; $("#frGo").textContent = T("save"); $("#frName").value = ""; $("#frOv").hidden = false; lock(true); frPaint() }
+$("#admFr").onclick = openFrames;
+$$("#frSeg button").forEach(b => b.onclick = () => { FM.k = b.dataset.k; frPaint() });
+$("#frCancel").onclick = () => { $("#frOv").hidden = true; lock(false) };
+function frAll() { return FM.k === "s" ? storyAll(FM.d) : boothAll(FM.d) }
+function frPaint() {
+  if (!FM.d) return; const k = FM.k, conf = FM.d[k];
+  $$("#frSeg button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  $("#frTip").textContent = T(k === "s" ? "frTipS" : "frTipB");
+  const all = frAll(), shown = frArrange(all, conf), gone = all.filter(t => conf.h.includes(t.key));
+  const pendRows = FM.d.c.filter(c => c.k === k && !FR.img[c.f]);
+  const row = (t, i, n) => `<div class="fr-row" data-key="${esc(t.key)}"><span class="fr-th"></span><span class="fr-nm">${esc(t.name)}${t.mine ? `<small>${T("frMine")}${k === "b" ? " · " + (t.holes ? T("frHoles", t.holes) : T("frNoHole")) : ""}</small>` : ""}</span>
+    <button class="fr-ic" data-a="up" ${i ? "" : "disabled"} aria-label="↑">↑</button><button class="fr-ic" data-a="dn" ${i < n - 1 ? "" : "disabled"} aria-label="↓">↓</button><button class="fr-ic del" data-a="del" aria-label="Padam">🗑</button></div>`;
+  $("#frList").innerHTML = shown.map((t, i) => row(t, i, shown.length)).join("") + pendRows.map(c => `<div class="fr-row"><span class="fr-th"></span><span class="fr-nm">${esc(c.n)}<small>${T("frLoading")}</small></span></div>`).join("") || `<p class="sub">${T("frEmpty")}</p>`;
+  $$("#frList .fr-row[data-key]").forEach((r, i) => { const t = shown[i], c = renderStrip(t, 96 / Math.max(t.W || 600, t.H || 1800), []); $(".fr-th", r).appendChild(c) });
+  $("#frGone").innerHTML = gone.length ? `<p class="fr-h">${T("frGone")}</p>` + gone.map(t => `<div class="fr-row gone" data-key="${esc(t.key)}"><span class="fr-nm">${esc(t.name)}</span><button class="btn ghost fr-res" data-a="res">${T("frRestore")}</button></div>`).join("") : "";
+  $$("#frOv [data-a]").forEach(b => b.onclick = () => {
+    const key = b.closest(".fr-row").dataset.key, a = b.dataset.a;
+    if (a === "res") { conf.h = conf.h.filter(x => x !== key) }
+    else if (a === "del") {
+      if (key.startsWith("c:")) { const c = FM.d.c.find(c => "c:" + c.id === key); if (!confirm(T("frDelQ", c ? c.n : ""))) return; FM.d.c = FM.d.c.filter(c => "c:" + c.id !== key) }
+      else conf.h.push(key);
+    } else {
+      const order = frArrange(frAll(), { o: conf.o, h: [] }).map(t => t.key), vis = order.filter(x => !conf.h.includes(x)), j = vis.indexOf(key), to = a === "up" ? j - 1 : j + 1;
+      if (to < 0 || to >= vis.length) return; const other = vis[to], p = order.indexOf(key), q = order.indexOf(other); order[p] = other; order[q] = key; conf.o = order;
+    }
+    frPaint();
+  });
+}
+$("#frUp").onclick = () => $("#frIn").click();
+$("#frIn").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!/^image\/(png|webp)$/.test(f.type)) { toast(T("frNeedPng")); return }
+  const url = URL.createObjectURL(f), im = await loadImg(url); if (!im) { toast(T("tBadImg")); return }
+  const id = "c" + Date.now().toString(36), tmp = "pend-" + id, n = ($("#frName").value.trim() || f.name.replace(/\.[^.]+$/, "")).slice(0, 40);
+  FR.img[tmp] = im; FR.src[tmp] = url; FM.pend[tmp] = f;
+  FM.d.c.push({ id, k: FM.k, n, f: tmp }); FM.d[FM.k].o = [...frArrange(frAll(), { o: FM.d[FM.k].o, h: [] }).map(t => t.key).filter(x => x !== "c:" + id), "c:" + id];
+  $("#frName").value = ""; frPaint();
+  const t = frTheme(FM.d.c[FM.d.c.length - 1]); if (FM.k === "b" && t && !t.holes) toast(T("frNoHole"));
+  setTimeout(() => { const l = $("#frList"); l.scrollTop = l.scrollHeight }, 50);
+};
+$("#frGo").onclick = async () => {
+  const b = $("#frGo"); b.disabled = true; b.textContent = T("saving");
+  try {
+    for (const c of FM.d.c) { const f = FM.pend[c.f]; if (!f) continue; const tmp = c.f, id = await upFile(f, `bingkai-${c.k === "s" ? "story" : "photobooth"}-${c.id}.${f.type === "image/webp" ? "webp" : "png"}`, f.type);
+      FR.img[id] = FR.img[tmp]; FR.src[id] = FR.src[tmp]; c.f = id; delete FM.pend[tmp] }
+    const r = await api("setFrames", { pin: PIN, frames: FM.d }); setFrames(r.frames || FM.d);
+    $("#frOv").hidden = true; lock(false); toast(T("frSaved"));
+  } catch (err) { console.log(err); b.disabled = false; b.textContent = T("save"); toast(/PIN/.test(String(err && err.message)) ? T("tPinBad") : T("tFail")) }
+};
+
 function gotoStrips() { closeBooth(); FIL = "strip"; setView("semua"); renderChips(); renderGrid(); setTimeout(() => $(".chips").scrollIntoView({ behavior: "smooth" }), 100) }
 
 boot();
