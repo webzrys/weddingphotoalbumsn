@@ -3340,7 +3340,7 @@ const BFC = {};
 function goldFly(x, k, cx, cy, w, r = 0, col = "#c9a24a") {
   const im = k[0] === "L" ? A.h5 : A.h4; if (!im || !SPR[k]) return false; const [sx, sy, sw, sh] = SPR[k], key = k + col;
   if (!BFC[key]) { const c = document.createElement("canvas"); c.width = sw; c.height = sh; const o = c.getContext("2d"); o.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh); o.globalCompositeOperation = "source-in"; const g = o.createLinearGradient(0, 0, sw, sh); g.addColorStop(0, mixC(col, "#fff", .35)); g.addColorStop(.5, col); g.addColorStop(1, mixC(col, "#000", .25)); o.fillStyle = g; o.fillRect(0, 0, sw, sh); BFC[key] = c }
-  const h = w * sh / sw; x.save(); x.translate(cx, cy); x.rotate(r); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = w * .06; x.shadowOffsetY = w * .02; x.drawImage(BFC[key], -w / 2, -h / 2, w, h); x.restore(); return true;
+  const h = w * sh / sw; x.save(); x.translate(cx, cy); x.rotate(r); x.shadowColor = "transparent"; x.drawImage(BFC[key], -w / 2, -h / 2, w, h); x.restore(); return true;
 }
 function kraftTag(x, cx, cy, r) {
   x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 12; x.shadowOffsetY = 5; const g = x.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r); g.addColorStop(0, "#d4b78a"); g.addColorStop(1, "#a98a5c"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.shadowBlur = 0;
@@ -4092,8 +4092,8 @@ STORY.push(
       nLine(x, 537, 1628, 585);
       fit(x, HT, 544, 1722, "700 26px Montserrat", 226, 1) } }
 );
-/* order: grouped by number of photos (1, 2, 3), colours mixed inside each group */
-const ORDER = ["Hati Taman", "Reben Bunga", "Tiket Taman", "Tiket Renda", "Tiket Hijau", "Setem Burgundy", "Kalendar Sutera", "Kalendar Coklat", "Setem Strip", "Reben Klasik", "Burgundy Emas", "Minimalis", "Baldu Bunga", "The Wedding Post"];
+/* order: grouped by size (portrait, strip, landscape), colours mixed inside each group */
+const ORDER = ["Hati Taman", "Reben Bunga", "Tiket Taman", "Tiket Renda", "Tiket Hijau", "Setem Burgundy", "Setem Strip", "Reben Klasik", "Burgundy Emas", "Minimalis", "Baldu Bunga", "The Wedding Post", "Kalendar Sutera", "Kalendar Coklat"];
 THEMES.sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
 /* IG Story order: light & dark, monogram / floral / butterfly styles take turns */
 const STORY_ORDER = ["Raikan Cinta", "Ijab & Qabul", "Akad Cinta Bunga", "The Love Story", "Kosmos Putih", "Reben Putih", "Our Love Story", "Monogram Hati", "Rama-rama Taman", "Bound by Grace", "Forever Starts Today", "Gelembung", "Ikatan Cinta", "Walimatulurus Mono", "Rama-rama", "Monogram Berkilau", "A Day Full of Love", "Ikatan Cinta Garis", "Created in Pairs", "Monogram Renda", "The Wedding Of", "Monogram Besar", "Akad Cinta"];
@@ -4126,16 +4126,17 @@ async function pbChoose() {
   if (PB.mode !== "story") { try { await Promise.race([Promise.all([loadFlora(), loadDeco(), loadFrImg()]), sleep(5000)]) } catch (e) {} }
   try { await Promise.all(["400 90px 'Great Vibes'", "700 40px 'Space Mono'", "600 26px 'Cormorant Garamond'", "italic 500 24px 'Cormorant Garamond'", "700 36px 'Cormorant Garamond'", "600 24px Montserrat", "500 26px Montserrat", "400 62px 'UnifrakturMaguntia'", "400 78px 'Pinyon Script'", "400 48px 'Courier Prime'", "400 60px 'Playfair Display'", "italic 400 60px 'Playfair Display'", "700 60px 'Playfair Display'", "400 60px 'Bodoni Moda'", "italic 400 60px 'Bodoni Moda'", "400 40px Cinzel", "400 60px Allison", "400 60px 'Monsieur La Doulaise'", "700 40px Quicksand", "600 60px 'Bodoni Moda'", "500 40px Montserrat", "400 60px 'Mrs Saint Delafield'", "300 40px Oswald", "700 40px 'Amatic SC'", "400 40px Caveat", "500 40px Caveat", "400 40px Satisfy", "500 40px 'Josefin Sans'", "700 40px 'Josefin Sans'", "300 60px 'Cormorant Garamond'"].map(f => document.fonts.load(f))) } catch (e) {}
   const TH = themes(), prev = PB.t ? Math.max(0, TH.indexOf(PB.t)) : 0;
-  const GRP = PB.mode === "story" ? [] : [...new Set(TH.map(nShots))].sort((a, b) => a - b);
-  $("#pbBody").innerHTML = `<p class="pb-msg">${T(PB.mode === "story" ? "stStep1" : "pbStep1")}</p>${GRP.length > 1 ? `<div class="pb-grp" id="pbGrp">${GRP.map(n => `<button data-n="${n}">${n} GAMBAR</button>`).join("")}</div>` : ""}<div class="themes" id="pbThemes"></div><p class="th-name" id="pbTn"></p><p class="pb-msg" id="pbTc" style="margin:0 0 8px"></p><div class="dots" id="pbTd">${TH.map(() => "<i></i>").join("")}</div>
+  const SZN = { pot: "POTRET", strip: "STRIP", land: "LANDSKAP" }, szOf = t => { const w = t.W || 600, h = t.H || 1800; return w > h ? "land" : w <= h * .5 ? "strip" : "pot" };
+  const GRP = PB.mode === "story" ? [] : [...new Set(TH.map(szOf))];
+  $("#pbBody").innerHTML = `<p class="pb-msg">${T(PB.mode === "story" ? "stStep1" : "pbStep1")}</p>${GRP.length > 1 ? `<div class="pb-grp" id="pbGrp">${GRP.map(n => `<button data-n="${n}">${SZN[n]}</button>`).join("")}</div>` : ""}<div class="themes" id="pbThemes"></div><p class="th-name" id="pbTn"></p><p class="pb-msg" id="pbTc" style="margin:0 0 8px"></p><div class="dots" id="pbTd">${TH.map(() => "<i></i>").join("")}</div>
    <div class="pb-wide"><button class="btn gold" id="pbPick" style="width:100%">${T(PB.mode === "story" ? "stCam" : "pbPick")}</button>${PB.mode === "story" ? `<button class="btn ghost" id="stPick" style="width:100%;margin-top:10px">${T("stGal")}</button>` : ""}</div>`;
   const box = $("#pbThemes"), BW = box.clientWidth || innerWidth, BH = Math.max(240, (box.clientHeight || innerHeight * .55) - 20), dpr = Math.min(2, devicePixelRatio || 1);
   const SZ = TH.map(t => { const a = (t.W || 600) / (t.H || 1800), w = Math.min(BW * .74, BH * a, 520); return [w, w / a] });
   box.style.paddingLeft = (BW - SZ[0][0]) / 2 + "px"; box.style.paddingRight = (BW - SZ[SZ.length - 1][0]) / 2 + "px";
   TH.forEach((t, i) => { const [w, h] = SZ[i], c = renderStrip(t, Math.min(1, w * dpr / (t.W || 600)), []); c.style.width = w + "px"; c.style.height = h + "px"; c.dataset.i = i; c.onclick = () => c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); box.appendChild(c) });
   const pick = () => { const r = box.getBoundingClientRect(), mid = r.left + r.width / 2; let best = 0, bd = 1e9; $$("canvas", box).forEach((c, i) => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = i } }); PB.theme = best; $$("canvas", box).forEach((c, i) => c.classList.toggle("on", i === best)); $$("#pbTd i").forEach((d, i) => d.classList.toggle("on", i === best)); $("#pbTn").textContent = TH[best].name; $("#pbTc").textContent = T("pbNPhotos", nShots(TH[best])) };
-  const grpSync = () => { const n = nShots(TH[PB.theme] || TH[0]); $$("#pbGrp button").forEach(g => g.classList.toggle("on", +g.dataset.n === n)) };
-  $$("#pbGrp button").forEach(g => g.onclick = () => { const i = TH.findIndex(t => nShots(t) === +g.dataset.n), c = $$("canvas", box)[i]; if (c) c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }) });
+  const grpSync = () => { const n = szOf(TH[PB.theme] || TH[0]); $$("#pbGrp button").forEach(g => g.classList.toggle("on", g.dataset.n === n)) };
+  $$("#pbGrp button").forEach(g => g.onclick = () => { const i = TH.findIndex(t => szOf(t) === g.dataset.n), c = $$("canvas", box)[i]; if (c) c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }) });
   box.addEventListener("scroll", () => requestAnimationFrame(() => { pick(); grpSync() }), { passive: true });
   setTimeout(grpSync, 60);
   if (prev) setTimeout(() => { const c = $$("canvas", box)[prev]; if (c) c.scrollIntoView({ inline: "center", block: "nearest" }); pick() }, 30); else pick();
