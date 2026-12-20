@@ -693,7 +693,7 @@ body.gal .sheet{border-radius:10px 10px 0 0}
    CONFIG — edit these
    ===================================================================== */
 const CFG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwoIfXq8aUOoPNWaGhSGXjO9iRdgdzNYaBS9koA4wEBpHzQnA-Fapdmbf1kUmfHBCvu/exec",   // 👉 your Apps Script Web App link (ends with /exec)
+  SCRIPT_URL: "",   // 👉 your Apps Script Web App link (ends with /exec)
   CARD_URL: "",     // optional: link to the invitation card
   COUPLE: "Syazwan & Nazura",
   STRIP_DATE: "29 · 08 · 2027",
@@ -3739,10 +3739,12 @@ function nSplit(x, cx, cy, gap, h) {
 /* pieces cut from the couple's butterfly/sparkle pictures: [x, y, w, h] in hiasan-4 (b, s) and hiasan-5 (L) */
 const SPR = { b1: [221, 389, 147, 138], b2: [733, 514, 104, 102], b3: [173, 780, 126, 108], b4: [768, 869, 151, 140], b5: [871, 1204, 162, 150], b6: [52, 1267, 148, 138], b7: [205, 1467, 112, 106], b8: [794, 1466, 118, 115],
   s1: [703, 328, 124, 135], s2: [849, 747, 114, 116], s3: [668, 1009, 101, 109], s4: [458, 696, 76, 78], s5: [120, 394, 74, 88], L1: [273, 466, 203, 178], L2: [646, 634, 199, 175] };
+/* new sparkles (kilau.webp, 3 squares of 256): key -> [square, size factor] */
+const KL = { s1: [1, 1.9], s2: [2, 1.9], s3: [0, 1.8], s4: [1, 1.6], s5: [0, 1.6] };
 /* draw pieces: [key, centre x, centre y, width, rotation?]; false if the pictures are not loaded */
 function sprites(x, list) {
   if (!A.h4) return false; x.save(); x.shadowColor = "transparent";
-  for (const [k, cx, cy, w, r = 0] of list) { const im = k[0] === "L" ? A.h5 : A.h4; if (!im) continue; const [sx, sy, sw, sh] = SPR[k], h = w * sh / sw; x.save(); x.translate(cx, cy); x.rotate(r); x.drawImage(im, sx, sy, sw, sh, -w / 2, -h / 2, w, h); x.restore() }
+  for (const [k, cx, cy, w, r = 0] of list) { if (A.kl && KL[k]) { const [i, m] = KL[k], d = w * m; x.save(); x.translate(cx, cy); x.rotate(r); x.drawImage(A.kl, i * 256, 0, 256, 256, -d / 2, -d / 2, d, d); x.restore(); continue } const im = k[0] === "L" ? A.h5 : A.h4; if (!im) continue; const [sx, sy, sw, sh] = SPR[k], h = w * sh / sw; x.save(); x.translate(cx, cy); x.rotate(r); x.drawImage(im, sx, sy, sw, sh, -w / 2, -h / 2, w, h); x.restore() }
   x.restore(); return true;
 }
 /* a corner picture (top cluster + bottom cluster) with each half scaled about its own corner; mir puts them on the other sides */
@@ -3754,7 +3756,7 @@ function decoSplit(x, k, mir, sT, sB) {
 /* the couple's own decoration pictures (hiasan-1..5.webp, transparent, 1080×1920) drawn over a story */
 function deco(x, k) { const im = A["h" + k]; if (!im) return false; x.save(); x.shadowColor = "transparent"; x.drawImage(im, 0, 0, SW, SH); x.restore(); return true }
 let decoP = null;
-function loadDeco() { return decoP || (decoP = Promise.all([1, 2, 3, 4, 5].map(async k => { A["h" + k] = await loadImg("hiasan-" + k + ".webp") }))) }
+function loadDeco() { return decoP || (decoP = Promise.all([1, 2, 3, 4, 5].map(async k => { A["h" + k] = await loadImg("hiasan-" + k + ".webp") }).concat((async () => { try { A.kl = await loadImg("kilau.webp") } catch (e) { } })()))) }
 function rot(x, cx, cy, a, f) { x.save(); x.translate(cx, cy); x.rotate(a); f(); x.restore() }
 function zoom(x, ox, oy, s, f) { x.save(); x.translate(ox, oy); x.scale(s, s); x.translate(-ox, -oy); f(); x.restore() }
 const STORY = [
@@ -4022,7 +4024,7 @@ STORY.push(
       nLine(x, 540, 1447, 553);
       fit(x, "29.08.2027", 540, 1560, "700 34px 'Space Mono'", 250, 2) } },
   { name: "Rama-rama", W: SW, H: SH, rects: SR, bg: "#4a4237",
-    over(x) { vign(x, .2, .35); if (!deco(x, 4)) { x.save(); x.globalAlpha = .95;
+    over(x) { vign(x, .2, .35); if (deco(x, 4)) SPK(x, [[765,395,54],[482,375,16],[156,438,33],[827,439,17],[254,569,19],[525,679,12],[496,735,30],[906,805,45],[851,839,12],[718,1063,42],[263,1366,31],[885,1427,23],[359,1626,19],[283,859,9],[857,1456,8]]); else { x.save(); x.globalAlpha = .95;
       [[299, 263, 130, -.2], [775, 363, 90, .3], [231, 621, 95, -.4], [839, 735, 130, .2], [943, 1474, 140, -.1], [127, 1537, 130, .1], [263, 1719, 100, .3], [843, 1719, 100, -.2]].forEach(([a, b, s, r]) => bfly(x, a, b, s, r)); x.restore();
       SPK(x, [[481, 182, 12], [762, 199, 26], [821, 240, 12], [159, 240, 16], [263, 367, 10], [526, 476, 10], [494, 517, 14], [894, 598, 18], [843, 625, 10], [290, 644, 12], [716, 1265, 14], [272, 1556, 18], [880, 1628, 12], [358, 1828, 12], [308, 1143, 10]]); }
       x.fillStyle = W8; glow(x, .3, 8);
